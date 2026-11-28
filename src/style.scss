@@ -1,8 +1,3 @@
-@use '@fortawesome/fontawesome-free/scss/fontawesome';
-@use '@fortawesome/fontawesome-free/scss/solid';
-@use '@fortawesome/fontawesome-free/scss/brands';
-@use '@fortawesome/fontawesome-free/scss/regular';
-
 @use './styleFileIndex/auth';
 @use './styleFileIndex/base';
 @use './styleFileIndex/header';
@@ -15,5 +10,5 @@
 @use './styleAbout/coments.scss';
 @use './styleAbout/contact.scss';
 @use './styleAbout/menuBlock.scss';
-@use './about.scss';
+
 

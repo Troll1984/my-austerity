@@ -7,7 +7,6 @@ import './componetsOur/aboutLanguage';
 const politic = document.querySelector<HTMLElement>('.politic');
 const condit = document.querySelector<HTMLElement>('.condit');
 const policyWrapper = document.querySelector<HTMLElement>('.wrapper-politic');
-const policyPageCount = document.querySelector<HTMLElement>('.policy-page-count');
 const back = document.querySelector<HTMLButtonElement>('.back');
 // Аудио звук
 const clickSound = new Audio(sound2);
@@ -15,10 +14,9 @@ clickSound.volume = 0.5;
 
 
 const showPolicyPage = (page: 1 | 2) => {
-    if (!politic || !condit || !policyPageCount) return;
+    if (!politic || !condit) return;
     politic.classList.toggle('slide', page === 2);
     condit.classList.toggle('slide', page === 2);
-    policyPageCount.textContent = `${page} / 2`;
     policyWrapper?.scrollTo({ top: 0, behavior: 'smooth' });
 };
 

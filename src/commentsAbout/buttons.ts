@@ -20,8 +20,9 @@ const reg = document.querySelector<HTMLButtonElement>('#reg');
 
 
 btnSupport?.addEventListener('click', () => {
-     if(!donatBlock) return;  
+     if(!donatBlock || !blockMenu) return;
     donatBlock.style.display = 'flex';
+    blockMenu.style.display = 'none';
 })
 
 Subscrip?.addEventListener('click', () => {
@@ -41,6 +42,11 @@ btnApp?.addEventListener('click', () => {
 //Назад
 back?.forEach((btn) => {
     btn.addEventListener('click', () => {  
+         if (donatBlock && donatBlock.contains(btn)) {
+            donatBlock.style.display = 'none';
+            if (blockMenu) blockMenu.style.display = 'flex';
+            return;
+         }
          if(!infoBlock || !container || !blockMenu ||  !comments || !contact || !reg) return     
        infoBlock.style.display = 'none';
        container.style.display = 'block';  

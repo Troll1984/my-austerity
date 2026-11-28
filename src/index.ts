@@ -11,6 +11,11 @@ import './commentsAbout/buttons';
 import './commentsAbout/comments';
 import './commentsAbout/contact';
 import './about.scss';
+
+
+
+
+
  
 // Вставка шаблонов в форму и клендарь
 
@@ -45,18 +50,8 @@ if (selectedTemplateId) {
 
 // Переход на политики коефедициальности
 
-const politics = document.querySelector<HTMLTextAreaElement>('#politics');
+const politics = document.querySelector<HTMLButtonElement>('#politics');
 politics?.addEventListener('click', () => {
     window.location.href = './privacy.html';
 })
-const aboutApp = document.querySelector<HTMLTextAreaElement>('#about-app');
-aboutApp?.addEventListener('click', () => {
-    window.location.href = './about.html';
-});
-
-
-
-
-
-
  

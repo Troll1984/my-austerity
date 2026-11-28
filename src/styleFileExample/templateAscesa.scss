@@ -3,42 +3,49 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    .card-ascetic {       
+    padding: 15px;         
+    .card-ascetic { 
+        position: relative;      
         width: 100%;
-        height: auto;
+        height: 700px;
         background:hsla(21, 14%, 76%, 0.148);        
         display: none;
-        margin-top: 20px;
+        margin-top: 30px;
         position: relative;
-        padding: 20px;
+        padding: 10px;
         border-radius: 10px;
+        z-index: 1;
         .btn {
             position: absolute;
             width: 40px;
-            top: 5px;
-            right: 5px;
+            top: 10px;
+            right: 10px;
             @media(max-width: 600px) {                
                 top: -3px;
-                right: 7px;                     
+                right: 7px;
+                              
             }
         }
         @media(max-width: 1400px){
-           height: 650px;
+           height: 700px;
+           margin-top: 10px;
+           
         }       
         @media(max-width: 1200px){
-            height: 700px;
+            height: 850px;
             width: 90%;
             margin-top: 70px;
+            
            
         }
         @media(max-width: 800px){
-            height: 750px;
+            height: 780px;
             width: 90%;            
         }
         @media(max-width: 600px){
-            height: 650px;
-            width: 100%;
-            margin-top: 30px;
+            height: 720px;
+            width: 110%;
+            margin-top: 10px; 
             padding: 5px;            
         }
     }

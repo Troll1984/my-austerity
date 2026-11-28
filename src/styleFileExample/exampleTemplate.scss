@@ -1,13 +1,15 @@
 
-
+@use '../styleFileOur/variables' as vars;
 .template-duration {   
     background: none;   
     padding: 8px;
     border-radius: 7px;
-    font-size: 1rem;
-    box-shadow: -1px 0px 17px 1px rgba(0,0,0,0.75);
+    font-size: 1.1rem;
+   
+    font-weight: bold;
+   
 }
-.template-calendar {
+.template-calendar {    
     width: 35px;
     height: 35px;
     border-radius: 8px;
@@ -16,14 +18,25 @@
     border: none;
     color: #cec7c7;   
     font-size: 1.2rem;
+    margin-left: 10px;
 }
 .duration-popup {
-    width: 90%;    
-    width: auto;      
-    background: none;
+    position: absolute;    
+    top: 370px;
+    width: 90%;   
+    left: 50%;
+    transform: translateX(-50%);
+    height:50px;      
+    background: vars.$bg-template1;
     box-shadow: -1px 0px 17px 1px rgba(0,0,0,0.75);
     padding: 10px;
-    border-radius: 8px;
+    border-radius: 8px;  
+     @media(max-width: 1400px) {
+        top: 390px;
+    }  
+    @media(max-width: 600px) {
+        top: 370px;
+    }  
     .duration-option  {
         background: none;
         box-shadow: -1px 0px 17px 1px rgba(0,0,0,0.75);
@@ -33,8 +46,7 @@
         border: none;
         border-radius: 8px;
         font-size: 0.9rem;
-        margin-right: 5px;
-         
+        margin-right: 5px;         
     }
 }
 
@@ -49,20 +61,22 @@
 }
 
 .duration-titler {
+    position: absolute;
     display: flex;
-    flex-direction: column;    
+    flex-direction: column;   
+    background: vars.$bg-template1; 
     gap: 10px;
-    height: 750px;
-    margin: 8px 0;
+    width: 95%;
+    top: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    overflow-y: auto;
+    height: 270px;       
     padding: 15px;
     border-radius: 8px;
-    box-shadow: -1px 0 17px 1px rgba(0, 0, 0, 0.75);
+    box-shadow: -1px 0 17px 1px rgba(0, 0, 0, 0.75); 
     overflow-y: auto;
-    z-index: 5;
-    @media(max-width: 600px){
-        overflow-y: auto;
-        
-    }
+    z-index: 5;      
     &[hidden] {
         display: none;
     }
@@ -82,7 +96,7 @@
     }
 }
 .titler {
-     width: 100%;
+    width: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -93,5 +107,80 @@
     }
     i {
         margin-top: 10px;
+        font-size: 1rem;
     }
+}
+
+
+.template-description {
+    width: 100%;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    align-self: stretch;
+    min-height: 3.6em;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-weight: bold;
+
+    > span{
+        color: #379408;
+        margin-right: 10px;
+        font-size: 1.1rem;
+    }
+    
+}
+
+
+.video-overlay {
+  position: relative;
+  inset: 0;  
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 3;  
+  
+}
+
+.video-modal {
+  position: absolute;
+  width: 100%;
+  max-width: 350px; 
+  bottom: -70px;
+  left: 50%;
+  transform:  translateX(-50%);  
+  @media(max-width: 1200px)  {
+    bottom: 80px;
+  }
+  @media(max-width: 800px)  {
+    bottom: 10px;
+  }
+  @media(max-width: 600px) {
+       width: 100%; 
+       bottom: -30px;       
+  }
+  video {
+    width: 100%;
+    border-radius: 12px;
+  }
+  .close-video {
+    position: absolute;
+    top: 30px;
+    right: 10px;
+    background: none; 
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 10px;
+    color: rgb(238, 232, 232);
+    font-size: 20px;
+    cursor: pointer;
+    z-index: 5;
+    box-shadow: -1px 0 17px 1px rgba(0, 0, 0, 0.75);
+    @media(max-width: 600px) {
+        top: 30px;
+        right: 10px;
+        width: 30px;
+        height: 30px;
+    }
+  }
 }

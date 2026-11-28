@@ -6,7 +6,7 @@
         overflow-x: hidden;
         box-sizing: border-box;
         padding: 30px;
-        scrollbar-width: thin;
+        scrollbar-width: none;
         scrollbar-color: #3b2308 transparent;
         background: vars.$bg-input;
         border-radius: 10px;
@@ -34,10 +34,58 @@
             width: 100%;
             margin: 40px auto;
         }     
+        position: relative;
+        padding-bottom: 76px;
+    }
+    .info-pages {
+        display: flex;
+        width: calc(100% + 64px);
+        margin-left: -32px;
+        align-items: flex-start;
+        transition: transform 0.5s ease;
+        transform: translateX(0);
+    }
+    .info-page {
+        flex: 0 0 100%;
+        min-width: 0;
+        box-sizing: border-box;
+        padding: 0 42px;
+    }
+    .info-pages.show-second-page {
+        transform: translateX(-100%);
+    }
+    .info-list {
+        padding-left: 28px;
+        text-align: left;
+        li { margin: 8px 0; }
+    }
+    .info-navigation {
+        position: absolute;
+        top: 10px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        z-index: 4;
+        button {
+            width: 50px;
+            height: 40px;
+            background: hsla(0, 8%, 75%, 0.179);
+            border: none;
+            border-radius: 10px;
+            color: #fff;
+            box-shadow: 6px 3px 9px 0 rgba(0, 0, 0, 0.45);
+            cursor: pointer;
+            &:disabled { opacity: 0.35; cursor: default; }
+            &:active:not(:disabled) { box-shadow: none; }
+        }
+        .info-page-count { font-size: 14px; }
     }
         h3, h2 {
         text-align: center;
         margin-top: 20px;
+    }
+    h2 {
+        font-size: 1.3rem;
     }
     p {
         text-align:start;
@@ -51,7 +99,29 @@
         list-style: disc;
         text-align: start;
     }
-.btn,
+    .btn {
+        display: none;
+        position: absolute;
+        top: 10px;
+        right: 10px;       
+        cursor: pointer;       
+        background: none;
+        color:#ffffff;
+        box-shadow: 0px 0px 12px -1px rgba(49, 48, 48, 0.75);
+        border-radius: 8px;        
+        padding: 10px 10px;
+        border: none;
+        z-index: 5;
+         @media(max-width: 1400px) {
+          
+           
+         }
+        @media(max-width: 600px) {
+             padding: 10px 10px;
+             margin-top: 10px;
+        }
+    }
+
 .btn1 {
         display: none;
         position: absolute;
@@ -64,6 +134,7 @@
         border-radius: 8px;        
         padding: 10px 10px;
         border: none;
+        z-index: 5;
          @media(max-width: 1400px) {
           
            
@@ -79,7 +150,7 @@
     .section-one {
         position: relative;
         .btn1 {
-
+            z-index: 5;
             @media(max-width: 1200px) {
                 top: 5px;
                 right: 80px;

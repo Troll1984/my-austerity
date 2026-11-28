@@ -1,12 +1,15 @@
 @use '../styleFileOur/variables' as vars;
 .back {     
+    display: flex;
+    justify-content: center;   
+    width: 45px;
     position: absolute;
     top: 10px;
-    left: 10px;
+    right: 10px;
     background: hsla(0, 8%, 75%, 0.179);
     cursor: pointer;  
     padding: 10px;
-     border-radius: vars.$radius-button;
+    border-radius: vars.$radius-button;
     z-index: 5;     
     @media(max-width: 600px) {
         padding: 10px;
@@ -14,13 +17,58 @@
         left: 7px;
     }
 }
-.body {
-    display: flex;
-    align-items: center;
-}
+
        
         .info-block {    
                 display: none;
+        flex-direction: column;
+        position: relative;
+        overflow: hidden;   
+        overflow-y: auto;    
+        overflow-x: hidden;
+        box-sizing: border-box;
+        height:  450px;
+        width: 75%;        
+        margin: 100px auto;
+        background: vars.$bg-input;
+        border-radius: vars.$radius-button;
+        scrollbar-width: none;
+        scrollbar-color: #3b2308 transparent;
+        font-size: vars.$font-size-style;
+        font-weight: 500;
+        padding: 10px;
+        h2 {
+            margin-top: 35px;
+            text-align: center;  
+            @media(max-width: 600px) {
+                margin-top: 35px;
+            }                      
+        }              
+        
+        p {
+            line-height: 1.7;
+            width: 75%;
+            margin: 0 auto;
+             @media(max-width: 600px) {
+                width: 100%;
+             }
+        }
+        
+        @media(max-width: 600px) {                  
+                height:  500px; 
+                width: 95%;
+                padding: 15px;
+                
+                
+        } 
+       
+               
+        }
+
+
+
+.donat-block {
+            display: none;
         flex-direction: column;
         position: relative;
         overflow: hidden;   
@@ -35,21 +83,16 @@
         scrollbar-color: #3b2308 transparent;
         font-size: vars.$font-size-style;
         font-weight: 500;
-        padding: 10px;
-        h1 {
-            text-align: center;  
-            @media(max-width: 600px) {
-                margin-top: 35px;
-             }                      
-        }                
+        padding: 10px;       
         h2 {
+             margin-top: 50px;
             text-align: center;    
         }
         p {
             line-height: 1.7;
             width: 75%;
             margin: 0 auto;
-             @media(max-width: 600px) {
+            @media(max-width: 600px) {
                 width: 100%;
              }
         }
@@ -61,7 +104,7 @@
         }
         @media(max-width: 600px) {                 
                  padding: 10px;
-                 height:  700px; 
+                 height:  720px; 
                 margin-top: 25px;       
             } 
                
@@ -98,3 +141,4 @@
         }
     }
 }
+

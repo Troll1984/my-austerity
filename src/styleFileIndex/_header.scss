@@ -1,83 +1,101 @@
 @use '../styleFileOur/variables' as vars;
+
 header {
-    display: flex;
-    flex-direction: column;
-    align-items: center; 
-    @media(max-width: 1200px) {
-        margin-top: 10px;       
-    }
-    @media(max-width: 800px) {
-         margin-top: 10px;
-     }
-    @media(max-width: 600px) {
-        margin-top: 10px;
-    }         
+    position: relative;
+    display: flex; 
+    justify-content: center;  
+    align-items: center;
+    background: none;   
+    box-shadow: vars.$shodow-header;
+    height: 50px;
+    padding: 10px;
+    > .title-wrapper {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: min(100% - 32px, vars.$container-width);
+         @media(max-width: 600px) {
+            width: 100%;
+        }    
+    }    
+        
 }
-.logo,
-.logo1 {
+.logo {
     display: flex;
-    align-items: center;   
-    margin-top: 20px;   
-    @media(max-width: 1400px) {
-        margin-top: 10px;
-    }
+    align-items: center;        
     img#img {
-        width: 200px;
+        width: 50px;
         height: auto;
-        border-radius: 50%;       
-        @media(max-width: 1400px) {
-             width: 130px;
-        }
-        @media(max-width: 670px) {
-            width: 70px;            
+        border-radius: 50%;    
+        box-shadow: vars.$shodow-main;  
+        @media(max-width: 600px) {
+            width: 40px;
         }   
     }
     h1 {
         margin-left: 10px;
-        font-size: 3.5rem;
+        font-size: 1.5rem;
         color: vars.$color-text;
-         @media(max-width: 1400px) {
-            font-size: 3.0rem;
-        }
-        @media(max-width: 470px) {
-            font-size: 2.5rem;
-        }
+        @media(max-width: 600px) {
+            font-size: 1.2rem;
+        }  
     }
 }
 .menu {    
-    display: flex;    
-    > button:first-of-type,
-    > button:last-of-type {    
+    display: flex;   
+    align-items: center; 
+    > button {
         font-size: 1.0rem;
-        background: vars.$bg-template1;                       
+        background: none;                       
         color: vars.$color-text;
-        padding: 10px 15px;      
+        padding: 10px;  
+        height: 45px; 
         border: none;        
-        font-weight: bold;
-        margin-top: 15px;     
-        box-shadow: 7px 3px 14px 1px rgba(0,0,0,0.75);   
+        font-weight: bold; 
+        font-size: 1.1rem;  
+        cursor: pointer;     
+        transition: all 500ms ease;   
+        border-radius: 10px;     
         &:hover { 
            background: vars.$bg-color-button-hover;
-        }
-        cursor: pointer;
-        &:active{
-            transform: scale(0.95);
-            box-shadow: none;            
-        }        
-        @media(max-width: 470px) {
-           font-size: 1rem;
-           padding: 10px 15px;;  
         }      
     }  
+    i {
+        display: flex;
+        align-items: center;
+        justify-content: center;       
+        padding: 10px;
+        width: 50px;
+        height: 45px; 
+        background: none; 
+        font-weight: bold; 
+        font-size: 1.1rem; 
+        cursor: pointer;     
+        transition: all 500ms ease; 
+        &:hover { 
+          background: vars.$bg-color-button-hover;
+          border-radius: 10px;
+        }    
+        } 
+        @media(max-width: 600px) {
+            font-size: 0.8rem;
+        } 
 }
 .menu {
     > button:first-of-type {
-    border-top-left-radius: 10px;
-    border-bottom-left-radius: 10px;   
+    display: flex;
+    align-items: center;   
+    span {
+        font-size: 0.8rem;
+        @media(max-width: 600px) {
+           display:  none;
+        } 
+    }
+     
     }
      > button:last-of-type {
-    border-top-right-radius: 10px;
-    border-bottom-right-radius: 10px;
+    display: flex;
+    align-items: center;
     }   
 }
 #reg {
@@ -91,4 +109,36 @@ header {
 }
 .logo1 img#img.light-toggle {
     z-index: 4000;
+}
+
+
+.menu-barOpen {
+     visibility: hidden;
+    pointer-events: none;
+    position: relative;
+    position: fixed;
+    width: 30%;
+    height:100vh;
+    background: url('../assets/img/background.avif') no-repeat center / cover;
+    box-shadow: -3px 0px 8px 1px rgba(0,0,0,0.75);;
+    position: absolute;
+    opacity: 0;
+    right: 0;
+    top: 0;   
+    transition: opacity 500ms ease;
+    z-index: 10;
+    @media(max-width: 1200px) {
+        width: 50%;
+    }
+    @media(max-width: 600px) {
+        width: 100%;
+    }
+    
+    
+    .btn-barClose {
+        position: absolute;
+        float: right;
+        
+    }
+    
 }

@@ -27,11 +27,11 @@
             box-shadow: -3px -9px 18px -5px rgba(0,0,0,0.66);   
              @media(max-width: 600px) {
                 font-size: 1rem;
-            }             
+            }                 
             &:active {
-            transform: scale(0.95);
-            box-shadow: none;
-        }  
+                transform: scale(0.95);
+                box-shadow: none;
+            }  
+        }
     }
-}
     

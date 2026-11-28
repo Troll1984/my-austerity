@@ -11,4 +11,9 @@
 @use './styleFileIndex/nav';
 @use './styleFileOur/variables';
 @use "flatpickr/dist/flatpickr.css";
+@use './styleAbout/aboutProject.scss';
+@use './styleAbout/coments.scss';
+@use './styleAbout/contact.scss';
+@use './styleAbout/menuBlock.scss';
+@use './about.scss';
 

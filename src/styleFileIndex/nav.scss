@@ -1,50 +1,12 @@
 
 @use '../styleFileOur/variables' as vars;
-.bottom-navigation {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
+.bottom-navigation {   
     display: flex;
     flex-direction: column;  
     box-shadow: -3px -9px 18px -5px rgba(0,0,0,0.66); 
-    .nav {
-       position: static;
-        display: flex;        
-        justify-content: space-between;
-        align-items: center;
-        list-style: none;
-        width: 100%;
-        height: auto;
-        margin: 0;
-        padding: 0;                 
-        > li {
-            background: vars.$bg-template1;
-            font-size: 1.2rem;
-            font-weight: bold;
-            height: 45px;      
-             border-radius: vars.$radius-button;
-            display: flex;
-            justify-content: center;
-            align-items: center;            
-            flex: 1;
-            border: 1px solid vars.$border-nav;           
-            cursor: pointer;      
-            box-shadow: -3px -9px 18px -5px rgba(0,0,0,0.66);     
-            @media(max-width: 600px) {
-                font-size: 1rem;
-            }  
-            &:active {
-                transform: scale(0.95);
-                box-shadow: none;
-            }  
-        }
-    }
-    .nav-up {
-       position: static;
-        display: flex;        
-        justify-content: space-between;
-        align-items: center;
+    .nav {      
+        display: flex;
+        flex-direction: column;       
         list-style: none;
         width: 100%;
         height: auto;
@@ -56,14 +18,17 @@
             font-weight: bold;
             height: 45px;      
             border-radius: vars.$radius-button;
-            text-align: center;
-            flex: 1;
             display: flex;
             justify-content: center;
-            align-items: center;
+            align-items: center;            
+            flex: 1;
             border: 1px solid vars.$border-nav;           
             cursor: pointer;      
-            box-shadow: -3px -9px 18px -5px rgba(0,0,0,0.66);     
+            box-shadow: -3px -9px 18px -5px rgba(0,0,0,0.66); 
+            @media(max-width: 1400px) {
+                height: 50px; 
+                font-size: 1rem;
+            }      
             @media(max-width: 600px) {
                 font-size: 1rem;
             }  
@@ -72,7 +37,7 @@
                 box-shadow: none;
             }  
         }
-    }
+    }    
     
 }
 

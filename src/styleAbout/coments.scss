@@ -1,5 +1,4 @@
 @use '../styleFileOur/variables' as vars;
-
 .comments {
         display: none;
         flex-direction: column;
@@ -8,16 +7,19 @@
         overflow-y: auto;    
         overflow-x: hidden;
         box-sizing: border-box;
-        height: 800px;
-        margin-top: 100px;
+        width: 75%;
+        height: 750px;
+        margin: 100px auto;
         background: vars.$bg-input;
         border-radius: vars.$radius-button;
         scrollbar-width: none;
         scrollbar-color: #3b2308 transparent;
-        font-size: vars.$font-size-style;
+        font-size: 1rem;
         font-weight: 500;
         padding: 10px;
+        font-size: 1.0rem;
         h2 {
+           
             margin-top: 50px;
             text-align: center;
         }
@@ -43,33 +45,20 @@
         @media(max-width: 1200px) {
                 height:  950px;
         }
+        @media(max-width: 800px) {
+                height:  750px;
+        }
         @media(max-width: 600px) {
-                 margin-top: 20px;
+                 width: 95%;
                  padding: 10px;
-                 height:  650px;
+                 height:  600px;
+                
         }          
 }    
 
-#form-comments {
-    button {
-            width: 140px;
-            height: 50px;
-            border-radius: vars.$radius-button;
-            background: vars.$bg-template1;
-            color: vars.$color-text;
-            border: none;            
-            font-weight: bold;   
-            box-shadow: 7px 3px 14px 1px rgba(0,0,0,0.75); 
-    }
-}
 
-#form-comments {    
-    width: min(100%, 720px);
-         
-    display: flex;
-    flex-direction: column;   
-    gap: 10px;
-}
+
+
 
 #form-comments textarea {
     width: 100%;
@@ -79,7 +68,7 @@
     padding: 10px;
     background: #fff;  
     margin: 0 auto; 
-      
+    font-size: 1.2rem;  
     border: none;
     @media(max-width: 600px) {
                width: 90%;
@@ -92,7 +81,7 @@
     
 }
 #form-comments button {   
-   width: 130px;
+   width: 150px;
    height: 50px;
     border-radius: 10px;     
     color: #fff;
@@ -121,23 +110,30 @@
         } 
 }
 #form-comments h3 {
+    font-size: 1.5rem;
     color: #fff;
 }
+#com {
+    font-size: 1.2rem;
+}
+
 .comment {
+    width: 100%;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    min-height: 100px;
+    min-height: auto;
+    box-sizing: border-box;
     border-radius: 7px;
     color: #000;
     background: #fff;
-    padding: 15px;
+    padding: 10px 15px;
     margin-bottom: 10px;
 }
 .comment .info h1 {
     margin-bottom: 10px;
 }
-.comment-info { min-width: 0; overflow-wrap: anywhere; }
+.comment-info {  overflow-wrap: anywhere; }
 .comment-info h3 { margin: 0 0 8px; }
 .comment-info p { margin: 0; white-space: pre-wrap; }
 .comment > button { flex: 0 0 auto; }

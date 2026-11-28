@@ -1,16 +1,11 @@
 import { supabase } from '../supabase';
-import { getElement } from '../componetsOur/dom';
-
-const formComments = document.querySelector<HTMLFormElement>('#form-comments');
-if (!formComments) {
-    throw new Error('Форма комментариев не найдена');
-}
-const showComments = getElement('.show-comments');
-const counter = getElement('#counter');
-
-const commentInput = formComments.elements.namedItem('comment');
-if (!(commentInput instanceof HTMLTextAreaElement)) {
-    throw new Error('Поля форми коментарів не знайдені');
+function getCommentsElements() {
+    const form = document.querySelector<HTMLFormElement>('#form-comments');
+    const input = form?.elements.namedItem('comment');
+    const showComments = document.querySelector<HTMLElement>('.show-comments');
+    const counter = document.querySelector<HTMLElement>('#counter');
+    if (!form || !(input instanceof HTMLTextAreaElement) || !showComments || !counter) return null;
+    return { form, input, showComments, counter };
 }
 
 type Comment = {
@@ -35,10 +30,12 @@ async function getComments(): Promise<Comment[]> {
     return data as Comment[];
 }
 
-//
-formComments.addEventListener('submit', async function(event): Promise<void> {
+document.addEventListener('submit', async function(event): Promise<void> {
+    if (!(event.target instanceof HTMLFormElement) || event.target.id !== 'form-comments') return;
+    const elements = getCommentsElements();
+    if (!elements) return;
     event.preventDefault();
-    const comment = commentInput.value.trim();
+    const comment = elements.input.value.trim();
     if (!comment) {
         return;
     }
@@ -76,13 +73,15 @@ const nickname = profile.nickname;
         alert('Не вдалося зберегти коментар.');
         return;
     }
-    formComments.reset();
+    elements.form.reset();
     await addNewComment();
 });
-//
 
 
 async function showCommetar(): Promise<void> {
+    const elements = getCommentsElements();
+    if (!elements) return;
+    const { showComments, counter } = elements;
     showComments.replaceChildren();
 
     const { data: { user } } = await supabase.auth.getUser();
@@ -124,6 +123,9 @@ async function showCommetar(): Promise<void> {
 
 
 async function addNewComment(): Promise<void> {
+    const elements = getCommentsElements();
+    if (!elements) return;
+    const { showComments, counter } = elements;
     const { data: { user } } = await supabase.auth.getUser();
 
     if (!user) {
@@ -173,10 +175,13 @@ async function addNewComment(): Promise<void> {
 
 
 
-showComments.addEventListener('click', async function(event): Promise<void> {
+document.addEventListener('click', async function(event): Promise<void> {
     if (!(event.target instanceof Element)) {
         return;
     }
+    const elements = getCommentsElements();
+    if (!elements) return;
+    const { showComments, counter } = elements;
     const button = event.target.closest<HTMLButtonElement>('button[data-id]');
     if (!button || !showComments.contains(button)) {
         return;
@@ -210,4 +215,7 @@ if (item) {
 counter.textContent = String(Math.max(0, Number(counter.textContent) - 1));
 });
 showCommetar();
+window.addEventListener('languageChanged', () => {
+    void showCommetar();
+});
    

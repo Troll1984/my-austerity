@@ -3,10 +3,10 @@ import './example.scss';
 
 import './componetsIndex/auth';
 import './componetsExample/exampleCards';
-import './componetsOur/aboutLanguage';
+import './componetsOur/pageLanguage';
 import './componetsExample/exempleSaveCards';
 import './componetsExample/sliderExample';
-import './componetsIndex/shodowToggle'; 
+
 
 
 

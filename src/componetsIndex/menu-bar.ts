@@ -1,17 +1,27 @@
 const menuBar = document.querySelector<HTMLElement>('#menu-bar');
 const menuBarOpen = document.querySelector<HTMLElement>('.menu-barOpen');
 const btnBarClose = document.querySelector<HTMLButtonElement>('.btn-barClose');
+const blockMenu = document.querySelector<HTMLElement>('.block-menu');
+
+function setMenuOpen(open: boolean): void {
+  if (!menuBarOpen) return;
+  menuBarOpen.classList.toggle('is-open', open);
+  menuBar?.setAttribute('aria-expanded', String(open));
+}
+
+export function closeMenuBar(): void {
+  setMenuOpen(false);
+}
 
 menuBar?.addEventListener('click', () => {
   if (!menuBarOpen) return;
-  menuBarOpen.style.opacity = '1';
-  menuBarOpen.style.visibility = 'visible';
-  menuBarOpen.style.pointerEvents = 'auto';
+  const opening = !menuBarOpen.classList.contains('is-open');
+  if (opening) {
+    blockMenu && (blockMenu.style.display = 'flex');
+  }
+  setMenuOpen(opening);
 });
 
 btnBarClose?.addEventListener('click', () => {
-  if (!menuBarOpen) return;
-  menuBarOpen.style.opacity = '0';
-  menuBarOpen.style.visibility = 'hidden';
-  menuBarOpen.style.pointerEvents = 'none';
+  closeMenuBar();
 });

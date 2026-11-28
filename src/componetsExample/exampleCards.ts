@@ -75,7 +75,7 @@ btnClose?.addEventListener('click', () => {
     const params = new URLSearchParams(window.location.search);
     const from = params.get('from');   
         if (from === 'buttons') {
-            window.location.href = './about.html';
+            window.location.href = './index.html';
         } else {
            window.location.href = './example.html';
         }  

@@ -71,18 +71,20 @@ if (politic) {
      const ukrainianHtml = politic.innerHTML;
       const englishHtml = `<div>
       <div class="button"><button class="button-arrow-right"><i class="fa-solid fa-right-long"></i></button></div>  
-    <h1>🔐 Privacy Policy</h1>
-    <h3>Askeza</h3>
-    <p>Last updated: 08.11.2026</p>
+      <div class="pol-info">
+        <h1>Privacy Policy</h1>
+        <h2>My Askesa</h2>
+        <p>Last updated: 08.11.2026</p>
+      </div>
 
     <ul class="listGen">
-      <li>📌 General Provisions
+      <li><h3>General Provisions</h3>
         <p>"Askeza" - is an application for creating, planning, and tracking personal askesis, habits, and goals.
           We respect users' privacy and strive to ensure the proper protection of their personal data.
           By using Askeza, you agree to the terms of this Privacy Policy.</p>
       </li>
 
-      <li>📋 What Data We Collect
+      <li><h3>What Data We Collect</h3>
         <p>The following data may be used to operate the application:</p>
         <ul class="listUsualy">
           <li>email address required for registration and authentication;</li>
@@ -93,14 +95,14 @@ if (politic) {
         </ul>
       </li>
 
-      <li>🛡️ Data Storage and Protection
+      <li><h3>Data Storage and Protection</h3>
         <p>The Supabase platform is used to store data and provide authentication.
           AES-256-GCM encryption is used to provide additional protection for askesis data.
           Encryption and decryption are performed automatically when the relevant data is saved and retrieved.
           We take technical measures to protect information against unauthorized access, loss, or disclosure.</p>
       </li>
 
-      <li>⚙️ Use of Data
+      <li><h3>Use of Data</h3>
         <p>The collected information is used exclusively for:</p>
         <ul class="listUsualy">
           <li>providing the application's core features;</li>
@@ -110,12 +112,12 @@ if (politic) {
         </ul>
       </li>
 
-      <li>🤝 Sharing Data with Third Parties
+      <li><h3>Sharing Data with Third Parties</h3>
         <p>Data may be processed by third-party technical services that support the operation of the application, including Supabase and Vercel.
           We do not sell users' personal data.</p>
       </li>
 
-      <li>👤 User Rights
+      <li><h3>User Rights</h3>
         <p>Users have the right to:</p>
         <ul class="listUsualy">
           <li>request information about their data;</li>
@@ -125,25 +127,27 @@ if (politic) {
         </ul>
       </li>
 
-      <li>🔄 Changes to This Policy
+      <li><h3>Changes to This Policy</h3>
         <p>We reserve the right to update this Privacy Policy. The current version is always available on this page.</p>
       </li>
     </ul>
           </div>`;
       const dutchHtml =  `<div>
       <div class="button"><button class="button-arrow-right"><i class="fa-solid fa-right-long"></i></button></div>  
-      <h1>🔐 Privacybeleid</h1>
-<h3>My Askesa</h3>
-<p>Laatst bijgewerkt: 08.11.2026</p>
+      <div class="pol-info">
+        <h1>Privacybeleid</h1>
+        <h2>My Askesa</h2>
+        <p>Laatst bijgewerkt: 08.11.2026</p>
+      </div>
 
 <ul class="listGen">
-  <li>📌 Algemene bepalingen
+  <li><h3>Algemene bepalingen</h3>
     <p>"My Askesa" - is een applicatie voor het creëren, plannen en bijhouden van persoonlijke askese, gewoonten en doelen.
       Wij respecteren de privacy van onze gebruikers en streven ernaar hun persoonsgegevens goed te beschermen.
       Door Askeza te gebruiken, gaat u akkoord met de bepalingen van dit privacybeleid.</p>
   </li>
 
-  <li>📋 Welke gegevens verzamelen wij?
+  <li><h3>Welke gegevens verzamelen wij?</h3>
     <p>Voor het functioneren van de applicatie kunnen de volgende gegevens worden gebruikt:</p>
     <ul class="listUsualy">
       <li>e-mailadres dat nodig is voor registratie en authenticatie;</li>
@@ -154,14 +158,14 @@ if (politic) {
     </ul>
   </li>
 
-  <li>🛡️ Gegevensopslag en -beveiliging
+  <li><h3>Gegevensopslag en -beveiliging</h3>
     <p>Het Supabase-platform wordt gebruikt voor gegevensopslag en gebruikersauthenticatie.
       Voor extra bescherming van askesegegevens wordt AES-256-GCM-versleuteling toegepast.
       Het versleutelen en ontsleutelen gebeurt automatisch bij het opslaan en ophalen van de betreffende gegevens.
       Wij nemen technische maatregelen om informatie te beschermen tegen ongeoorloofde toegang, verlies of openbaarmaking.</p>
   </li>
 
-  <li>⚙️ Gebruik van gegevens
+  <li><h3>Gebruik van gegevens</h3>
     <p>De verzamelde informatie wordt uitsluitend gebruikt voor:</p>
     <ul class="listUsualy">
       <li>het aanbieden van de belangrijkste functies van de applicatie;</li>
@@ -171,12 +175,12 @@ if (politic) {
     </ul>
   </li>
 
-  <li>🤝 Gegevens delen met derden
+  <li><h3>Gegevens delen met derden</h3>
     <p>Gegevens kunnen worden verwerkt door externe technische diensten die nodig zijn voor het functioneren van de applicatie, waaronder Supabase en Vercel.
       Wij verkopen geen persoonsgegevens van gebruikers.</p>
   </li>
 
-  <li>👤 Rechten van gebruikers
+  <li><h3>Rechten van gebruikers</h3>
     <p>Gebruikers hebben het recht om:</p>
     <ul class="listUsualy">
       <li>informatie over hun gegevens op te vragen;</li>
@@ -186,7 +190,7 @@ if (politic) {
     </ul>
   </li>
 
-  <li>🔄 Wijzigingen in dit privacybeleid
+  <li><h3>Wijzigingen in dit privacybeleid</h3>
     <p>Wij behouden ons het recht voor om dit privacybeleid bij te werken. De actuele versie is altijd beschikbaar op deze pagina.</p>
   </li>
 </ul>
@@ -221,11 +225,13 @@ if ( condit) {
     Askeza is a personal organization and self-discipline tool and does not guarantee specific results.</p>
   </li>
   <li><h3>📋 Rules of Use</h3>
-    <p>When using the application, users are prohibited from:
-    using the service in violation of applicable laws;
-    attempting to gain unauthorized access to other users' data;
-    interfering with the operation of the application's backend or infrastructure;
-    using the application for harmful or illegal activities.</p>
+    <p>When using the application, users are prohibited from:</p>
+    <ul class="listUsualy">
+      <li>using the service in violation of applicable laws;</li>
+      <li>attempting to gain unauthorized access to other users' data;</li>
+      <li>interfering with the operation of the application's backend or infrastructure;</li>
+      <li>using the application for harmful or illegal activities.</li>
+    </ul>
   </li>
   <li><h3>🛠️ Service Availability</h3>
     <p>We strive to ensure the stable operation of Askeza but do not guarantee uninterrupted service availability.
@@ -257,11 +263,13 @@ if ( condit) {
     Askeza is een hulpmiddel voor persoonlijke organisatie en zelfdiscipline en garandeert geen specifieke resultaten.</p>
   </li>
   <li><h3>📋 Gebruiksregels</h3>
-    <p>Bij het gebruik van de applicatie is het verboden om:
-    de dienst te gebruiken in strijd met de geldende wetgeving;
-    te proberen ongeoorloofde toegang te krijgen tot gegevens van andere gebruikers;
-    de werking van de serveromgeving of infrastructuur van de applicatie te verstoren;
-    de applicatie te gebruiken voor schadelijke of illegale activiteiten.</p>
+    <p>Bij het gebruik van de applicatie is het verboden om:</p>
+    <ul class="listUsualy">
+      <li>de dienst te gebruiken in strijd met de geldende wetgeving;</li>
+      <li>te proberen ongeoorloofde toegang te krijgen tot gegevens van andere gebruikers;</li>
+      <li>de werking van de serveromgeving of infrastructuur van de applicatie te verstoren;</li>
+      <li>de applicatie te gebruiken voor schadelijke of illegale activiteiten.</li>
+    </ul>
   </li>
   <li><h3>🛠️ Beschikbaarheid van de dienst</h3>
     <p>We streven ernaar Askeza stabiel te laten functioneren, maar garanderen geen ononderbroken beschikbaarheid van de dienst.
@@ -332,7 +340,7 @@ if(donatBlock) {
     Thank you for being part of Askeza! ❤️</p>
         <div class="donat">
           <a href="https://send.monobank.ua/jar/ABHtdrHpUN" target="_blank" rel="noopener noreferrer" class="support-btn"><i class="fa-solid fa-mug-saucer"></i>☕ Support via Monobank ❤️</a>
-          <a href="https://donatello.to/Developer-Apps"target="_blank"rel="noopener noreferrer"class="support-btn"><i class="fa-solid fa-mug-hot"></i>☕ Support via Donatello ❤️</a>  
+          <a href="https://donatello.to/Developer-Apps" target="_blank" rel="noopener noreferrer" class="support-btn"><i class="fa-solid fa-mug-hot"></i>☕ Support via Donatello ❤️</a>  
         </div>          
   </div>`;
 
@@ -344,7 +352,7 @@ if(donatBlock) {
     Bedankt dat je deel uitmaakt van Askeza! ❤️</p>
         <div class="donat">
             <a href="https://send.monobank.ua/jar/ABHtdrHpUN" target="_blank" rel="noopener noreferrer" class="support-btn"><i class="fa-solid fa-mug-saucer"></i>☕ Steun via Monobank ❤️</a>
-            <a href="https://donatello.to/Developer-Apps"target="_blank"rel="noopener noreferrer"class="support-btn"><i class="fa-solid fa-mug-hot"></i>☕ Steun via Donatello ❤️</a>  
+            <a href="https://donatello.to/Developer-Apps" target="_blank" rel="noopener noreferrer" class="support-btn"><i class="fa-solid fa-mug-hot"></i>☕ Steun via Donatello ❤️</a>  
         </div>        
    
   </div>`;

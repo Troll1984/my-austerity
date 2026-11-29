@@ -6,6 +6,7 @@
 @use './styleFileIndex/nav';
 @use './styleFileOur/variables';
 @use "flatpickr/dist/flatpickr.css";
+@use './styleFileIndex/subscrip.scss';
 /* Privacy and terms panel */
 .wrapper-politic {
     display: none;

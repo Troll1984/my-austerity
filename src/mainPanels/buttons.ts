@@ -15,41 +15,57 @@ const Subscrip = document.querySelector<HTMLElement>('.Subscrip');
 const btnSupport = document.querySelector<HTMLButtonElement>('.btn-support');
 const donatBlock = document.querySelector<HTMLElement>('.donat-block');
 const container = document.querySelector<HTMLElement>('.container');
-const menuBarOpen = document.querySelector<HTMLElement>('.menu-barOpen');
 const contact = document.querySelector<HTMLElement>('.contact');
 const btnContact = document.querySelector<HTMLButtonElement>('.btn-contact');
 const reg = document.querySelector<HTMLButtonElement>('#reg');
+const btnSub = document.querySelector<HTMLButtonElement>('.btn-sub');
+const subscrip = document.querySelector<HTMLElement>('.subscrip');
+
+const contentPanels = [infoBlock, comments, contact, donatBlock, privacyView, subscrip]
+    .filter((panel): panel is HTMLElement => panel !== null);
+
+function hideContentPanels(): void {
+    contentPanels.forEach((panel) => { panel.style.display = 'none'; });
+}
+
+function openContentPanel(panel: HTMLElement, display: 'flex' | 'block' = 'flex'): void {
+    hideContentPanels();
+    panel.style.display = display;
+    if (blockMenu) blockMenu.style.display = 'none';
+    if (container) container.style.display = 'none';
+    if (reg) reg.style.display = 'flex';
+    closeMenuBar();
+}
+
+function returnToMain(): void {
+    hideContentPanels();
+    if (blockMenu) blockMenu.style.display = 'flex';
+    if (container) container.style.display = 'flex';
+    if (reg) reg.style.display = 'flex';
+    closeMenuBar();
+}
+
 
 
 btnSupport?.addEventListener('click', () => {
-    if (!donatBlock || !blockMenu || !container || !menuBarOpen || !reg) return;
-    if (infoBlock) infoBlock.style.display = 'none';
-    if (comments) comments.style.display = 'none';
-    if (contact) contact.style.display = 'none';
-    if (privacyView) privacyView.style.display = 'none';
-    donatBlock.style.display = 'flex';
-    blockMenu.style.display = 'none';
-    container.style.display = 'none';
-    closeMenuBar();
-    reg.style.display = 'flex';
+    if (donatBlock) openContentPanel(donatBlock);
+})
+
+subscrip?.addEventListener('click', () => {
+    alert('Цей розділ перебуває у розробці')
 })
 
 Subscrip?.addEventListener('click', () => {
-    alert('Цей розділ перебуває в розробці.');
+    if (subscrip) openContentPanel(subscrip);
+})
+
+btnSub?.addEventListener('click', () => {
+    returnToMain();
 })
 
 //Про додаток
 btnApp?.addEventListener('click', () => {
-    if(!infoBlock || !blockMenu || !container || !menuBarOpen || !reg) return      
-    if (comments) comments.style.display = 'none';
-    if (contact) contact.style.display = 'none';
-    if (privacyView) privacyView.style.display = 'none';
-    if (donatBlock) donatBlock.style.display = 'none';
-    infoBlock.style.display = 'flex';
-    blockMenu.style.display = 'none'; 
-    container.style.display = 'none';
-    closeMenuBar();
-    reg.style.display = 'flex';
+    if (infoBlock) openContentPanel(infoBlock);
 })
 //Назад
 document.addEventListener('click', (event) => {
@@ -57,47 +73,17 @@ document.addEventListener('click', (event) => {
     const btn = event.target.closest<HTMLElement>('.back');
     if (!btn || privacyView?.contains(btn)) return;
 
-    if (donatBlock && donatBlock.contains(btn)) {
-        donatBlock.style.display = 'none';
-        if (blockMenu) blockMenu.style.display = 'flex';
-        if (container) container.style.display = 'flex';
-        if (reg) reg.style.display = 'flex';
-        return;
-    }
-    if(!infoBlock || !container || !blockMenu || !comments || !contact || !reg) return;
-    infoBlock.style.display = 'none';
-    container.style.display = 'flex';
-    blockMenu.style.display = 'flex';
-    comments.style.display = 'none';
-    contact.style.display = 'none';
-    reg.style.display = 'flex';
+    if (!contentPanels.some((panel) => panel.contains(btn))) return;
+    returnToMain();
 });
 
 //Коменти
 btnComments?.addEventListener('click', () => {
-    if(!comments || !blockMenu ||!container || !menuBarOpen || !reg) return;
-    if (infoBlock) infoBlock.style.display = 'none';
-    if (contact) contact.style.display = 'none';
-    if (privacyView) privacyView.style.display = 'none';
-    if (donatBlock) donatBlock.style.display = 'none';
-    comments.style.display = 'block';
-    blockMenu.style.display = 'none';
-    container.style.display = 'none';
-    closeMenuBar();
-     reg.style.display = 'flex';
+    if (comments) openContentPanel(comments, 'block');
 })
 //Контакти
 btnContact?.addEventListener('click', () => {
-    if(!contact || !blockMenu ||!container ||  !menuBarOpen || !container || !reg ) return;
-    if (infoBlock) infoBlock.style.display = 'none';
-    if (comments) comments.style.display = 'none';
-    if (privacyView) privacyView.style.display = 'none';
-    if (donatBlock) donatBlock.style.display = 'none';
-    contact.style.display = 'flex';
-    blockMenu.style.display = 'none';
-    container.style.display = 'none';
-    closeMenuBar();
-    reg.style.display = 'flex';
+    if (contact) openContentPanel(contact);
 })
 //Шаблони
 temple?.addEventListener('click', () => {

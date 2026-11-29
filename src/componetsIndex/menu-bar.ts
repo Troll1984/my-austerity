@@ -3,6 +3,10 @@ const menuBarOpen = document.querySelector<HTMLElement>('.menu-barOpen');
 const btnBarClose = document.querySelector<HTMLButtonElement>('.btn-barClose');
 const blockMenu = document.querySelector<HTMLElement>('.block-menu');
 
+
+
+
+
 function setMenuOpen(open: boolean): void {
   if (!menuBarOpen) return;
   menuBarOpen.classList.toggle('is-open', open);

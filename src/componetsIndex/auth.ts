@@ -18,14 +18,22 @@ authContainer.innerHTML = `
     <input id="auth-password" type="password" placeholder="Мінімум 8 символів" autocomplete="current-password" minlength="8" required/>
     <button id="auth-submit" type="submit" data-translate="btnAuth">Sign in</button>
   </form>
-     <button id="language-button-auth" data-translate="language">EN</button>
+     <button id="language-button-auth"><span class="fi fi-gb"></span></button>
      <button id="auth-toggle" type="button">Sign in</button>
     
     <p id="auth-message" role="status"></p>
     <button id="auth-resend" type="button" hidden>Отправить письмо ещё раз</button>
     <span id="close"><i class="fa-solid fa-xmark"></i></span>
   </div>`;
-
+const flags = {
+  uk: 'ua',
+  en: 'gb',
+  nl: 'nl'
+};
+function updateLanguageButton() {
+  languageBtn.innerHTML =
+    `<span class="fi fi-${flags[currentLanguage]}"></span> ${currentLanguage.toUpperCase()}`;
+}
 document.body.prepend(authContainer);
 const nicknameInput = document.querySelector<HTMLInputElement>('#auth-nickname')!;
 const nicknameLabel = nicknameInput.previousElementSibling as HTMLLabelElement;
@@ -45,8 +53,6 @@ const languageBtn = document.querySelector<HTMLButtonElement>('#language-button-
 
 let isSignUp = false;
 function updateAuthTexts(): void {
-  updateLanguage();
-
   const language = currentLanguage;
   const t = translations[language];
 
@@ -70,12 +76,15 @@ passwordInput.autocomplete = isSignUp
 }
 updateAuthTexts();
 
- languageBtn.textContent = currentLanguage.toUpperCase(); 
+
+updateLanguageButton();
+window.addEventListener('languageChanged', () => {
+  updateAuthTexts();
+  updateLanguageButton();
+});
+
  languageBtn.addEventListener('click', () => { 
   toggleLanguage();
-  updateAuthTexts(); 
-  languageBtn.textContent = currentLanguage.toUpperCase(); 
-  window.dispatchEvent(new Event('languageChanged')); 
 });
 
 authToggle.addEventListener('click', () => { 

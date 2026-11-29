@@ -1,4 +1,4 @@
-import sound3 from '../assets/sound/sound-3.mp3';
+
 export const translations = {
   uk: {  
    btnVideo: 'Навчальне відео ',
@@ -136,13 +136,40 @@ type Language = 'uk' | 'en' | 'nl';
 const savedLanguage = sessionStorage.getItem('language');
 
 export let currentLanguage: Language = savedLanguage === 'uk' || savedLanguage === 'nl' ? savedLanguage : 'en';
+export const languageButton = document.querySelector<HTMLButtonElement>('#language-button');
+export const langCurrent = document.querySelector<HTMLElement>('.lang-current');
 
+const flags: Record<Language, string> = {
+  uk: 'ua',
+  en: 'gb',
+  nl: 'nl'
+};
+if (languageButton) {
+  languageButton.innerHTML = `<span class="fi fi-${flags[currentLanguage]}"></span>`;
+}
+document.querySelectorAll<HTMLElement>('.lang-current li').forEach(item => {
+  item.addEventListener('click', () => {
+    if (!translations[item.id as Language] || !languageButton || !langCurrent) return;
+    currentLanguage = item.id as Language;
+    sessionStorage.setItem('language', currentLanguage);
+    updateLanguage();
+    langCurrent.classList.remove('active');
+  })
+})
 export function toggleLanguage(): void { 
-  currentLanguage = currentLanguage === 'uk' ? 'en' : currentLanguage === 'en' ? 'nl' : 'uk'; sessionStorage.setItem('language', currentLanguage); 
+  currentLanguage = currentLanguage === 'uk' ? 'en' : currentLanguage === 'en' ? 'nl' : 'uk';
+  sessionStorage.setItem('language', currentLanguage);
   updateLanguage(); 
 } 
 
+
+
+
+
 export function updateLanguage(): void { 
+  if (languageButton) {
+    languageButton.innerHTML = `<span class="fi fi-${flags[currentLanguage]}"></span>`;
+  }
   document.querySelectorAll<HTMLElement>('[data-translate]').forEach((element) => { 
     const key = element.dataset.translate as keyof typeof translations.en; 
     const translation = translations[currentLanguage][key]; 
@@ -151,16 +178,17 @@ export function updateLanguage(): void {
       } 
   }); 
   document.documentElement.lang = currentLanguage;
+  window.dispatchEvent(new Event('languageChanged'));
 }
-export const languageButton = document.querySelector<HTMLButtonElement>('#language-button');
-const clickSound1 = new Audio(sound3);
-clickSound1.volume = 0.5;
+
+
+
+
 // Кнопка смены языка на главной стрпнице
 languageButton?.addEventListener('click', () => {
-  clickSound1.currentTime = 0;
-  clickSound1.play();
-    toggleLanguage();
-    window.dispatchEvent(new Event('languageChanged'));
+   langCurrent?.classList.toggle('active');   
+  
 });
+
 
 updateLanguage();

@@ -1,4 +1,5 @@
 import '@fortawesome/fontawesome-free/css/all.min.css';
+import 'flag-icons/css/flag-icons.min.css';
 import sound2 from './assets/sound/sound-2.mp3';
 import './style.scss'
 import { datePicker } from './componetsIndex/calendar';

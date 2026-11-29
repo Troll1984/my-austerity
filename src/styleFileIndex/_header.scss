@@ -44,6 +44,9 @@ header {
 .menu {    
     display: flex;   
     align-items: center; 
+    position: relative;
+    flex-shrink: 0;
+    gap: 4px;
     > button {
         font-size: 1.0rem;
         background: none;                       
@@ -87,9 +90,6 @@ header {
     align-items: center;   
     span {
         font-size: 0.8rem;
-        @media(max-width: 600px) {
-           display:  none;
-        } 
     }
      
     }
@@ -97,6 +97,29 @@ header {
     display: flex;
     align-items: center;
     }   
+}
+
+@media(max-width: 600px) {
+    header > .title-wrapper {
+        gap: 8px;
+    }
+
+    .logo {
+        min-width: 0;
+        gap: 6px;
+
+        h1 {
+            margin-left: 0;
+            white-space: nowrap;
+        }
+    }
+
+    .menu > button:first-of-type {
+        width: 44px;
+        min-width: 44px;
+        padding: 0;
+        justify-content: center;
+    }
 }
 #reg {
   display: inline-flex;

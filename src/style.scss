@@ -13,8 +13,8 @@
     box-sizing: border-box;
     width: min(100% - 32px, variables.$container-width);
     height: min(82vh, 850px);
-    max-height: calc(100dvh - 100px);
-    min-height: 360px;
+    height: 850px;
+    
     margin: 24px auto;
     padding: 8px;
     overflow: hidden;
@@ -22,6 +22,13 @@
     border-radius: 14px;
     font-size: 1rem;
     font-weight: 500;
+    @media(max-width: 1400px) {
+       height: 600px;
+    }
+    @media(max-width: 1200px) {
+        height: 100vh;         
+    }
+    
 
     .politic,
     .condit {
@@ -255,7 +262,9 @@
                 width: 100%;
              }
         }
-        
+        @media(max-width: 1400px) {
+            height:  500px; 
+        }
         @media(max-width: 600px) {                  
                 height:  500px; 
                 width: 95%;
@@ -300,7 +309,7 @@
              }
         }
         @media(max-width: 1400px) {
-                height:  600px;
+                height:  500px;
         } 
         @media(max-width: 1200px) {
                 height:  950px;
@@ -309,10 +318,10 @@
                 height:  750px;
         }
         @media(max-width: 600px) {                 
-                 padding: 10px;
+                 padding: 15px;
                  height:  650px; 
                  margin: 30px auto; 
-                  width: 95%;      
+                  width: 90%;      
             } 
                
         }
@@ -391,7 +400,7 @@
             }
         }
         @media(max-width: 1400px) {
-                height:  650px;
+                height:  600px;
                  margin: 30px auto;
         } 
         @media(max-width: 1200px) {
@@ -401,8 +410,8 @@
                 height:  750px;
         }
         @media(max-width: 600px) {
-                 width: 95%;
-                 padding: 10px;
+                 width: 90%;
+                 padding: 15px;
                  height:  600px;
                   margin: 30px auto;
                 
@@ -499,22 +508,23 @@
     gap: 15px;
     position: relative;
     width: 75%;
-    min-height: 700px;
+    min-height: 550px;
     background: variables.$bg-input; 
     border-radius: 10px;
     margin: 100px auto;
+    padding: 10px;
      @media(max-width: 1400px) {
         margin: 30px auto;
      }
      @media(max-width: 600px) {
         margin-top: 100px;
-         width: 95%;
-         height: 600px;
+         width: 90%;
+         height: 5500px;
          margin: 30px auto;
      }
     .icon-site {       
-        width: 200px;
-        height: 200px;
+        width: 170px;
+        height: 150px;
         border-radius: 50%;
         overflow: hidden;
         margin-top: 10px;
@@ -529,13 +539,13 @@
     }
     .contact-info {
         width: 500px;
-        height: 300px;
+        height: 250px;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;       
         border-radius: 10px;
-        padding: 15px;
+        padding: 10px;
         gap: 10px;
         box-shadow: -1px 1px 15px 5px rgba(0,0,0,0.75);
         background:  linear-gradient(90deg,rgba(66, 50, 29, 0.9) 50%, rgba(26, 17, 5, 0.8) 100%);

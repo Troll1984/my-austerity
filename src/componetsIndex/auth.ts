@@ -28,7 +28,7 @@ authContainer.innerHTML = `
 const flags = {
   uk: 'ua',
   en: 'gb',
-  nl: 'nl'
+  nl: 'nl' 
 };
 function updateLanguageButton() {
   languageBtn.innerHTML =

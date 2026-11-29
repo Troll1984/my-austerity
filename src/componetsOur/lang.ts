@@ -161,7 +161,7 @@ export function toggleLanguage(): void {
   sessionStorage.setItem('language', currentLanguage);
   updateLanguage(); 
 } 
-
+ 
 
 
 

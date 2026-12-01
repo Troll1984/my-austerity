@@ -144,8 +144,13 @@ const flags: Record<Language, string> = {
   en: 'gb',
   nl: 'nl'
 };
+const words: Record<Language, string> = {
+  uk: 'UK',
+  en: 'EN',
+  nl: 'NL'
+};
 if (languageButton) {
-  languageButton.innerHTML = `<span class="fi fi-${flags[currentLanguage]}"></span>`;
+  languageButton.innerHTML = `<span >${words[currentLanguage]}</span><span class="fi fi-${flags[currentLanguage]}"></span>`;
 }
 document.querySelectorAll<HTMLElement>('.lang-current li').forEach(item => {
   item.addEventListener('click', () => {
@@ -168,7 +173,7 @@ export function toggleLanguage(): void {
 
 export function updateLanguage(): void { 
   if (languageButton) {
-    languageButton.innerHTML = `<span class="fi fi-${flags[currentLanguage]}"></span>`;
+    languageButton.innerHTML = `<span class="words" >${words[currentLanguage]}</span><span id="flag" class="fi fi-${flags[currentLanguage]}"></span>`;
   }
   document.querySelectorAll<HTMLElement>('[data-translate]').forEach((element) => { 
     const key = element.dataset.translate as keyof typeof translations.en; 

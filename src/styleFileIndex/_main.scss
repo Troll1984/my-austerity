@@ -1,30 +1,49 @@
 @use '../styleFileOur/variables' as vars;
-#reg {
+#reg {    
+    align-items: center;
+    gap: 5px;
     display: flex;
     justify-content: center;
     align-items: center;
-        position: absolute;
-        left: 50%;
-        top: 70px;
-        transform: translateX(-50%);
-        font-size: 1.0rem;
-        background: none;                       
-        color: vars.$color-text;
-        padding: 15px;  
-        width: 170px;
-        height: 45px; 
-        border: none;        
-        font-weight: bold; 
-        font-size: 1.1rem;  
-        cursor: pointer;     
-        transition: all 500ms ease;   
-        border-radius: 10px;        
-        margin: 0 auto;
-        background: vars.$bg-template1;
-        @media(max-width: 1200px) {
+    position: absolute;
+    left: 50%;
+    top: 70px;
+    transform: translateX(-50%);
+    font-size: 1.0rem;
+    background: none;                       
+    color: vars.$color-text;
+    padding: 15px;  
+    width: 170px;
+    height: 45px; 
+    border: vars.$border-color; 
+    box-shadow: vars.$box-shodow-border;       
+    font-weight: bold; 
+    font-size: 1.1rem;  
+    cursor: pointer;     
+    transition: background 500ms ease, box-shadow 500ms ease;  
+    border-radius: 10px;        
+    background: vars.$bg-template;
+    z-index: 2;
+    &:hover { 
+        background: vars.$bg-color-button-hover;
+    }        
+    &:active{
+        transform: scale(0.95);
+        box-shadow: none;                
+    }          
+    @media(max-width: 1400px){
         margin-top: 20px;
+        &:hover { 
+            background: vars.$bg-template;
+        }        
+        &:active{  
+            transform: translateX(-50%);          
+            box-shadow: vars.$box-shodow-border;                 
+        }        
     }
-       
+    @media(max-width: 600px) {
+            font-size: 1rem;               
+    }       
 }
 .blockForm {
     margin-top: 100px;       
@@ -112,22 +131,30 @@ form {
         button {
             padding: 10px 15px;
             border-radius: vars.$radius-button;
-            background: vars.$bg-template1;
-            color: vars.$color-text;
-            border: none;
+            background: vars.$bg-template;
+            color: vars.$color-text;           
             font-size: 1.2rem;
             font-weight: bold;   
-            box-shadow: 7px 3px 14px 1px rgba(0,0,0,0.75); 
-             @media(max-width: 600px) {
-                font-size: 1rem;
-            }  
+            border: vars.$border-color; 
+            box-shadow: vars.$box-shodow-border;  
             &:hover { 
-            background: vars.$bg-color-button-hover;
+                background: vars.$bg-color-button-hover;
             }        
             &:active{
                 transform: scale(0.95);
-                box-shadow: none;
-                background: vars.$bg-color-button;
+                box-shadow: none;                
+            }          
+            @media(max-width: 1200px){
+                &:hover { 
+                    background: vars.$bg-template;
+                }        
+                &:active{                   
+                    box-shadow: vars.$box-shodow-border;                 
+                }        
             }
+            @media(max-width: 600px) {
+                font-size: 1rem;               
+            }  
+            
         }
     }

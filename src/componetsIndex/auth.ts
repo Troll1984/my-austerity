@@ -288,8 +288,7 @@ export async function signOut() {
 }
 
 const reg = document.querySelector<HTMLButtonElement>('#reg'); 
-const mainLanguageButton =
-  document.querySelector<HTMLButtonElement>('#language-button');
+const mainLanguageButton = document.querySelector<HTMLButtonElement>('#language-button');
 
 mainLanguageButton?.addEventListener('click', () => {
   setTimeout(() => {

@@ -1,9 +1,10 @@
 
 
-import { closeMenuBar } from '../componetsIndex/menu-bar';
+import { closeMenuBar, openMenuBar } from '../componetsIndex/menu-bar';
 
 const btnApp = document.querySelector<HTMLButtonElement>('.btn-app');
 const btnComments = document.querySelector<HTMLButtonElement>('.btn-comments');
+const btnBarClose = document.querySelector<HTMLButtonElement>('.btn-barClose');
 const temple = document.querySelector<HTMLButtonElement>('.temple');
 const returned = document.querySelector<HTMLButtonElement>('.returned');
 
@@ -37,13 +38,22 @@ function openContentPanel(panel: HTMLElement, display: 'flex' | 'block' = 'flex'
     closeMenuBar();
 }
 
-function returnToMain(): void {
+function returnToBurgerMenu(): void {
     hideContentPanels();
-    if (blockMenu) blockMenu.style.display = 'flex';
+    if (container) container.style.display = 'none';
+    if (reg) reg.style.display = 'flex';
+    openMenuBar();
+}
+
+function returnToHomePage(): void {
+    hideContentPanels();
+    if (blockMenu) blockMenu.style.display = 'none';
     if (container) container.style.display = 'flex';
     if (reg) reg.style.display = 'flex';
     closeMenuBar();
 }
+
+btnBarClose?.addEventListener('click', returnToHomePage);
 
 
 
@@ -60,7 +70,7 @@ Subscrip?.addEventListener('click', () => {
 })
 
 btnSub?.addEventListener('click', () => {
-    returnToMain();
+    returnToBurgerMenu();
 })
 
 //Про додаток
@@ -74,7 +84,7 @@ document.addEventListener('click', (event) => {
     if (!btn || privacyView?.contains(btn)) return;
 
     if (!contentPanels.some((panel) => panel.contains(btn))) return;
-    returnToMain();
+    returnToBurgerMenu();
 });
 
 //Коменти

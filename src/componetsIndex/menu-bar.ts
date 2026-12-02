@@ -17,13 +17,19 @@ export function closeMenuBar(): void {
   setMenuOpen(false);
 }
 
+export function openMenuBar(): void {
+  if (blockMenu) blockMenu.style.display = 'flex';
+  setMenuOpen(true);
+}
+
 menuBar?.addEventListener('click', () => {
   if (!menuBarOpen) return;
   const opening = !menuBarOpen.classList.contains('is-open');
   if (opening) {
-    blockMenu && (blockMenu.style.display = 'flex');
+    openMenuBar();
+    return;
   }
-  setMenuOpen(opening);
+  closeMenuBar();
 });
 
 btnBarClose?.addEventListener('click', () => {

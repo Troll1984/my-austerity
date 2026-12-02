@@ -1,0 +1,309 @@
+@use '../styleFileOur/variables' as vars;
+
+.info-block {    
+        display: none;
+        flex-direction: column;
+        position: relative;
+        overflow: hidden;   
+        overflow-y: auto;    
+        overflow-x: hidden;
+        box-sizing: border-box;
+        height:  450px;
+        width: 75%;        
+        margin: 100px auto;
+        background: vars.$bg-input;
+        border-radius: vars.$radius-button;
+        scrollbar-width: none;        
+        font-size: vars.$font-size-style;
+        font-weight: 500;
+        padding: 10px;
+        border: vars.$border-color; 
+        box-shadow: vars.$box-shodow-border;        
+        h2 {
+            margin-top: 35px;
+            margin-bottom: 10px;
+            text-align: center;  
+            @media(max-width: 600px) {
+                margin-top: 35px;
+            }                      
+        }           
+        p {
+            line-height: 1.7;
+            width: 75%;
+            margin: 0 auto;
+            @media(max-width: 1200px) {
+                 width: 90%;
+            }
+            @media(max-width: 600px) {
+                width: 95%;
+             }
+        }
+        @media(max-width: 1400px) {
+            height:  500px; 
+        }
+        @media(max-width: 600px) {                  
+                height:  500px; 
+                width: 95%;
+                padding: 10px;  
+                margin: 30px auto;                 
+        }                
+    }
+    .info-block,
+    .comments,
+    .contact {
+         .back {     
+            display: flex;
+            justify-content: center; 
+            align-items: center;  
+            width: 30px;
+            height: 30px;
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: hsla(0, 8%, 75%, 0.179);
+            cursor: pointer;             
+            border-radius: 8px;
+            z-index: 5;          
+            border: vars.$border-color; 
+            box-shadow: vars.$box-shodow-border;          
+        }
+    }
+
+    
+/* coments */
+.comments {
+        display: none;
+        flex-direction: column;
+        position: relative;
+        overflow: hidden;   
+        overflow-y: auto;    
+        overflow-x: hidden;
+        box-sizing: border-box;
+        width: 75%;
+        height: 750px;
+        margin: 100px auto;
+        background: vars.$bg-input;
+        border-radius: 8px;
+        scrollbar-width: none;        
+        font-size: 1rem;
+        font-weight: 500;
+        padding: 10px;      
+        border: vars.$border-color; 
+        box-shadow: vars.$box-shodow-border;  
+        h2 {    
+            font-size: 1.5rem;       
+            margin-top: 50px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        p {
+            font-size: 1.0rem;
+            width: 75%;
+            margin: 0 auto;
+            line-height: 1.5;
+            @media(max-width: 600px) {
+                width: 100%;
+            }
+        }
+        #form-comments {
+            width: 75%;
+            margin: 0 auto;
+            @media(max-width: 600px) {
+                width: 100%;                
+            }
+        }
+        @media(max-width: 1400px) {
+                height:  600px;
+                margin: 30px auto;
+        } 
+        @media(max-width: 1200px) {
+                height:  1050px;
+                margin: 50px auto;
+        }
+        @media(max-width: 800px) {
+                height:  850px;
+        }
+        @media(max-width: 600px) {
+                width: 90%;
+                padding: 15px;
+                height:  650px;
+                margin: 30px auto;                
+        }          
+}    
+#form-comments textarea {
+    width: 100%;
+    min-height: 44px;
+    box-sizing: border-box;
+    border-radius: 8px;    
+    padding: 10px;
+    background: #fff;  
+    margin: 0 auto; 
+    font-size: 1.2rem;  
+    border: none;
+    color: #000;
+    @media(max-width: 600px) {
+               width: 90%;
+        }     
+}
+#form-comments textarea {
+    resize: none;
+    height: 100px;
+    
+}
+#form-comments button {   
+    width: 150px;
+    height: 45px;
+    border-radius: 8px;     
+    color: #fff;
+    border: vars.$border-color; 
+    box-shadow: vars.$box-shodow-border;
+    background: vars.$bg-template;    
+    font-weight: bolder;   
+    font-size: 1.0rem;
+    transition: all 500ms ease;    
+    margin-top: 10px;
+    cursor: pointer;
+    box-shadow: -1px 1px 15px 5px rgba(0,0,0,0.75);
+    @media(max-width: 600px) {
+             margin-left: 15px;
+        } 
+}
+.show-comments {
+    width: 75%;
+    height: auto;
+    min-height: 300px;
+    border-radius: 10px;   
+    color: black;
+    box-sizing: border-box;
+    margin: 20px auto;
+    @media(max-width: 600px) {
+               width: 90%;
+        } 
+}
+#form-comments h3 {
+    font-size: 1.3rem;
+    color: #fff;
+}
+#com {
+    font-size: 1.2rem;
+}
+
+.comment {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: auto;
+    box-sizing: border-box;
+    border-radius: 7px;
+    color: #000;
+    background: #fff;
+    padding: 10px 15px;
+    margin-bottom: 10px;
+    
+}
+.comment .info h1 {
+    margin-bottom: 10px;
+}
+.comment-info {  overflow-wrap: anywhere; }
+.comment-info h3 { margin: 0 0 8px; }
+.comment-info p { margin: 0; white-space: pre-wrap; }
+.comment > button { flex: 0 0 auto; }
+
+//Контакты
+
+.contact {
+    display: none;
+    flex-direction: column;
+    align-items: center;  
+    gap: 10px;
+    position: relative;
+    width: 75%;
+    min-height: 600px;
+    background: vars.$bg-input; 
+    border-radius: 8px;
+    margin: 50px auto;
+    padding: 10px;
+    border: vars.$border-color; 
+    box-shadow: vars.$box-shodow-border;    
+    @media(max-width: 1400px) {
+        margin: 30px auto;
+    }
+    @media(max-width: 600px) {       
+        width: 90%;
+        height: 570px;
+        margin: 30px auto;
+    }
+    .icon-site {       
+        width: 170px;
+        height: 170px;
+        border-radius: 50%;
+        overflow: hidden;
+        border: vars.$border-color; 
+        box-shadow: vars.$box-shodow-border;        
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            image-rendering: auto;            
+        }
+    }
+    .contact-info {
+        width: 500px;
+        height: 250px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;       
+        border-radius: 8px;
+        padding: 10px;
+        gap: 10px;
+        border: vars.$border-color; 
+        box-shadow: vars.$box-shodow-border;
+        box-shadow: -1px 1px 15px 5px rgba(0,0,0,0.75);
+        background:  linear-gradient(90deg,rgba(66, 50, 29, 0.9) 50%, rgba(26, 17, 5, 0.8) 100%);
+        @media(max-width: 600px) {
+             width: 250px;      
+        }
+        .email,
+        .phone {
+            display: flex;
+            gap: 10px;
+            i {
+                font-size: 1.2rem;
+            }
+           
+        }
+        .email  {
+            margin-bottom: 10px;
+        }
+        .social {
+            display: flex;            
+            gap: 50px;
+            margin-top: 50px;
+             @media(max-width: 600px) {
+             gap: 10px;
+            }
+            i {
+                font-size: 2.5rem;
+            }            
+            
+        }
+    }
+}
+
+.wrapper {
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 230px;
+    height: 230px;
+    background:none;
+    border: vars.$border-color; 
+    box-shadow: vars.$box-shodow-border;
+    border-radius: 8px;
+    box-shadow: -1px 1px 15px 5px rgba(0,0,0,0.75);
+}
+   

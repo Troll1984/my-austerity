@@ -3,28 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
     <title>Askeza: Personal Challenges & Self-Discipline</title>
-
-    <meta name="description"
-        content="Discover Askeza, a digital space for personal challenges and self-discipline. Explore practices, choose a duration and track your progress." />
-
+    <meta name="description"content="Discover Askeza, a digital space for personal challenges and self-discipline. Explore practices, choose a duration and track your progress." />
     <meta name="robots" content="index, follow" />
-
     <link rel="canonical" href="https://app.my-askesa.com/" />
-
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-
     <!-- PWA Manifest -->
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="theme-color" content="#ffffff" />
-
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Askeza" />
@@ -32,7 +23,6 @@
     <meta property="og:description"
         content="Discover Askeza, a digital space for personal challenges and self-discipline." />
     <meta property="og:url" content="https://app.my-askesa.com/" />
-
     <!-- Twitter -->
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="Askeza: Personal Challenges & Self-Discipline" />
@@ -50,8 +40,7 @@
       "operatingSystem": "Any"
     }
     </script>
-</head>
-  
+</head>  
   <body>    
             <header>
                 <div class="title-wrapper">
@@ -86,25 +75,45 @@
                   </div>                  
                 </div>            
             </div>
-             <!--Про Аскезу-->
-              <div class="info-block">     
-                   <div class="back"><i class="fa-solid fa-arrow-rotate-right"></i></div>             
-                    <h2>ℹ️ Про Askeza</h2>
-                      <p>Askeza — це незалежний проєкт, створений однією людиною з бажанням зробити щось корисне для інших.
-                          Цей застосунок — результат власної праці, навчання, ідей та великого бажання розвивати продукт, який допомагатиме людям 
-                          ставати кращими, 
-                          формувати корисні звички та досягати своїх цілей.
-                          Проєкт постійно розвивається, і попереду ще багато нових можливостей та покращень.
+            <!--Контейнер и форма-->
+            <div class="container">
+                      <main>             
+                          <button id="reg" data-translate='RegOpen'></button>
+                          <div class="blockForm">
+                              <form  id="form-ascetic">
+                                <label for="name"  data-translate="Description"> Askesis Description</label>
+                                <textarea type="text" id="name" name="name" ></textarea>
+                                <label for="time" data-translate="Duration">Duration</label>
+                                <input type="text" id="time" name="time">
+                                <label for="result" data-translate='Result'>Expected Result</label>
+                                <textarea id="result" name="result" rows="3"></textarea>
+                                <button type="submit" data-translate='BeginBtn'>Start Askesis</button>
+                              </form>
+                          </div>
+                      </main>           
+            </div>
+             <!--Общий блок бургер меню-->
+             <div class="container-blocks">
+              <!--Про Аскезу-->
+                  <div class="info-block">     
+                      <div class="back"><i class="fa-solid fa-xmark"></i></div>             
+                      <h2>ℹ️ Про Askeza</h2>
+                        <p>Askeza — це незалежний проєкт, створений однією людиною з бажанням зробити щось корисне для інших.
+                            Цей застосунок — результат власної праці, навчання, ідей та великого бажання розвивати продукт, який допомагатиме людям 
+                            ставати кращими, 
+                            формувати корисні звички та досягати своїх цілей.
+                            Проєкт постійно розвивається, і попереду ще багато нових можливостей та покращень.
+                        </p>
+                  </div>
+              <!--Коментарии-->
+                  <div class="comments">   
+                    <div class="back"><i class="fa-solid fa-xmark"></i></div>               
+                      <h2>💡 Ваша думка важлива!</h2>
+                      <p>Askeza постійно розвивається, і мені дуже важлива ваша думка.
+                          У коментарях буду радий бачити ваші відгуки, побажання, рекомендації та ідеї щодо покращення застосунку.
+                        Можливо, саме ваша пропозиція стане наступною корисною функцією Askeza!
+                        Дякую, що допомагаєте робити проєкт кращим! ❤️
                       </p>
-                </div>
-                <div class="comments">   
-                   <div class="back"><i class="fa-solid fa-arrow-rotate-right"></i></div>               
-                    <h2>💡 Ваша думка важлива!</h2>
-                    <p>Askeza постійно розвивається, і мені дуже важлива ваша думка.
-                        У коментарях буду радий бачити ваші відгуки, побажання, рекомендації та ідеї щодо покращення застосунку.
-                      Можливо, саме ваша пропозиція стане наступною корисною функцією Askeza!
-                      Дякую, що допомагаєте робити проєкт кращим! ❤️</p>
-
                       <form id="form-comments">
                           <h3>💬 Коментарі (<span id="counter">0</span>)</h3>                         
                           <label id="com" for="comment-text">📝 Ваш коментар</label>
@@ -113,33 +122,36 @@
                       </form>
                         <div class="show-comments">           
                         </div> 
-                </div>       
-                <div class="contact">
-                     <div class="back"><i class="fa-solid fa-arrow-rotate-right"></i></div> 
-                     <div class="wrapper">
-                         <div class="icon-site"> <img src="./src/assets/img/imageMy.jpg" alt=""></div> 
-                     </div> 
-                                       
-                      <h2 data-translate="Develop" >👨‍💻 Розробник My Askesa</h2>                      
-                      <div class="contact-info">
-                          <div class="email">   
-                            <i class="fa-solid fa-envelope"></i>                     
-                            <a href="mailto:ortmanaleksej3@gmail.com?subject=My%20Askesis&body=Hello!">ortmanaleksej3@gmail.com</a>
+                  </div>   
+                   <!--Контакты--> 
+                    <div class="contact">
+                        <div class="back"><i class="fa-solid fa-xmark"></i></div> 
+                        <div class="wrapper">
+                            <div class="icon-site"> <img src="./src/assets/img/imageMy.jpg" alt=""></div> 
+                        </div>                                        
+                            <h2 data-translate="Develop" >👨‍💻 Розробник My Askesa</h2>                      
+                          <div class="contact-info">
+                              <div class="email">   
+                                <i class="fa-solid fa-envelope"></i>                     
+                                <a href="mailto:ortmanaleksej3@gmail.com?subject=My%20Askesis&body=Hello!">ortmanaleksej3@gmail.com</a>
+                              </div>
+                              <div class="phone">
+                                <i class="fa-solid fa-phone"></i>                   
+                                <a href="tel:+380955829426">0955829426</a>
+                              </div>
+                              <div class="social">
+                                <a href="https://www.facebook.com/profile.php?id=61577106395255&locale=ua" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-f" style="color: rgb(12, 53, 205);"></i></a>
+                                <a href="https://www.linkedin.com/in/alexey-ortman-2ab80a433/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-square-linkedin fa-lg" ></i> </a>
+                                                      
+                                <a href="viber://chat?number=%2B380955829426"><i class="fa-brands fa-viber fa-lg" style="color: rgb(12, 53, 205);"></i></a>                          
+                                <a href="https://wa.me/380955829426?text=Hello!" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" style="color: rgb(5, 153, 49);"></i></a>
+                              </div>                
                           </div>
-                          <div class="phone">
-                            <i class="fa-solid fa-phone"></i>                   
-                            <a href="tel:+380955829426">0955829426</a>
-                          </div>
-                          <div class="social">
-                            <a href="https://www.facebook.com/profile.php?id=61577106395255&locale=ua" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-f" style="color: rgb(12, 53, 205);"></i></a>
-                            <a href="https://www.linkedin.com/in/alexey-ortman-2ab80a433/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-square-linkedin fa-lg" ></i> </a>
-                                                    
-                            <a href="viber://chat?number=%2B380955829426"><i class="fa-brands fa-viber fa-lg" style="color: rgb(12, 53, 205);"></i></a>                          
-                            <a href="https://wa.me/380955829426?text=Hello!" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" style="color: rgb(5, 153, 49);"></i></a>
-                        
-                          </div>                
-                      </div>
-                </div>   
+                    </div>      
+             </div>
+              
+               
+              
                   <div class="donat-block">
                    <div class="back"><i class="fa-solid fa-arrow-rotate-right"></i></div> 
                    <h2>💖 Підтримати проєкт</h2>
@@ -286,26 +298,7 @@
                   
                 </div>
 
-                    <div class="container">
-          
-            <main>
-
-                
-              
-              <button id="reg" data-translate='RegOpen'></button>
-              <div class="blockForm">
-                <form  id="form-ascetic">
-                  <label for="name"  data-translate="Description"> Askesis Description</label>
-                  <textarea type="text" id="name" name="name" ></textarea>
-                  <label for="time" data-translate="Duration">Duration</label>
-                  <input type="text" id="time" name="time">
-                  <label for="result" data-translate='Result'>Expected Result</label>
-                  <textarea id="result" name="result" rows="3"></textarea>
-                  <button type="submit" data-translate='BeginBtn'>Start Askesis</button>
-                </form>
-              </div>
-            </main>
-        </div>
+                  
             
        
     <script type="module" src="/src/index.ts"></script>

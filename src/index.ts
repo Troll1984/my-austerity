@@ -8,7 +8,7 @@ import { currentLanguage, translations } from './componetsOur/lang';
 import './componetsIndex/saveAscetic';
 import './componetsIndex/auth'; 
  
-import { closeMenuBar } from './componetsIndex/menu-bar';
+import { closeMenuBar, openMenuBar } from './componetsIndex/menu-bar';
 import './componetsOur/pageLanguage';
 import './mainPanels/buttons';
 import './mainPanels/comments';
@@ -57,7 +57,6 @@ const infoBlock = document.querySelector<HTMLElement>('.info-block');
 const commentsPanel = document.querySelector<HTMLElement>('.comments');
 const contactPanel = document.querySelector<HTMLElement>('.contact');
 const donationPanel = document.querySelector<HTMLElement>('.donat-block');
-const privacyBack = privacyView?.querySelector<HTMLElement>('.back');
 const politic = privacyView?.querySelector<HTMLElement>('.politic');
 const conditions = privacyView?.querySelector<HTMLElement>('.condit');
 const policyClickSound = new Audio(sound2);
@@ -89,10 +88,15 @@ privacyView?.addEventListener('click', (event) => {
   conditions.scrollTo({ top: 0, behavior: 'smooth' });
 });
 
-privacyBack?.addEventListener('click', () => {
+privacyView?.addEventListener('click', (event) => {
+  if (!(event.target instanceof Element)) return;
+  const backButton = event.target.closest('.back');
+  if (!backButton || !privacyView.contains(backButton)) return;
+  event.stopPropagation();
   if (!privacyView || !appContainer) return;
   privacyView.style.display = 'none';
-  appContainer.style.display = 'flex';
+  appContainer.style.display = 'none';
+  openMenuBar();
   politic?.classList.remove('slide');
   conditions?.classList.remove('slide');
 });

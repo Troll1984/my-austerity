@@ -6,8 +6,8 @@ const btnApp = document.querySelector<HTMLButtonElement>('.btn-app');
 const btnComments = document.querySelector<HTMLButtonElement>('.btn-comments');
 const btnBarClose = document.querySelector<HTMLButtonElement>('.btn-barClose');
 const temple = document.querySelector<HTMLButtonElement>('.temple');
-const returned = document.querySelector<HTMLButtonElement>('.returned');
 
+const wrapperPolitic = document.querySelector<HTMLElement>('.wrapper-politic');
 const infoBlock = document.querySelector<HTMLElement>('.info-block');
 const comments = document.querySelector<HTMLElement>('.comments');
 const privacyView = document.querySelector<HTMLElement>('#privacy-view');
@@ -112,10 +112,6 @@ btnContact?.addEventListener('click', () => {
 temple?.addEventListener('click', () => {
       window.location.href = './example.html?from=buttons&showTemplates=1';
 })
-// Назад общая
-returned?.addEventListener('click', () => {
-        window.location.href = './index.html';   
-});
 
 const savetemple = document.querySelector<HTMLElement>('.savetemple');
 

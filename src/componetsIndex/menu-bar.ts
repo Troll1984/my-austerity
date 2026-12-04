@@ -5,7 +5,20 @@ const blockMenu = document.querySelector<HTMLElement>('.block-menu');
 
 
 
+function restoreBurgerMenu(): void {
+    const shouldOpenMenu = sessionStorage.getItem('openBurgerMenu');
 
+    if (shouldOpenMenu === 'true') {
+        sessionStorage.removeItem('openBurgerMenu');
+        openMenuBar();
+    }
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', restoreBurgerMenu);
+} else {
+    restoreBurgerMenu();
+}
 
 function setMenuOpen(open: boolean): void {
   if (!menuBarOpen) return;

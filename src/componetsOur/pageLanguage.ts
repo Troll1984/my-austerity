@@ -73,7 +73,7 @@ if (politic) {
       <div class="button"><button class="button-arrow-right"><i class="fa-solid fa-right-long"></i></button></div>  
       <div class="pol-info">
         <h1>Privacy Policy</h1>
-        <h2>My Askesa</h2>
+        <h2>"Askeza"</h2>
         <p>Last updated: 08.11.2026</p>
       </div>
 
@@ -136,13 +136,13 @@ if (politic) {
       <div class="button"><button class="button-arrow-right"><i class="fa-solid fa-right-long"></i></button></div>  
       <div class="pol-info">
         <h1>Privacybeleid</h1>
-        <h2>My Askesa</h2>
+        <h2>"Askeza"</h2>
         <p>Laatst bijgewerkt: 08.11.2026</p>
       </div>
 
 <ul class="listGen">
   <li><h3>Algemene bepalingen</h3>
-    <p>"My Askesa" - is een applicatie voor het creëren, plannen en bijhouden van persoonlijke askese, gewoonten en doelen.
+    <p>"Askeza" - is een applicatie voor het creëren, plannen en bijhouden van persoonlijke askese, gewoonten en doelen.
       Wij respecteren de privacy van onze gebruikers en streven ernaar hun persoonsgegevens goed te beschermen.
       Door Askeza te gebruiken, gaat u akkoord met de bepalingen van dit privacybeleid.</p>
   </li>
@@ -299,7 +299,7 @@ if(infoBlock) {
   const ukrainianHtml = infoBlock.innerHTML;
 
   const englishHtml = `<div>
-  <div class="back"><i class="fa-solid fa-arrow-rotate-right"></i></div>
+  <div class="back"><i class="fa-solid fa-xmark"></i></div>
     <h2>ℹ️ About My Askesa</h2>
     <p>Askeza is an independent project created by one person with the desire to make something useful for others.
     This app is the result of personal effort, learning, ideas, and a strong desire to develop a product that helps people 
@@ -308,7 +308,7 @@ if(infoBlock) {
   </div>`;
 
   const dutchHtml = `<div>
-  <div class="back"><i class="fa-solid fa-arrow-rotate-right"></i></div>
+  <div class="back"><i class="fa-solid fa-xmark"></i></div>
     <h2>ℹ️ Over My Askesa</h2>
     <p>Askeza is een onafhankelijk project dat door één persoon is opgezet met de wens om iets nuttigs voor anderen te creëren.
     Deze app is het resultaat van eigen inspanningen, leerervaringen, ideeën en een grote motivatie om een product te ontwikkelen dat 
@@ -333,7 +333,7 @@ if(donatBlock) {
   const ukrainianHtml = donatBlock.innerHTML;
 
    const englishHtml = `<div>
-   <div class="back"><i class="fa-solid fa-arrow-rotate-right"></i></div> 
+   <div class="back"><i class="fa-solid fa-xmark"></i></div> 
   <h2>💖 Support the Project</h2>
     <p>If you enjoy using Askeza and would like to help it grow, you can support the project with a voluntary contribution.
     Every contribution is motivation to keep working, introduce new features, and make the app even better.
@@ -345,7 +345,7 @@ if(donatBlock) {
   </div>`;
 
   const dutchHtml = `<div>
-  <div class="back"><i class="fa-solid fa-arrow-rotate-right"></i></div> 
+  <div class="back"><i class="fa-solid fa-xmark"></i></div> 
   <h2>💖 Steun het project</h2>
     <p>Als je Askeza leuk vindt en wilt helpen bij de verdere ontwikkeling, kun je het project steunen met een vrijwillige bijdrage.
     Elke bijdrage is een motivatie om door te gaan, nieuwe functies toe te voegen en de app nog beter te maken.
@@ -375,7 +375,7 @@ if(comments) {
    const ukrainianHtml = comments.innerHTML;
 
    const englishHtml = `<div>
-    <div class="back"><i class="fa-solid fa-arrow-rotate-right"></i></div>
+    <div class="back"><i class="fa-solid fa-xmark"></i></div>
     <h2>💡 Your Opinion Matters!</h2>
       <p>Askeza is constantly evolving, and your feedback is very important to me.
       I would be happy to hear your reviews, suggestions, recommendations, and ideas for improving the app in the comments.
@@ -392,7 +392,7 @@ if(comments) {
    </div>`
 
    const dutchHtml = `<div>
-    <div class="back"><i class="fa-solid fa-arrow-rotate-right"></i></div>   
+    <div class="back"><i class="fa-solid fa-xmark"></i></div>   
     <h2>💡 Jouw mening is belangrijk!</h2>
       <p>Askeza blijft zich voortdurend ontwikkelen en jouw mening is voor mij erg belangrijk.
       Ik ontvang graag je feedback, wensen, aanbevelingen en ideeën om de app te verbeteren.

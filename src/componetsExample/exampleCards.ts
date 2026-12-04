@@ -1,4 +1,4 @@
-
+import {  openMenuBar } from '../componetsIndex/menu-bar';
 import sound2 from '../assets/sound/sound-2.mp3';
 import LearninglVideo from '../assets/video/video-5.mp4';
 const template = document.querySelector<HTMLElement>('#template');
@@ -73,14 +73,13 @@ if (new URLSearchParams(window.location.search).has('showTemplates')) {
 
 btnClose?.addEventListener('click', () => {
     const params = new URLSearchParams(window.location.search);
-    const from = params.get('from');   
-        if (from === 'buttons') {
-            window.location.href = './index.html';
-        } else {
-           window.location.href = './example.html';
-        }  
-      
-    });
+    const from = params.get('from');
+
+    if (from === 'buttons') {
+        sessionStorage.setItem('openBurgerMenu', 'true');
+        window.location.href = './index.html';
+    }
+});
 
 btnClose1?.addEventListener('click', () => {   
     if(!template || !sectionOne || !cardAscetic || !header || !imgBackground || !bottomNavigation ) return;

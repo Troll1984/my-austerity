@@ -23,18 +23,33 @@
   background: vars.$bg-reg;
   box-shadow: -2px 0px 23px 8px rgba(160, 102, 41, 0.8);
   box-sizing: border-box;
-  h2 {
-    margin: 0 0 12px;    
-    font-size: 25px;
-    font-weight: bold;
-    text-align: center;
-    color: vars.$color-text;
+  @media(max-width:1400px) {
+     height: 650px;
+  }
+  @media(max-width:1200px) {
+     height: 750px;
+  }
+  @media(max-width:600px) {
+     height: 630px;
+  }
+    h2 {
+      margin: 0 0 12px;    
+      font-size: 25px;
+      font-weight: bold;
+      text-align: center;
+      color: vars.$color-text;
+      @media(max-width:600px) {
+        margin: 0 0 5px; 
+    }
   }
   > p {
     margin: 0 0 28px;
     color: vars.$color-text;
     text-align: center;
     line-height: 1.5;
+    @media(max-width:600px) {
+        margin: 0 0 5px; 
+    }
   }
   form {
     display: flex;

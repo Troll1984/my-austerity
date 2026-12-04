@@ -1,4 +1,4 @@
-import {  openMenuBar } from '../componetsIndex/menu-bar';
+
 import sound2 from '../assets/sound/sound-2.mp3';
 import LearninglVideo from '../assets/video/video-5.mp4';
 const template = document.querySelector<HTMLElement>('#template');

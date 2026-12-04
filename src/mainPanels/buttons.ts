@@ -18,12 +18,18 @@ const donatBlock = document.querySelector<HTMLElement>('.donat-block');
 const container = document.querySelector<HTMLElement>('.container');
 const contact = document.querySelector<HTMLElement>('.contact');
 const btnContact = document.querySelector<HTMLButtonElement>('.btn-contact');
-const reg = document.querySelector<HTMLButtonElement>('#reg');
 const btnSub = document.querySelector<HTMLButtonElement>('.btn-sub');
 const subscrip = document.querySelector<HTMLElement>('.subscrip');
 
 const contentPanels = [infoBlock, comments, contact, donatBlock, privacyView, subscrip]
     .filter((panel): panel is HTMLElement => panel !== null);
+
+    function saveActivePanel(panel: HTMLElement): void {
+    const index = contentPanels.indexOf(panel);
+    if (index !== -1) {
+        sessionStorage.setItem('activePanel', String(index));
+    }
+}
 
 function hideContentPanels(): void {
     contentPanels.forEach((panel) => { panel.style.display = 'none'; });
@@ -32,24 +38,31 @@ function hideContentPanels(): void {
 function openContentPanel(panel: HTMLElement, display: 'flex' | 'block' = 'flex'): void {
     hideContentPanels();
     panel.style.display = display;
+
+      saveActivePanel(panel); 
+
     if (blockMenu) blockMenu.style.display = 'none';
     if (container) container.style.display = 'none';
-    if (reg) reg.style.display = 'flex';
+    
     closeMenuBar();
 }
 
 function returnToBurgerMenu(): void {
     hideContentPanels();
+    sessionStorage.removeItem('activePanel');
+
     if (container) container.style.display = 'none';
-    if (reg) reg.style.display = 'flex';
+   
     openMenuBar();
 }
 
 function returnToHomePage(): void {
     hideContentPanels();
+     sessionStorage.removeItem('activePanel');
+
     if (blockMenu) blockMenu.style.display = 'none';
     if (container) container.style.display = 'flex';
-    if (reg) reg.style.display = 'flex';
+  
     closeMenuBar();
 }
 
@@ -109,3 +122,22 @@ const savetemple = document.querySelector<HTMLElement>('.savetemple');
 savetemple?.addEventListener('click', () => {
     window.location.href = './ascetic.html?from=buttons';
 });
+
+
+function restoreActivePanel(): void {
+    const savedIndex = sessionStorage.getItem('activePanel');
+
+    if (savedIndex === null) return;
+
+    const panel = contentPanels[Number(savedIndex)];
+
+    if (!panel) return;
+
+    openContentPanel(panel, panel === comments ? 'block' : 'flex');
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', restoreActivePanel);
+} else {
+    restoreActivePanel();
+}

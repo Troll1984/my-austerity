@@ -187,13 +187,31 @@ export function updateLanguage(): void {
 }
 
 
-
+const openlangCurrent = () => {
+   langCurrent?.classList.add('active'); 
+}
+const closelangCurrent = () => {
+   langCurrent?.classList.remove('active'); 
+}
 
 // Кнопка смены языка на главной стрпнице
 languageButton?.addEventListener('click', () => {
-   langCurrent?.classList.toggle('active');   
-  
+   const langCurrentOpening =  !langCurrent?.classList.contains('active')
+    if(langCurrentOpening) {
+   openlangCurrent()
+  }else {
+    closelangCurrent()
+  }
 });
 
+document.addEventListener('click', (event) => {
+    const target = event.target as Node;
+
+    if (
+        !languageButton?.contains(target) && !langCurrent?.contains(target)
+    ) {
+        closelangCurrent();
+    }
+});
 
 updateLanguage();

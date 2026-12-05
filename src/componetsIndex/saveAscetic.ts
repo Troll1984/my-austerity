@@ -123,6 +123,17 @@ console.log('Ошибка шифрования:', encryptionError);
 
 } catch (error) {
     console.error('Помилка збереження аскези:', error);
+
+    const errorMessage =
+        error instanceof Error
+            ? error.message
+            : String((error as { message?: string })?.message ?? '');
+
+    if (errorMessage.includes('Гостевой аккаунт может создать только одну аскезу.')) {
+        openGuestRegistrationModal();
+        return;
+    }
+
     alert('Не вдалося зберегти аскезу. Спробуй ще раз.');
 }
 });

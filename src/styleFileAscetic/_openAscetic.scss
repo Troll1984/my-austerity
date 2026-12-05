@@ -396,7 +396,7 @@
             background: vars.$bg-template;
         }        
         &:active{  
-            transform: translateX(-50%);          
+            transform: none;
             box-shadow: vars.$box-shodow-border;                 
         }        
     }

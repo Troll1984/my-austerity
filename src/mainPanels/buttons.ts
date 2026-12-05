@@ -135,3 +135,26 @@ if (document.readyState === 'loading') {
 } else {
     restoreActivePanel();
 }
+
+
+window.addEventListener('pageshow', (event) => {
+    console.log('PAGESHOW:', {
+        persisted: event.persisted,
+        activePanel: sessionStorage.getItem('activePanel'),
+        time: new Date().toISOString()
+    });
+});
+
+window.addEventListener('pagehide', () => {
+    console.log('PAGEHIDE:', {
+        activePanel: sessionStorage.getItem('activePanel'),
+        time: new Date().toISOString()
+    });
+});
+
+document.addEventListener('visibilitychange', () => {
+    console.log('VISIBILITY:', {
+        state: document.visibilityState,
+        activePanel: sessionStorage.getItem('activePanel')
+    });
+});

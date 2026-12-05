@@ -10,12 +10,7 @@ const back = getElement('.btn');
 
 
 back.addEventListener('click', () => {
-    const params = new URLSearchParams(window.location.search);
-    const from = params.get('from');   
-        if (from === 'buttons') {
-           
-            window.location.href = './index.html';
-        } 
+    window.location.href = './index.html';
 });
 
 //Обозначения типа для Ts

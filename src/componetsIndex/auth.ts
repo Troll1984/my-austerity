@@ -133,12 +133,6 @@ authForm.addEventListener('submit', async (event) => {
             throw new Error('Не вдалося оновити обліковий запис.');
         }
 
-        // Сохраняем никнейм в таблице profiles
-        await checkUserNickname(data.user.id);
-
-        // Обновляем кнопку профиля
-        await updateRegButton(undefined, nickname);
-
         authMessage.textContent =
             'Реєстрацію виконано! Перевірте пошту для підтвердження email.';
 
@@ -243,7 +237,7 @@ async function checkUserNickname(userId: string) {
   try {
   
   const { data: { user }, error: userError } = await supabase.auth.getUser();
-  if (userError || !user || user.id !== userId) return;
+  if (userError || !user || user.id !== userId || user.is_anonymous || !user.email_confirmed_at) return;
 
   const { data, error } = await supabase
     .from('profiles')
@@ -296,7 +290,12 @@ async function checkUserNickname(userId: string) {
 
 
 supabase.auth.onAuthStateChange((event, session) => {
-  if (event === 'SIGNED_IN' && session && !session.user.is_anonymous) {
+  if (
+    (event === 'SIGNED_IN' || event === 'USER_UPDATED' || event === 'TOKEN_REFRESHED') &&
+    session &&
+    !session.user.is_anonymous &&
+    session.user.email_confirmed_at
+  ) {
     void checkUserNickname(session.user.id);
     authContainer.style.display = 'none';
     authMessage.textContent = '';
@@ -339,7 +338,7 @@ async function initializeAuth() {
     }
 
     // Проверяем никнейм только у зарегистрированных пользователей
-    if (session && !session.user.is_anonymous) {
+    if (session && !session.user.is_anonymous && session.user.email_confirmed_at) {
         await checkUserNickname(session.user.id);
     }
 
@@ -397,7 +396,7 @@ async function updateRegButton(
   const session = knownSession ?? (await supabase.auth.getSession()).data.session;
   const language = currentLanguage; 
   const t = translations[language]; 
-  if (!session) {
+  if (!session || session.user.is_anonymous || !session.user.email_confirmed_at) {
     reg.dataset.translate = 'RegOpen';
     reg.textContent = t.RegOpen;
     return;
@@ -435,7 +434,11 @@ reg?.addEventListener('click', async () => {
     if (error) { alert('Не вдалося перевірити авторизацію.');
        return; 
       } 
-   if (data.session && !data.session.user.is_anonymous) {
+   if (
+      data.session &&
+      !data.session.user.is_anonymous &&
+      data.session.user.email_confirmed_at
+   ) {
       const wantToSignOut = confirm( 'Ви вже увійшли в свій акаунт, бажаєте вийти?');
     if (wantToSignOut) {
          await signOut(); 

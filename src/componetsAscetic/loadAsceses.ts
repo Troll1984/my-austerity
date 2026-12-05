@@ -323,8 +323,9 @@ async function loadAscetics() {
 const cardButtons = document.createElement('div');
 cardButtons.classList.add('card-buttons');
 cardButtons.append(deleteButton);
-       updateStatus();
-card.append(    
+const asceticInfo = document.createElement('div');
+asceticInfo.classList.add('ascetic-info');
+asceticInfo.append(
 titleCard,
 gotName,
 name,
@@ -333,6 +334,10 @@ time,
 gotRes,
 result,
 status,
+);
+const asceticProgress = document.createElement('div');
+asceticProgress.classList.add('ascetic-progress');
+asceticProgress.append(
 progressTitle,
 progressText,
 progressBar,
@@ -340,6 +345,8 @@ calendarTitle,
 calendar,
 cardButtons,
 );
+       updateStatus();
+card.append(asceticInfo, asceticProgress);
    
       saveAscetic.append(card);
         updateProgress();

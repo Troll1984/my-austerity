@@ -6,7 +6,19 @@ const selectedDurations = new Map<string, number>();
 const durationOptions = [7, 14, 21, 30, 90];
 const selectedTitler = new Map<string, string>();
 const templateGoalKey = 'askesis-template-goal:';
- 
+ function openGuestRegistrationModal(): void {
+  const shouldRegister = confirm(
+    currentLanguage === 'uk'
+      ? 'Ви вже створили одну аскезу. Щоб створювати більше аскез, зареєструйтеся. Перейти до реєстрації?'
+      : currentLanguage === 'nl'
+        ? 'U hebt al één askesis aangemaakt. Registreer om er meer aan te maken. Wilt u zich registreren?'
+        : 'You have already created one austerity. Please register to create more. Would you like to register?'
+  );
+
+  if (shouldRegister) {
+    window.dispatchEvent(new CustomEvent('openGuestRegistration'));
+  }
+}
 
 const templateGrid = document.querySelector<HTMLElement>('#template-grid');
 
@@ -285,14 +297,26 @@ const { error: insertError } = await supabase
 
 if (insertError) throw insertError;
       window.location.href = './ascetic.html';
-    } catch (error) {
-      console.error('Failed to create austerity from template:', error);
-      alert(currentLanguage === 'uk'
-        ? 'Не вдалося створити аскезу. Спробуйте ще раз.'
-        : currentLanguage === 'nl'
-          ? 'Askesis aanmaken is mislukt. Probeer het opnieuw.'
-          : 'Could not create the austerity. Please try again.');
-    } finally {
+  } catch (error) {
+  console.error('Помилка створення аскези із шаблону:', error);
+
+  const errorMessage =
+    error instanceof Error
+      ? error.message
+      : String((error as { message?: string })?.message ?? '');
+
+  if (errorMessage.includes('Гостевой аккаунт может создать только одну аскезу.')) {
+    openGuestRegistrationModal();
+    return;
+  }
+
+  alert(currentLanguage === 'uk'
+    ? 'Не вдалося створити аскезу. Спробуйте ще раз.'
+    : currentLanguage === 'nl'
+      ? 'Askesis aanmaken is mislukt. Probeer het opnieuw.'
+      : 'Could not create the austerity. Please try again.');
+}
+    finally {
       if (button.isConnected) {
         button.disabled = false;
         button.textContent = originalText ?? translations[currentLanguage].templateChoose;

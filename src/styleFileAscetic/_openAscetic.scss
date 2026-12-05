@@ -159,7 +159,7 @@
     box-shadow: -1px -2px 14px -1px rgba(0,0,0,0.75);
     .ascetic-info {
         display: flex;
-        flex: 1 1 auto;
+        flex: 1 1 0;
         flex-direction: column;
         gap: 5px;
         padding: 10px;
@@ -170,22 +170,21 @@
         scrollbar-color: #53370d #5a492f;
         border: vars.$border-color; 
         box-shadow: vars.$box-shodow-border; 
-        scrollbar-color: #1e831e #333; 
-         @media(max-width: 600px) {
-       
-         
-    }
+        scrollbar-color: #1e831e #333;         
     } 
     .ascetic-progress {
         display: flex;
-        flex: 0 0 370px;
+        flex: 1 1 0;
         flex-direction: column;
         gap: 5px;
-        min-height: 370px; 
-        @media(max-width: 600px) {
-           
-        } 
+        min-height: 0;
+        
 
+    }
+    @media(max-width: 1400px) {
+        .ascetic-progress {
+            flex-grow: 2;
+        }
     }
     @media(max-width: 1400px) {         
          margin-top: 0px;
@@ -204,6 +203,12 @@
         height: 600px;        
         scroll-snap-align: center;  
          scroll-snap-stop: always;     
+        .ascetic-info {
+            flex-grow: 1.2;
+        }
+        .ascetic-progress {
+            flex-grow: 1;
+        }
     }      
     .card-buttons {
     display: flex;
@@ -211,7 +216,9 @@
     width: 100%;
     margin-top: auto;
     flex-shrink: 0;
-    
+    @media(max-width: 600px) {
+        margin-top: 0;
+    }
                
     }
     @media(max-width: 670px) {
@@ -294,8 +301,11 @@
         border-radius: 15px;
         overflow: hidden;
         background: #fff;    
-         @media(max-width: 600px) {
+         @media(max-width: 1400px) {
             height: 5px;
+         }    
+         @media(max-width: 600px) {
+            height: 2px;
          }    
         // Chrome, Edge, Safari
         &::-webkit-progress-bar {
@@ -333,9 +343,15 @@
     overflow-y: auto;
     scrollbar-width:thin ;
     scrollbar-color: #1e831e #333;    
-    margin-bottom: 10px;    
+    margin-bottom: 10px;   
+    @media(max-width: 1400px){
+        height: 220px;
+     
+    } 
     @media(max-width: 600px) {
-        height: 150px;
+        height: 220px;
+        margin-top: auto;
+        margin-bottom: 0;
     }
     
     .calendar-day {

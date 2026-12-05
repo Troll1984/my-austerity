@@ -171,13 +171,21 @@
         border: vars.$border-color; 
         box-shadow: vars.$box-shodow-border; 
         scrollbar-color: #1e831e #333; 
+         @media(max-width: 600px) {
+       
+         
+    }
     } 
     .ascetic-progress {
         display: flex;
         flex: 0 0 370px;
         flex-direction: column;
         gap: 5px;
-        min-height: 370px;        
+        min-height: 370px; 
+        @media(max-width: 600px) {
+           
+        } 
+
     }
     @media(max-width: 1400px) {         
          margin-top: 0px;
@@ -192,7 +200,7 @@
     }
     @media(max-width: 600px) {
         margin-top: 5px;
-         flex: 0 0 330px;
+        flex: 0 0 340px;
         height: 600px;        
         scroll-snap-align: center;  
          scroll-snap-stop: always;     
@@ -285,7 +293,10 @@
         -webkit-appearance: none;
         border-radius: 15px;
         overflow: hidden;
-        background: #fff;        
+        background: #fff;    
+         @media(max-width: 600px) {
+            height: 5px;
+         }    
         // Chrome, Edge, Safari
         &::-webkit-progress-bar {
             background: #fff;
@@ -316,14 +327,17 @@
     align-content: start;
     gap: clamp(2px, 0.5vw, 6px);
     padding: 10px;
-    border-radius: 8px;
-    max-height: 200px;
-    height: 250px;
+    border-radius: 8px;   
+    height: 200px;
     margin-top: auto;
     overflow-y: auto;
     scrollbar-width:thin ;
     scrollbar-color: #1e831e #333;    
     margin-bottom: 10px;    
+    @media(max-width: 600px) {
+        height: 150px;
+    }
+    
     .calendar-day {
         aspect-ratio: 1;
         min-width: 0;

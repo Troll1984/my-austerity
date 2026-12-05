@@ -249,9 +249,12 @@ supabase.auth.onAuthStateChange((event, session) => {
 
     const appContainer = document.querySelector<HTMLElement>('.container');
 
-    if (appContainer) {
-      appContainer.style.display = '';
-    }
+  if (
+    appContainer &&
+    sessionStorage.getItem('activePanel') === null
+) {
+    appContainer.style.display = '';
+}
   }
 });
 // Проверяем текущую сессию при загрузке приложения.
@@ -268,9 +271,12 @@ async function initializeAuth() {
   authContainer.style.display = 'none';
   const appContainer = document.querySelector<HTMLElement>('.container');
 
-  if (appContainer) {
-    appContainer.style.display =  '';
-  }
+  if (
+    appContainer &&
+    sessionStorage.getItem('activePanel') === null
+) {
+    appContainer.style.display = '';
+}
 }
 
 void initializeAuth();

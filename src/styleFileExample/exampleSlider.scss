@@ -91,24 +91,26 @@
             }        
             @media(max-width: 1200px) {
                 height: 750px;
-                width: 450px;
+                width: 420px;
+                flex: 0 0 420px;
             }
             @media(max-width: 800px) {
                 height: 700px;
             }
             @media(max-width: 600px) {                  
                 box-sizing: border-box;
-                flex: 0 0 350px;  
-                 width: 350px; 
+                flex: 0 0 340px;  
+                 width: 340px; 
                 scroll-snap-align: start;
                 scroll-snap-stop: always;
                 height: 650px;
+                padding: 5px;
 
                 } 
             @media(max-width: 380px) {                
                 box-sizing: border-box;
-                flex: 0 0 320px;  
-                width: 320px; 
+                flex: 0 0 315px;  
+                width: 315px; 
                 scroll-snap-align: start;
                 scroll-snap-stop: always;
             }     

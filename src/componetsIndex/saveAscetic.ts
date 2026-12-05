@@ -5,7 +5,15 @@ import '../componetsOur/lang';
 
 
 
+function openGuestRegistrationModal(): void {
+    const shouldRegister = confirm(
+        'Ви вже створили одну аскезу. Щоб створювати більше аскез, зареєструйтеся. Перейти до реєстрації?'
+    );
 
+    if (shouldRegister) {
+        window.dispatchEvent(new CustomEvent('openGuestRegistration'));
+    }
+}
 // Код для сохранения
 const formAscetic = getForm('#form-ascetic');
 
@@ -60,9 +68,26 @@ formAscetic.addEventListener('submit', async (event) => {
 
     if (userError || !userData.user) {
         alert('Спочатку увійдіть у свій акаунт!');
-        formAscetic.reset();
         return;
     }
+
+    const user = userData.user;
+
+    if (user.is_anonymous) {
+
+        const { count, error: countError } = await supabase
+            .from('ascetics')
+            .select('*', { count: 'exact', head: true })
+            .eq('user_id', user.id);
+
+        if (countError) throw countError;
+
+        if (count !== 0) {
+            openGuestRegistrationModal();
+            return;
+        }
+    }
+
 
     // Шифруем данные аскезы
     const { data: encryptionData, error: encryptionError } =

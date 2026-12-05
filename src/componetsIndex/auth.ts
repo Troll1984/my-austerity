@@ -107,35 +107,84 @@ authForm.addEventListener('submit', async (event) => {
   authMessage.textContent = 'Wait...';
   try {
     if (isSignUp) {
-      const { data, error } = await supabase.auth.signUp({
-        email,
-        password,
-        options: {
-        data: {
-        nickname: nickname
-      }
-  }
-      });
-      console.log('Ответ Supabase при регистрации:', { data, error });
-      if (error) throw error;
-    if (data.user && data.user.identities?.length === 0) {
-      // Supabase masks duplicate emails in the signUp response. Do not offer a
-      // resend action here: retrying registration must not trigger another
-      // confirmation message or suggest that the new nickname was applied.
-      authMessage.textContent = 'An account with this email may already exist. Sign in to use it; registration will not change its nickname.';
-      resendButton.hidden = true;
-    } else if (data.session) {
-      // Update the header directly from the nickname just submitted. The auth
-      // event and profile insert can finish in either order.
-      await updateRegButton(data.session, nickname);
-      authMessage.textContent = 'Registration successful!';
-      resendButton.hidden = true;
+
+    const { data: userData, error: userError } =
+        await supabase.auth.getUser();
+
+    if (userError) throw userError;
+
+    const currentUser = userData.user;
+
+    if (currentUser?.is_anonymous) {
+
+        // Преобразуем гостевой аккаунт в обычный
+        const { data, error } = await supabase.auth.updateUser({
+            email,
+            password,
+            data: {
+                nickname: nickname
+            }
+        });
+
+        if (error) throw error;
+
+        if (!data.user) {
+            throw new Error('Не вдалося оновити обліковий запис.');
+        }
+
+        // Сохраняем никнейм в таблице profiles
+        await checkUserNickname(data.user.id);
+
+        // Обновляем кнопку профиля
+        await updateRegButton(undefined, nickname);
+
+        authMessage.textContent =
+            'Реєстрацію виконано! Перевірте пошту для підтвердження email.';
+
+        resendButton.hidden = true;
+
     } else {
-      authMessage.textContent =
-        'Please confirm your registration. Check your email.';
-      resendButton.hidden = false;
+
+        // Обычная регистрация нового пользователя
+        const { data, error } = await supabase.auth.signUp({
+            email,
+            password,
+            options: {
+                data: {
+                    nickname: nickname
+                }
+            }
+        });
+
+        console.log('Ответ Supabase при регистрации:', { data, error });
+
+        if (error) throw error;
+
+        if (data.user && data.user.identities?.length === 0) {
+
+            authMessage.textContent =
+                'An account with this email may already exist. Sign in to use it; registration will not change its nickname.';
+
+            resendButton.hidden = true;
+
+        } else if (data.session) {
+
+            await updateRegButton(data.session, nickname);
+
+            authMessage.textContent = 'Registration successful!';
+
+            resendButton.hidden = true;
+
+        } else {
+
+            authMessage.textContent =
+                'Please confirm your registration. Check your email.';
+
+            resendButton.hidden = false;
+        }
     }
-    } else {
+
+} else {
       const { error } = await supabase.auth.signInWithPassword({
         email,
         password,
@@ -242,7 +291,7 @@ async function checkUserNickname(userId: string) {
 
 
 supabase.auth.onAuthStateChange((event, session) => {
-  if (event === 'SIGNED_IN' && session) {
+  if (event === 'SIGNED_IN' && session && !session.user.is_anonymous) {
     void checkUserNickname(session.user.id);
     authContainer.style.display = 'none';
     authMessage.textContent = '';
@@ -259,31 +308,62 @@ supabase.auth.onAuthStateChange((event, session) => {
 });
 // Проверяем текущую сессию при загрузке приложения.
 async function initializeAuth() {
-  const { data, error } = await supabase.auth.getSession();
 
-  if (error) {
-    authMessage.textContent = 'Не вдлося перевірити реєстрацію .';
-    return;
-  }
-  if (data.session) {
-  await checkUserNickname(data.session.user.id);
-}
-  authContainer.style.display = 'none';
-  const appContainer = document.querySelector<HTMLElement>('.container');
+    const { data, error } = await supabase.auth.getSession();
 
-  if (
-    appContainer &&
-    sessionStorage.getItem('activePanel') === null
-) {
-    appContainer.style.display = '';
-}
+    if (error) {
+        authMessage.textContent = 'Не вдалося перевірити авторизацію.';
+        return;
+    }
+
+    let session = data.session;
+
+    // Если пользователь ещё не авторизован, создаём гостевую сессию
+    if (!session) {
+
+        const { data: anonymousData, error: anonymousError } =
+            await supabase.auth.signInAnonymously();
+
+        if (anonymousError) {
+            console.error('Помилка гостьової авторизації:', anonymousError);
+            authMessage.textContent = 'Не вдалося створити гостьову сесію.';
+            return;
+        }
+
+        session = anonymousData.session;
+    }
+
+    // Проверяем никнейм только у зарегистрированных пользователей
+    if (session && !session.user.is_anonymous) {
+        await checkUserNickname(session.user.id);
+    }
+
+    // Скрываем окно авторизации
+    authContainer.style.display = 'none';
+
+    const appContainer = document.querySelector<HTMLElement>('.container');
+
+    if (
+        appContainer &&
+        sessionStorage.getItem('activePanel') === null
+    ) {
+        appContainer.style.display = '';
+    }
 }
 
 void initializeAuth();
 
 export function openAuth() {
-   authContainer.style.display = 'flex'; 
-   authMessage.textContent = ''; }
+    authContainer.style.display = 'flex';
+    authMessage.textContent = '';
+}
+
+window.addEventListener('openGuestRegistration', () => {
+    openAuth();
+    isSignUp = true;
+    updateAuthTexts();
+    resendButton.hidden = true;
+});
 
 export async function signOut() {
   const { error } = await supabase.auth.signOut();
@@ -349,7 +429,7 @@ reg?.addEventListener('click', async () => {
     if (error) { alert('Не вдалося перевірити авторизацію.');
        return; 
       } 
-    if (data.session) {
+   if (data.session && !data.session.user.is_anonymous) {
       const wantToSignOut = confirm( 'Ви вже увійшли в свій акаунт, бажаєте вийти?');
     if (wantToSignOut) {
          await signOut(); 

@@ -90,8 +90,10 @@ window.addEventListener('languageChanged', () => {
 authToggle.addEventListener('click', () => { 
   isSignUp = !isSignUp;
   updateAuthTexts(); 
-  authMessage.textContent = ''; 
-  resendButton.hidden = true;
+authMessage.textContent =
+    'Реєстрацію виконано! Перевірте пошту для підтвердження email.';
+
+resendButton.hidden = false;
 });
 
 authForm.addEventListener('submit', async (event) => {

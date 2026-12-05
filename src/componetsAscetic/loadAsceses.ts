@@ -13,10 +13,9 @@ back.addEventListener('click', () => {
     const params = new URLSearchParams(window.location.search);
     const from = params.get('from');   
         if (from === 'buttons') {
+            sessionStorage.setItem('openBurgerMenu', 'true');
             window.location.href = './index.html';
-        } else {
-            window.location.href = './index.html';
-        }   
+        } 
 });
 
 //Обозначения типа для Ts

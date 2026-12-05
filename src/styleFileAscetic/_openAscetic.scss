@@ -1,41 +1,7 @@
 @use '../styleFileOur/variables' as vars;
-.logo {
-    display: none;
-    align-items: center;   
-    margin-top: 20px;   
-    @media(max-width: 1200px) {
-        display: flex;
-        margin-top: 70px;
-    }
-    @media(max-width: 800px) {
-        margin-top: 10px;
-    }
-    @media(max-width: 600px) {
-        display: none;    
-               
-    }   
-    img {
-        width: 300px;
-        height: auto;
-        border-radius: 50%;
-        @media(max-width: 1400px) {
-             width: 300px;
-        }
-         @media(max-width: 800px) {
-         width: 120px;
-        }        
-    }
-    h1 {
-    margin-left: 20px;
-    font-size: 3.5rem;
-    color: vars.$color-text;
-       @media(max-width: 600px) {
-            font-size: 2.5rem;
-           
-        }
-    }
-}
+
  body {   
+  overflow: hidden;  
   position: relative;
   width: 100%;
   display: flex;
@@ -47,29 +13,33 @@
   background: url('../assets/img/background.avif') no-repeat center / cover;
   font-family: vars.$font-family; 
   color: vars.$color-text;
-  font-size: 16px;  
+  font-size: 16px; 
   .slider-wrapper {        
     width:90%;
     overflow: hidden;    
     box-sizing: border-box;
-    scrollbar-width:thin;
+    scrollbar-width: none;
     @media(max-width: 670px) {
         width: 95%;
         overflow: visible;
     }
   }
   .btn {
+        display: flex;
+        justify-content: center; 
+        align-items: center;  
+        width: 30px;
+        height: 30px;
         position: absolute;
         top: 10px;
-        right: 10px;       
-        cursor: pointer;       
-        background:  none;
-        color:vars.$color-text;;
-        box-shadow: 0px 0px 12px -1px rgba(49, 48, 48, 0.75);
+        right: 10px;
+        background: hsla(0, 8%, 75%, 0.179);
+        cursor: pointer;             
         border-radius: 8px;
-        font-size: 1.0rem;
-        padding: 20px 20px;
-        border: none;
+        z-index: 5;    
+        color: #fff;      
+        border: vars.$border-color; 
+        box-shadow: vars.$box-shodow-border;
         @media(max-width: 600px) {
              padding: 10px 10px;
              top: 10px;
@@ -81,25 +51,35 @@
     position: absolute;
     display: flex;
     justify-content: space-between;    
-    width: 60%;   
-    font-size: 2.5rem;    
-    top: 1%;
+    width: 95%;   
+    font-size: 2.0rem;    
+    top: 40%;
     z-index: 3000;
-    padding: 10px;
+    
     > #left,
       #right{
-        background: hsla(22, 15%, 54%, 0.448);
-        border: none;
+        background: none;       
         border-radius: 8px;
-        color:  #fff;    
-         @media(max-width: 600px) {
+        color:  #fff;        
+        border: vars.$border-color; 
+        box-shadow: vars.$box-shodow-border; 
+        padding: 15px;
+        &:hover {
+             background: vars.$bg-color-button-hover;
+            }   
+        @media(max-width: 1400px) {
+            &:hover {
+                background: none;
+            }              
+        }       
+        @media(max-width: 600px) {
             border-radius: 50%;
             padding: 5px;
             background: none;
-         }    
+        }    
     }
-    @media(max-width: 14000px) {
-        width: 80%;
+    @media(max-width: 1400px) {
+        width: 95%;          
     }   
     @media(max-width: 600px) {             
              display: none;
@@ -112,12 +92,14 @@
   height: auto;
   min-height: 850px;
   gap: 10px;
-  display: flex;
+  display: flex; 
+  padding: 15px;
+  border-radius: 10px;
+  background:hsla(21, 14%, 76%, 0.148);
   flex-wrap: nowrap;
-  scrollbar-width: none;
-  scrollbar-color: vars.$scrollbar-color;
+  scrollbar-width: none; 
   overflow-x: auto;
-  overflow-y: hidden;
+  overflow-y: none;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth; 
   -webkit-overflow-scrolling: touch;  
@@ -145,22 +127,23 @@
 }
 .ascetic-card {
     position: relative;
-    flex: 0 0 400px;
-    width: 400px;
+    flex: 0 0 350px;
+    width: 350px;
     display: flex;
     flex-direction: column;
     gap: 5px;        
     box-sizing: border-box;   
-    height: 800px;        
+    height: 700px;        
     padding: 10px;
-    border-radius: 16px;
-    border: 1px solid hsla(23, 21%, 12%, 0.148);;
-    background:vars.$bg-input1;   
+    border-radius: 8px;
+    border: 1px solid hsla(23, 21%, 12%, 0.148);
+    background: vars.$bg-template;
     margin-top: 10px;   
-    overflow: hidden;
+    overflow:none;
     scroll-snap-type: x mandatory;
     scroll-snap-align: start;     
-    box-shadow: 10px 10px 5px 0px rgba(0,0,0,0.75);
+    border: vars.$border-color; 
+    box-shadow: vars.$box-shodow-border; 
     @media(max-width: 1400px) {         
          margin-top: 10px;
           height: 700px;
@@ -184,7 +167,9 @@
     justify-content: center;
     width: 100%;
     margin-top: auto;
-    flex-shrink: 0;            
+    flex-shrink: 0; 
+    
+               
     }
     @media(max-width: 670px) {
         width: 100%;        
@@ -195,14 +180,26 @@
         margin-top: 0; 
         box-shadow: 7px 3px 14px 1px rgba(0,0,0,0.75); 
     }
-    h1 {       
-       
+    h5 {    
+        width: 150px;    
+        font-size: 1.2rem;
+        text-align: center;
+        background: vars.$bg-template;
+        padding: 10px 10px;
+        margin: 0 auto;
+        border-radius: 10px;
+        border: vars.$border-color; 
+        box-shadow: vars.$box-shodow-border; 
+    }
+    h1 {      
         width: 100%;
-        font-size: 1.5rem;  
+        font-size: 1.0rem;  
         font-weight: 400; 
         border: 1px solid #fff; 
         padding: 10px; 
-        border-radius: 5px;      
+        border-radius: 5px;
+        border: vars.$border-color; 
+        box-shadow: vars.$box-shodow-border;       
         @media(max-width: 1400px) {
              font-size: 1.2rem; 
         }
@@ -212,7 +209,7 @@
         }   
     }
     h3 {
-        font-size: 1.3rem;
+        font-size: 1.0rem;
         color: #1e831e;
         @media(max-width: 1400px) {
              font-size: 1.2rem; 
@@ -229,13 +226,14 @@
     }
     h2 {
         color: #1e831e;
+        font-size: 1.3rem;
         @media(max-width: 800px) {
             font-size: 1.3rem;
             font-weight: bold;
         }   
     }   
     h4 {
-        font-size: 1.5rem;  
+        font-size: 1.2rem;  
         font-weight: 400;          
         padding: 5px; 
         border-radius: 5px;
@@ -270,27 +268,26 @@
             }
         }
     }
-     h5 {    
-        width: 150px;    
-        font-size: 1.2rem;
-        text-align: center;
-        background: vars.$bg-template1;
-        padding: 10px 10px;
-        margin: 0 auto;
-        border-radius: 10px;
-         box-shadow: 7px 3px 14px 1px rgba(0,0,0,0.75); 
-    }
+    
 .ascetic-calendar {
     width: 100%;
     box-sizing: border-box;
     display: grid;
+    background: hsla(33, 57%, 17%, 0.514);
+    border: vars.$border-color; 
+    box-shadow: vars.$box-shodow-border;
     grid-template-columns: repeat(7, minmax(0, 1fr));
     align-content: start;
     gap: clamp(2px, 0.5vw, 6px);
-    padding: 2px;
-    max-height: 250px;
+    padding: 10px;
+    border-radius: 8px;
+    max-height: 200px;
+    height: 250px;
+    margin-top: auto;
     overflow-y: auto;
-    margin-bottom: 10px;
+    scrollbar-width:thin ;
+    scrollbar-color: #1e831e #333;    
+    margin-bottom: 10px;    
     .calendar-day {
         aspect-ratio: 1;
         min-width: 0;
@@ -326,7 +323,7 @@
   
        
         h1#title {
-            font-size: 2.5rem;
+            font-size: 2.0rem;
             text-align: center;
             margin-top: 20px;
             margin-bottom: 0;

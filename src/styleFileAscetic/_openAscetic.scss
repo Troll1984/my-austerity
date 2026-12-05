@@ -51,7 +51,7 @@
     position: absolute;
     display: flex;
     justify-content: space-between;    
-    width: 95%;   
+    width: 72%;   
     font-size: 2.0rem;    
     top: 40%;
     z-index: 3000;
@@ -79,7 +79,7 @@
         }    
     }
     @media(max-width: 1400px) {
-        width: 95%;          
+        width: 90%;          
     }   
     @media(max-width: 600px) {             
              display: none;
@@ -88,9 +88,10 @@
 .save-ascetic {
   min-width: 0;
   box-sizing: border-box;
-  width: 100%;
+  width: 75%;
   height: auto;
-  min-height: 850px;
+  margin: 0 auto;
+  min-height: 750px;
   gap: 10px;
   display: flex; 
   padding: 15px;
@@ -103,15 +104,19 @@
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth; 
   -webkit-overflow-scrolling: touch;  
+  border: vars.$border-color; 
+  box-shadow: vars.$box-shodow-border;
+  box-shadow: -1px -2px 14px -1px rgba(0,0,0,0.75);
   @media(max-width: 1400px) {
-    min-height: 700px;
-    margin-top: 20px;       
-   }  
-   @media(max-width: 1200px) {
+    min-height: 630px;
+    margin-top: 10px; 
+     width: 90%;      
+  }  
+  @media(max-width: 1200px) {
     min-height: 750px;
     margin-top: 40px;       
-   }
-    @media(max-width: 600px) {        
+  }
+  @media(max-width: 600px) {        
         min-height: 600px;
         margin-top: 30px;
         overflow-x: auto;
@@ -144,6 +149,7 @@
     scroll-snap-align: start;     
     border: vars.$border-color; 
     box-shadow: vars.$box-shodow-border; 
+    box-shadow: -1px -2px 14px -1px rgba(0,0,0,0.75);
     .ascetic-info {
         display: flex;
         flex: 1 1 auto;
@@ -157,17 +163,23 @@
         scrollbar-color: #53370d #5a492f;
         border: vars.$border-color; 
         box-shadow: vars.$box-shodow-border; 
+        scrollbar-color: #1e831e #333; 
     }
+
+
+    
     .ascetic-progress {
         display: flex;
         flex: 0 0 370px;
         flex-direction: column;
         gap: 5px;
         min-height: 370px;
+       
+        
     }
     @media(max-width: 1400px) {         
          margin-top: 10px;
-          height: 700px;
+          height: 620px;
           width: 500px;
           flex: 0 0 500px;
     }   
@@ -211,6 +223,7 @@
         border-radius: 10px;
         border: vars.$border-color; 
         box-shadow: vars.$box-shodow-border; 
+        box-shadow: -1px -2px 14px -1px rgba(0,0,0,0.75);
     }
     h1 {      
         width: 100%;
@@ -337,23 +350,48 @@
 .ascetic-card .card-buttons .delete-button {
     width: 40%;
     max-width: 300px;
-    background:  vars.$bg-template1;
+    background:  vars.$bg-template;
     box-shadow: 7px 3px 14px 1px rgba(0,0,0,0.75); 
+    border: vars.$border-color; 
+    box-shadow: vars.$box-shodow-border;
+    box-shadow: -1px -2px 14px -1px rgba(0,0,0,0.75);
+    &:hover { 
+        background: vars.$bg-color-button-hover;
+    }              
+    @media(max-width: 1400px){
+        margin-top: 10px;
+        &:hover { 
+            background: vars.$bg-template;
+        }        
+        &:active{  
+            transform: translateX(-50%);          
+            box-shadow: vars.$box-shodow-border;                 
+        }        
+    }
 }
 
   
        
         h1#title {
-            font-size: 2.0rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 300px;
+            height: 50px;
+            border-radius: 8px;
+            font-size: 1.7rem;
             text-align: center;
             margin-top: 20px;
-            margin-bottom: 0;
-            padding: 0;           
+            margin-bottom: 10px;
+            padding: 0;    
+            border: vars.$border-color; 
+            box-shadow: vars.$box-shodow-border; 
+            box-shadow: -1px -2px 14px -1px rgba(0,0,0,0.75);      
             @media(max-width: 1200px) {
                     margin-top: 20px;
             }
             @media(max-width: 600px){
                     margin-top: 50px;
-                    font-size: 2.0rem;
+                    font-size: 1.5rem;
             }      
         }

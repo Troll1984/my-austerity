@@ -107,6 +107,13 @@ async function loadAscetics() {
     if (heading) {
     heading.textContent = `${translations[currentLanguage].saveAusterity} - ${total}`;
     } 
+    if (total === 0) {
+        const emptyMessage = document.createElement('p');
+        emptyMessage.classList.add('empty-saved-ascetics');
+        emptyMessage.textContent = translations[currentLanguage].emptySavedAscetics;
+        saveAscetic.append(emptyMessage);
+        return;
+    }
    ascetics.forEach((element: Ascetic, index: number) => {
         if (!Array.isArray(element.completedDays)) {
                 element.completedDays = [];

@@ -325,6 +325,19 @@
             }
         }
     }
+.empty-saved-ascetics {
+    flex: 1 0 100%;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 24px;
+    text-align: center;
+    font-size: 1.2rem;
+    @media(max-width: 600px) {
+        flex-basis: 95%;
+    }
+}
     
 .ascetic-calendar {
     width: 100%;

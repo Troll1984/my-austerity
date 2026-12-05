@@ -37,10 +37,15 @@
             z-index: 5;          
             border: vars.$border-color; 
             box-shadow: vars.$box-shodow-border;
+            @media(max-width: 1400px){
+                top: 5px;
+                right: 5px;
+           
+            }     
         }
         @media(max-width: 1400px){
-           height: 700px;
-           margin-top: 10px;
+           height: 670px;
+           margin-top:5px;
            
         }       
         @media(max-width: 1200px){

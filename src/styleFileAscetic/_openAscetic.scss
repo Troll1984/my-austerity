@@ -108,7 +108,7 @@
   box-shadow: vars.$box-shodow-border;
   box-shadow: -1px -2px 14px -1px rgba(0,0,0,0.75);
   @media(max-width: 1400px) {
-    min-height: 630px;
+    min-height: 600px;
     margin-top: 10px; 
      width: 90%;      
   }  
@@ -164,22 +164,17 @@
         border: vars.$border-color; 
         box-shadow: vars.$box-shodow-border; 
         scrollbar-color: #1e831e #333; 
-    }
-
-
-    
+    } 
     .ascetic-progress {
         display: flex;
         flex: 0 0 370px;
         flex-direction: column;
         gap: 5px;
-        min-height: 370px;
-       
-        
+        min-height: 370px;        
     }
     @media(max-width: 1400px) {         
-         margin-top: 10px;
-          height: 620px;
+         margin-top: 0px;
+          height: 570px;
           width: 500px;
           flex: 0 0 500px;
     }   

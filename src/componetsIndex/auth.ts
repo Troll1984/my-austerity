@@ -52,6 +52,7 @@ const resendButton = document.querySelector<HTMLButtonElement>('#auth-resend')!;
 const languageBtn = document.querySelector<HTMLButtonElement>('#language-button-auth')!;
 
 let isSignUp = false;
+let pendingConfirmationType: 'signup' | 'email_change' = 'signup';
 function updateAuthTexts(): void {
   const language = currentLanguage;
   const t = translations[language];
@@ -90,10 +91,8 @@ window.addEventListener('languageChanged', () => {
 authToggle.addEventListener('click', () => { 
   isSignUp = !isSignUp;
   updateAuthTexts(); 
-authMessage.textContent =
-    'Реєстрацію виконано! Перевірте пошту для підтвердження email.';
-
-resendButton.hidden = false;
+  authMessage.textContent = '';
+  resendButton.hidden = true;
 });
 
 authForm.addEventListener('submit', async (event) => {
@@ -143,7 +142,8 @@ authForm.addEventListener('submit', async (event) => {
         authMessage.textContent =
             'Реєстрацію виконано! Перевірте пошту для підтвердження email.';
 
-        resendButton.hidden = true;
+        pendingConfirmationType = 'email_change';
+        resendButton.hidden = false;
 
     } else {
 
@@ -182,6 +182,7 @@ authForm.addEventListener('submit', async (event) => {
             authMessage.textContent =
                 'Please confirm your registration. Check your email.';
 
+            pendingConfirmationType = 'signup';
             resendButton.hidden = false;
         }
     }
@@ -217,9 +218,11 @@ resendButton.addEventListener('click', async () => {
   authMessage.textContent = 'Sending confirmation email...';
   try {
     const { error } = await supabase.auth.resend({
-      type: 'signup',
+      type: pendingConfirmationType,
       email,
-      options: { emailRedirectTo: window.location.origin },
+      ...(pendingConfirmationType === 'signup'
+        ? { options: { emailRedirectTo: window.location.origin } }
+        : {}),
     });
     if (error) throw error;
     authMessage.textContent = 'Confirmation email sent. Check your inbox and spam folder.';
@@ -358,6 +361,7 @@ void initializeAuth();
 export function openAuth() {
     authContainer.style.display = 'flex';
     authMessage.textContent = '';
+    resendButton.hidden = true;
 }
 
 window.addEventListener('openGuestRegistration', () => {

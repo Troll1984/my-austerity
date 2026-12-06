@@ -55,7 +55,7 @@ export const translations = {
    templateHeading: 'Оберіть шаблон аскези',
    saveAusterity: 'Збережені аскези',
    emptySavedAscetics: 'У вас поки немає збережених аскез.',
-   templateDays: 'днів', templateGoal: 'Мета:', templateChoose: 'Обрати', templateIntent: 'Я беру аскезу на:',
+   templateDays: 'днів', templateGoal: 'Очікуваний результат:', templateChoose: 'Обрати', templateIntent: 'Я беру аскезу на:',
   },
   en: { 
     btnVideo: 'Educational video ',
@@ -112,7 +112,7 @@ export const translations = {
     ,templateHeading: 'Choose an askeza template',
     saveAusterity: 'Saved Askeza',
     emptySavedAscetics: "You don't have any saved challenges yet.",
-    templateDays: 'days', templateGoal: 'Goal:', templateChoose: 'Choose', templateIntent: 'I commit to:',
+    templateDays: 'days', templateGoal: 'Expected result:', templateChoose: 'Choose', templateIntent: 'I commit to:',
   },
   nl: {
     Support: '💖 Steun het project',  btnVideo: 'Educatieve video ',
@@ -129,7 +129,7 @@ export const translations = {
   gotName: 'Beschrijving van askeza', duren: 'Duur van askeza', gotRes: 'Verwacht resultaat', progressTitle: 'Voortgang', btnLang: 'NL', 
   calendarTitle: 'Markeer voltooide dagen', deleteButton: 'Verwijderen', statusFailed: '❌ Askeza niet voltooid.', 
   statusCompleted: '✅ Askeza voltooid.', statusPlanned: '⏳ Askeza is nog niet begonnen', statusActive: '🟢 Askeza is bezig.', 
-  templateHeading: 'Kies een askeza-sjabloon', saveAusterity: 'Opgeslagen askeza', emptySavedAscetics: 'Je hebt nog geen uitdagingen opgeslagen.', templateDays: 'dagen', templateGoal: 'Doel:',
+  templateHeading: 'Kies een askeza-sjabloon', saveAusterity: 'Opgeslagen askeza', emptySavedAscetics: 'Je hebt nog geen uitdagingen opgeslagen.', templateDays: 'dagen', templateGoal: 'Verwacht resultaat:',
   templateChoose: 'Kiezen', templateIntent: 'Ik verbind me ertoe:',
   },
 };

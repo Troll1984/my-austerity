@@ -5,7 +5,13 @@ import { supabase } from '../supabase';
 const selectedDurations = new Map<string, number>();
 const durationOptions = [7, 14, 21, 30, 90];
 const selectedTitler = new Map<string, string>();
-const templateGoalKey = 'askesis-template-goal:';
+const legacyTemplateGoalPrefix = 'askesis-template-goal:';
+const templateGoals = new Map<string, string>();
+
+for (let index = localStorage.length - 1; index >= 0; index--) {
+  const key = localStorage.key(index);
+  if (key?.startsWith(legacyTemplateGoalPrefix)) localStorage.removeItem(key);
+}
  function openGuestRegistrationModal(): void {
   const shouldRegister = confirm(
     currentLanguage === 'uk'
@@ -89,7 +95,7 @@ function renderTemplates(): void {
       <p class="template-description"><span>${t.templateIntent}</span> ${currentLanguage === 'uk' ? selectedTitleTemplate.description : currentLanguage === 'nl' ? selectedTitleTemplate.descriptionNl : selectedTitleTemplate.descriptionEn}</p>  
       <hr>
       <label class="template-goal-label"><strong>${t.templateGoal}</strong>
-        <textarea class="template-result" data-goal-template-id="${selectedTitleTemplate.id}" rows="2" aria-label="${t.templateGoal.replace(':', '')}">${escapeHtml(localStorage.getItem(templateGoalKey + selectedTitleTemplate.id) ?? '')}</textarea>
+        <textarea class="template-result" data-goal-template-id="${selectedTitleTemplate.id}" rows="2" aria-label="${t.templateGoal.replace(':', '')}">${escapeHtml(templateGoals.get(selectedTitleTemplate.id) ?? '')}</textarea>
       </label>
 
       <div class="btnTemp"><button class="template-use" type="button" data-template-id="${template.id}">${t.templateChoose}</button></div>
@@ -108,10 +114,22 @@ if (templateGrid) {
   renderTemplates();
   window.addEventListener('languageChanged', renderTemplates);
 
+  document.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element)) return;
+    if (event.target.closest('.section-menu, .duration-titler, .template-calendar, .duration-popup')) return;
+
+    templateGrid.querySelectorAll<HTMLElement>('.duration-titler, .duration-popup').forEach((popup) => {
+      popup.hidden = true;
+    });
+    templateGrid.querySelectorAll<HTMLButtonElement>('.section-menu').forEach((button) => {
+      button.setAttribute('aria-expanded', 'false');
+    });
+  });
+
   templateGrid.addEventListener('input', (event) => {
     if (!(event.target instanceof HTMLTextAreaElement) || !event.target.matches('.template-result')) return;
     const goalTemplateId = event.target.dataset.goalTemplateId;
-    if (goalTemplateId) localStorage.setItem(templateGoalKey + goalTemplateId, event.target.value);
+    if (goalTemplateId) templateGoals.set(goalTemplateId, event.target.value);
   });
 
   templateGrid.addEventListener('click', async (event) => {
@@ -155,7 +173,7 @@ if (templateGrid) {
           : currentLanguage === 'nl' ? titleTemplate.descriptionNl : titleTemplate.descriptionEn}`;
       }
       if (titleTemplate && result) {
-        result.value = localStorage.getItem(templateGoalKey + titleTemplate.id) ?? '';
+        result.value = templateGoals.get(titleTemplate.id) ?? '';
         result.dataset.goalTemplateId = titleTemplate.id;
       }
       const durationLabel = card?.querySelector<HTMLElement>('.template-duration');

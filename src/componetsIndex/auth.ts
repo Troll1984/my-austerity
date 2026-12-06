@@ -460,11 +460,30 @@ window.addEventListener('openGuestRegistration', () => {
 });
 
 export async function signOut() {
-  const { error } = await supabase.auth.signOut();
 
-  if (error) {
-    alert('Не вдалося вийти з акаунта: ' + error.message);
-  }
+    // Выходим из зарегистрированного аккаунта
+    const { error: signOutError } = await supabase.auth.signOut();
+
+    if (signOutError) {
+        alert('Не вдалося вийти з акаунта: ' + signOutError.message);
+        return;
+    }
+
+    // Создаём новую гостевую сессию
+    const { data, error: guestError } =
+        await supabase.auth.signInAnonymously();
+
+    if (guestError || !data.session) {
+        console.error('Ошибка создания новой гостевой сессии:', guestError);
+
+        alert('Не вдалося створити нову гостьову сесію. Перезавантажте додаток.');
+        return;
+    }
+
+    // Обновляем кнопку регистрации
+    await updateRegButton(data.session);
+
+    console.log('Новая гостевая сессия создана:', data.session.user.id);
 }
 
 const reg = document.querySelector<HTMLButtonElement>('#reg'); 

@@ -9,6 +9,12 @@ header {
     box-shadow: vars.$shodow-header;
     height: 40px;
     padding: 10px;
+    @media(max-width: 1400px) {
+        height: 45px;
+    }
+    @media(max-width: 600px) {
+        height: 40px;
+    }
     > .title-wrapper {
         display: flex;
         justify-content: space-between;

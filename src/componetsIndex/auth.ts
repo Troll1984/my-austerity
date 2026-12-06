@@ -116,9 +116,83 @@ authForm.addEventListener('submit', async (event) => {
 
     const currentUser = userData.user;
 
-    if (currentUser?.is_anonymous) {
+  if (currentUser?.is_anonymous) {
 
-        // Преобразуем гостевой аккаунт в обычный
+    // Проверяем возможность регистрации
+    const { data: registrationCheck, error: checkError } =
+        await supabase.rpc('can_start_guest_registration');
+
+    if (checkError) throw checkError;
+
+    if (!registrationCheck?.allowed) {
+
+        if (registrationCheck?.reason === 'pending') {
+            const expiresAt = new Date(
+                registrationCheck.expires_at
+            ).toLocaleString();
+
+            authMessage.textContent =
+                `Вы уже начали регистрацию. Подтвердите прежнюю почту или дождитесь окончания 24-часового срока: ${expiresAt}.`;
+        } else {
+            authMessage.textContent =
+                'Регистрация пока недоступна.';
+        }
+
+        return;
+    }
+
+    let updatedUser;
+
+    // Если это повторная регистрация после 24 часов
+    if (registrationCheck.reason === 'expired') {
+
+        // Обновляем пароль через защищённую Edge Function
+       const { data: restartData, error: restartError } =
+    await supabase.functions.invoke(
+        'restart-guest-registration',
+        {
+            body: { password }
+        }
+    );
+
+console.log('RESTART RESPONSE:', {
+    data: restartData,
+    error: restartError
+});
+
+const { data: sessionCheck, error: sessionError } =
+    await supabase.auth.getSession();
+
+console.log('SESSION AFTER RESTART:', {
+    hasSession: !!sessionCheck.session,
+    userId: sessionCheck.session?.user.id,
+    isAnonymous: sessionCheck.session?.user.is_anonymous,
+    error: sessionError
+});
+
+if (restartError) throw restartError;
+
+if (!restartData?.success) {
+    throw new Error(
+        restartData?.error || 'Не удалось обновить пароль.'
+    );
+}
+
+        // Теперь обновляем email и никнейм без повторной установки пароля
+        const { data, error } = await supabase.auth.updateUser({
+            email,
+            data: {
+                nickname: nickname
+            }
+        });
+
+        if (error) throw error;
+
+        updatedUser = data.user;
+
+    } else {
+
+        // Первоначальная регистрация гостя
         const { data, error } = await supabase.auth.updateUser({
             email,
             password,
@@ -129,18 +203,33 @@ authForm.addEventListener('submit', async (event) => {
 
         if (error) throw error;
 
-        if (!data.user) {
-            throw new Error('Не вдалося оновити обліковий запис.');
-        }
+        updatedUser = data.user;
+    }
+
+    if (!updatedUser) {
+        throw new Error('Не удалось обновить гостевой аккаунт.');
+    }
+
+    // Записываем новую попытку регистрации
+    const { error: recordError } = await supabase.rpc(
+        'record_guest_registration_attempt'
+    );
+
+    if (recordError) {
+        console.error('Registration tracking error:', recordError);
 
         authMessage.textContent =
-            'Реєстрацію виконано! Перевірте пошту для підтвердження email.';
+            'Не удалось сохранить срок подтверждения. Обратитесь в поддержку.';
+        return;
+    }
 
-        pendingConfirmationType = 'email_change';
-        resendButton.hidden = false;
+    authMessage.textContent =
+        'Письмо отправлено! Проверьте электронную почту.';
 
-    } else {
+    pendingConfirmationType = 'email_change';
+    resendButton.hidden = false;
 
+} else {
         // Обычная регистрация нового пользователя
         const { data, error } = await supabase.auth.signUp({
             email,

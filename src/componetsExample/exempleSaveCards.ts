@@ -239,15 +239,24 @@ if (durationButton) {
     button.textContent = currentLanguage === 'uk' ? 'Створюємо…' : currentLanguage === 'nl' ? 'Aanmaken…' : 'Creating…';
 
     try {
-      const { data: userData, error: userError } = await supabase.auth.getUser();
-      if (userError || !userData.user) {
-        alert(currentLanguage === 'uk'
-          ? 'Увійдіть в акаунт, щоб створити аскезу.'
-          : currentLanguage === 'nl'
+    const { data: userData, error: userError } =
+    await supabase.auth.getUser();
+
+console.log('USER CHECK BEFORE ASCETIC CREATE:', {
+    user: userData.user,
+    userId: userData.user?.id,
+    isAnonymous: userData.user?.is_anonymous,
+    error: userError
+});
+
+if (userError || !userData.user) {
+    alert(currentLanguage === 'uk'
+        ? 'Увійдіть в акаунт, щоб створити аскезу.'
+        : currentLanguage === 'nl'
             ? 'Log in om een askesis aan te maken.'
             : 'Sign in to create an austerity.');
-        return;
-      }
+    return;
+}
 
       const startDate = new Date();
       startDate.setHours(0, 0, 0, 0);

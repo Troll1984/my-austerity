@@ -144,53 +144,22 @@ authForm.addEventListener('submit', async (event) => {
     let updatedUser;
 
     // Если это повторная регистрация после 24 часов
-    if (registrationCheck.reason === 'expired') {
+  if (registrationCheck.reason === 'expired') {
 
-        // Обновляем пароль через защищённую Edge Function
-       const { data: restartData, error: restartError } =
-    await supabase.functions.invoke(
-        'restart-guest-registration',
-        {
-            body: { password }
+    // Повторная регистрация после истечения 24 часов
+    const { data, error } = await supabase.auth.updateUser({
+        email,
+        password,
+        data: {
+            nickname: nickname
         }
-    );
+    });
 
-console.log('RESTART RESPONSE:', {
-    data: restartData,
-    error: restartError
-});
+    if (error) throw error;
 
-const { data: sessionCheck, error: sessionError } =
-    await supabase.auth.getSession();
+    updatedUser = data.user;
 
-console.log('SESSION AFTER RESTART:', {
-    hasSession: !!sessionCheck.session,
-    userId: sessionCheck.session?.user.id,
-    isAnonymous: sessionCheck.session?.user.is_anonymous,
-    error: sessionError
-});
-
-if (restartError) throw restartError;
-
-if (!restartData?.success) {
-    throw new Error(
-        restartData?.error || 'Не удалось обновить пароль.'
-    );
-}
-
-        // Теперь обновляем email и никнейм без повторной установки пароля
-        const { data, error } = await supabase.auth.updateUser({
-            email,
-            data: {
-                nickname: nickname
-            }
-        });
-
-        if (error) throw error;
-
-        updatedUser = data.user;
-
-    } else {
+} else {
 
         // Первоначальная регистрация гостя
         const { data, error } = await supabase.auth.updateUser({

@@ -33,7 +33,7 @@
         position: absolute;
         top: 10px;
         right: 10px;
-        background: hsla(0, 8%, 75%, 0.179);
+        background: vars.$bg-template;
         cursor: pointer;             
         border-radius: 8px;
         z-index: 5;    
@@ -172,6 +172,7 @@
         border: vars.$border-color; 
         box-shadow: vars.$box-shodow-border; 
         scrollbar-color: #1e831e #333;   
+          
             
     } 
     .ascetic-progress {
@@ -180,6 +181,7 @@
         flex-direction: column;
         gap: 5px;
         min-height: 0;
+         
     }
     @media(max-width: 1400px) {
         .ascetic-progress {
@@ -225,6 +227,7 @@
     width: 100%;
     margin-top: auto;
     flex-shrink: 0;
+    
     @media(max-width: 600px) {
         margin-top: 0;
     }
@@ -259,7 +262,8 @@
         padding: 10px; 
         border-radius: 5px;
         border: vars.$border-color; 
-        box-shadow: vars.$box-shodow-border;       
+        box-shadow: vars.$box-shodow-border;  
+             
         @media(max-width: 1400px) {
              font-size: 1.2rem; 
         }
@@ -269,6 +273,7 @@
         }   
     }
     h3 {
+        
         font-size: 1.0rem;
         color: #1e831e;
         @media(max-width: 1400px) {
@@ -279,6 +284,7 @@
         }   
     }
     p {
+        
         font-size: 1rem;
         @media(max-width: 800px) {
             font-size: 0.8rem;
@@ -309,7 +315,8 @@
         -webkit-appearance: none;
         border-radius: 15px;
         overflow: hidden;
-        background: #fff;    
+        background: #fff;   
+         
          @media(max-width: 1400px) {
             height: 5px;
          }    
@@ -442,6 +449,7 @@
             border: vars.$border-color; 
             box-shadow: vars.$box-shodow-border; 
             box-shadow: -1px -2px 14px -1px rgba(0,0,0,0.75);  
+            
             @media(max-width: 1400px) {
                  margin-bottom: 0px;
             }    

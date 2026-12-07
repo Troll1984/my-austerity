@@ -15,24 +15,38 @@
     background: none;
     box-shadow: -1px 0px 17px 1px rgba(0,0,0,0.75);
     border: none;
+     background: vars.$bg-template1; 
     color: #cec7c7;   
     font-size: 1.2rem;
     margin-left: 10px;
+    margin-bottom: 5px;
     border: vars.$border-color; 
     box-shadow: vars.$box-shodow-border;
 }
 .duration-popup {
     position: absolute;    
-    top: 365px;
-    width: 90%;   
-    left: 49%;
+    top: 320px; 
+    width: 83%;   
+    left: 56%;
     transform: translateX(-50%);
     height:50px;      
     background: vars.$bg-template;
     border: vars.$border-color; 
     box-shadow: vars.$box-shodow-border;
     padding: 10px;
-    border-radius: 8px;     
+    border-radius: 8px;  
+    @media(max-width: 1400px) {
+        width: 85%;
+        left: 55.5%;
+    }      
+    @media(max-width: 1200px) {
+        width: 82%; 
+        left: 56%; 
+    }  
+    @media(max-width: 600px) {
+        width: 76%;
+        left: 58%;        
+    }  
     .duration-option  {
         background: none;       
         color: #fff;
@@ -41,8 +55,7 @@
         border: 1px solid #633f1d;
         border-radius: 8px;
         font-size: 0.9rem;
-        margin-right: 5px;  
-         
+        margin-right: 5px;           
         box-shadow: vars.$box-shodow-border; 
         &:hover {
             border: vars.$border-color; 
@@ -82,14 +95,20 @@
     left: 50%;
     transform: translateX(-50%);
     overflow-y: auto;
-    height: 260px;       
+    height: 255px;       
     padding: 15px;
     border-radius: 8px;
     box-shadow: -1px 0 17px 1px rgba(0, 0, 0, 0.75); 
     overflow-y: auto;
     z-index: 5;   
     border: vars.$border-color; 
-    box-shadow: vars.$box-shodow-border;   
+    box-shadow: vars.$box-shodow-border; 
+    @media(max-width: 1400px) {
+         height: 253px;  
+    }    
+    @media(max-width:600px) {
+         height: 254px;  
+    }     
     &[hidden] {
         display: none;
     }

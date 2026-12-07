@@ -124,6 +124,7 @@ async function loadAscetics() {
         const card = document.createElement('div');
         card.classList.add('ascetic-card');
         card.dataset.id = String(number);
+        card.dataset.asceticId = element.id;
 
         const titleCard = document.createElement('h5');
         titleCard.textContent =
@@ -242,6 +243,7 @@ async function loadAscetics() {
                 String(isCompleted)
             );
            dayButton.addEventListener('click', async () => {
+                const calendarScrollTop = calendar.scrollTop;
                 // Повторная проверка непосредственно при клике
                 let actualToday = getToday();
                 if (currentDate.getTime() !== actualToday.getTime() || element.status === 'failed' || element.status === 'completed') {
@@ -293,6 +295,13 @@ async function loadAscetics() {
     return;
 }
   renderAscetics();
+  const updatedCard = Array.from(
+      saveAscetic.querySelectorAll<HTMLElement>('.ascetic-card')
+  ).find((renderedCard) => renderedCard.dataset.asceticId === element.id);
+  const updatedCalendar = updatedCard?.querySelector<HTMLElement>('.ascetic-calendar');
+  if (updatedCalendar) {
+      updatedCalendar.scrollTop = calendarScrollTop;
+  }
 
             });
           calendarFragment.append(dayButton);

@@ -31,7 +31,7 @@
             position: absolute;
             top: 10px;
             right: 10px;
-            background: hsla(0, 8%, 75%, 0.179);
+            background: vars.$bg-template;
             cursor: pointer;             
             border-radius: 8px;
             z-index: 5;          

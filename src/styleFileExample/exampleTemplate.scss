@@ -23,9 +23,9 @@
 }
 .duration-popup {
     position: absolute;    
-    top: 355px;
+    top: 365px;
     width: 90%;   
-    left: 50%;
+    left: 49%;
     transform: translateX(-50%);
     height:50px;      
     background: vars.$bg-template;
@@ -78,7 +78,7 @@
     background: vars.$bg-template; 
     gap: 10px;
     width: 95%;
-    top: 50px;
+    top: 60px;
     left: 50%;
     transform: translateX(-50%);
     overflow-y: auto;
@@ -148,8 +148,9 @@
     font-weight: bold;
 
     > span{
+        display: block;
         color: #379408;
-        margin-right: 10px;
+        margin: 0 0 4px;
         font-size: 1.1rem;
     }
     

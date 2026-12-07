@@ -53,6 +53,68 @@ const languageBtn = document.querySelector<HTMLButtonElement>('#language-button-
 
 let isSignUp = false;
 let pendingConfirmationType: 'signup' | 'email_change' = 'signup';
+let resendCooldownUntil = 0;
+let resendCooldownTimer: number | undefined;
+let resendRevealTimer: number | undefined;
+const RESEND_COOLDOWN_MS = 60_000;
+const SENT_MESSAGE_DURATION_MS = 4_000;
+
+function confirmationSentMessage(): string {
+  const messages = {
+    uk: 'Лист із підтвердженням надіслано. Перевірте пошту та папку «Спам».',
+    en: 'Confirmation email sent. Check your inbox and spam folder.',
+    nl: 'Bevestigingsmail verzonden. Controleer je inbox en map met ongewenste e-mail.',
+  };
+  return messages[currentLanguage];
+}
+
+function startResendCooldown(until: number): void {
+  resendCooldownUntil = until;
+  resendButton.disabled = true;
+  resendButton.hidden = true;
+
+  if (resendCooldownTimer !== undefined) {
+    window.clearInterval(resendCooldownTimer);
+  }
+
+  const updateMessage = () => {
+    const remaining = Math.max(0, Math.ceil((resendCooldownUntil - Date.now()) / 1000));
+    if (remaining === 0) {
+      if (resendCooldownTimer !== undefined) window.clearInterval(resendCooldownTimer);
+      resendCooldownTimer = undefined;
+      resendButton.disabled = false;
+      resendButton.hidden = false;
+      authMessage.textContent = '';
+      return;
+    }
+
+    const messages = {
+      uk: `Повторно надіслати лист можна через ${remaining} с.`,
+      en: `You can request another email in ${remaining} sec.`,
+      nl: `Je kunt over ${remaining} sec. opnieuw een e-mail aanvragen.`,
+    };
+    authMessage.textContent = messages[currentLanguage];
+  };
+
+  updateMessage();
+  if (Date.now() < resendCooldownUntil) {
+    resendCooldownTimer = window.setInterval(updateMessage, 1000);
+  }
+}
+
+function showSentThenResendCountdown(): void {
+  const cooldownUntil = Date.now() + RESEND_COOLDOWN_MS;
+  resendButton.hidden = true;
+  resendButton.disabled = true;
+  authMessage.textContent = confirmationSentMessage();
+
+  if (resendRevealTimer !== undefined) window.clearTimeout(resendRevealTimer);
+  resendRevealTimer = window.setTimeout(() => {
+    resendRevealTimer = undefined;
+    startResendCooldown(cooldownUntil);
+  }, SENT_MESSAGE_DURATION_MS);
+}
+
 function updateAuthTexts(): void {
   const language = currentLanguage;
   const t = translations[language];
@@ -192,11 +254,8 @@ authForm.addEventListener('submit', async (event) => {
         return;
     }
 
-    authMessage.textContent =
-        'Письмо отправлено! Проверьте электронную почту.';
-
     pendingConfirmationType = 'email_change';
-    resendButton.hidden = false;
+    showSentThenResendCountdown();
 
 } else {
         // Обычная регистрация нового пользователя
@@ -231,11 +290,8 @@ authForm.addEventListener('submit', async (event) => {
 
         } else {
 
-            authMessage.textContent =
-                'Please confirm your registration. Check your email.';
-
             pendingConfirmationType = 'signup';
-            resendButton.hidden = false;
+            showSentThenResendCountdown();
         }
     }
 
@@ -269,21 +325,30 @@ resendButton.addEventListener('click', async () => {
   resendButton.disabled = true;
   authMessage.textContent = 'Sending confirmation email...';
   try {
-    const { error } = await supabase.auth.resend({
-      type: pendingConfirmationType,
-      email,
-      ...(pendingConfirmationType === 'signup'
-        ? { options: { emailRedirectTo: window.location.origin } }
-        : {}),
-    });
-    if (error) throw error;
-    authMessage.textContent = 'Confirmation email sent. Check your inbox and spam folder.';
+    if (pendingConfirmationType === 'email_change') {
+      // Anonymous users have no current email for auth.resend(email_change)
+      // to look up. Updating the pending email again issues a fresh confirmation.
+      const { error } = await supabase.auth.updateUser({ email });
+      if (error) throw error;
+    } else {
+      const { error } = await supabase.auth.resend({
+        type: pendingConfirmationType,
+        email,
+        options: { emailRedirectTo: window.location.origin },
+      });
+      if (error) throw error;
+    }
+    showSentThenResendCountdown();
   } catch (error) {
-    authMessage.textContent = error instanceof Error
-      ? error.message
-      : 'Could not resend the confirmation email. Please try again later.';
+    const errorMessage = error instanceof Error ? error.message : '';
+    const cooldownMatch = errorMessage.match(/after\s+(\d+)\s+seconds?/i);
+    if (cooldownMatch) {
+      startResendCooldown(Date.now() + (Number(cooldownMatch[1]) + 1) * 1000);
+    } else {
+      authMessage.textContent = errorMessage || 'Could not resend the confirmation email. Please try again later.';
+    }
   } finally {
-    resendButton.disabled = false;
+    resendButton.disabled = Date.now() < resendCooldownUntil;
   }
 });
 let nicknameCheckInProgress = false;

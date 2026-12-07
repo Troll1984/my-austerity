@@ -19,6 +19,15 @@ const btnContact = document.querySelector<HTMLButtonElement>('.btn-contact');
 const btnSub = document.querySelector<HTMLButtonElement>('.btn-sub');
 const subscrip = document.querySelector<HTMLElement>('.subscrip');
 
+ export function returnToOurMenu(): void {
+    hideContentPanels();
+    sessionStorage.removeItem('activePanel');
+
+    if (container) container.style.display = 'flex';
+     closeMenuBar();
+   
+}
+
 const contentPanels = [infoBlock, comments, contact, donatBlock, privacyView, subscrip]
     .filter((panel): panel is HTMLElement => panel !== null);
 
@@ -45,7 +54,7 @@ function openContentPanel(panel: HTMLElement, display: 'flex' | 'block' = 'flex'
     closeMenuBar();
 }
 
-function returnToBurgerMenu(): void {
+ export function returnToBurgerMenu(): void {
     hideContentPanels();
     sessionStorage.removeItem('activePanel');
 
@@ -72,9 +81,7 @@ btnSupport?.addEventListener('click', () => {
     if (donatBlock) openContentPanel(donatBlock);
 })
 
-subscrip?.addEventListener('click', () => {
-    alert('Цей розділ перебуває у розробці')
-})
+
 
 Subscrip?.addEventListener('click', () => {
     if (subscrip) openContentPanel(subscrip);

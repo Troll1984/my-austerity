@@ -7,7 +7,7 @@ import { asceticTemplates, templateStorageKey } from './componetsExample/templat
 import { currentLanguage, translations } from './componetsOur/lang';
 import './componetsIndex/saveAscetic';
 import './componetsIndex/auth'; 
- 
+import './componetsIndex/subscribe'; 
 
 import './componetsOur/pageLanguage';
 import './mainPanels/buttons';

@@ -276,6 +276,20 @@ if (userError || !userData.user) {
     return;
 }
 
+if (userData.user.is_anonymous) {
+  const { count, error: countError } = await supabase
+    .from('ascetics')
+    .select('*', { count: 'exact', head: true })
+    .eq('user_id', userData.user.id);
+
+  if (countError) throw countError;
+
+  if (count !== 0) {
+    openGuestRegistrationModal();
+    return;
+  }
+}
+
       const startDate = new Date();
       startDate.setHours(0, 0, 0, 0);
       startDate.setDate(startDate.getDate() + 1);
@@ -332,8 +346,20 @@ if (insertError) throw insertError;
       ? error.message
       : String((error as { message?: string })?.message ?? '');
 
-  if (errorMessage.includes('Гостевой аккаунт может создать только одну аскезу.')) {
+  if (
+    errorMessage.includes('Гостевой аккаунт может создать только одну аскезу.') ||
+    errorMessage.includes('Гостьовий акаунт може створити лише одну аскезу.')
+  ) {
     openGuestRegistrationModal();
+    return;
+  }
+
+  if (errorMessage.includes('Безкоштовний акаунт може мати максимум 5 аскез. Щоб створювати більше, перейдіть на Premium.')) {
+    alert(currentLanguage === 'uk'
+      ? 'Ви досягли ліміту безкоштовної версії — 5 аскез. Щоб створювати більше, перейдіть на Premium.'
+      : currentLanguage === 'nl'
+        ? 'Je hebt de limiet van de gratis versie bereikt: 5 askeses. Upgrade naar Premium om er meer te maken.'
+        : 'You have reached the free plan limit of 5 austerities. Upgrade to Premium to create more.');
     return;
   }
 

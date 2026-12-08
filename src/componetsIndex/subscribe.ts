@@ -5,6 +5,55 @@ const subscrip = document.querySelector<HTMLElement>('.subscrip');
 
 
 
+
+// Смена никнейма
+const nicknameChange = document.querySelector<HTMLElement>('#nickname-change');
+nicknameChange?.addEventListener('click', async () => {
+    try {
+        // Получаем текущего пользователя
+        const { data: { user }, error: userError } = await supabase.auth.getUser();
+        if (userError || !user || user.is_anonymous || !user.email_confirmed_at) {
+            alert('Необхідно увійти в підтверджений обліковий запис.');
+            return;
+        }
+        // Запрашиваем новый никнейм
+        const newNickname = prompt('Введіть новий нікнейм (від 3 до 20 символів):');
+        if (newNickname === null) return;
+        const cleanNickname = newNickname.trim();
+        // Проверяем длину
+        if (cleanNickname.length < 3 || cleanNickname.length > 20) {
+            alert('Нікнейм повинен містити від 3 до 20 символів.');
+            return;
+        }
+        // Обновляем никнейм в Auth metadata
+        const { error: metadataError } = await supabase.auth.updateUser({
+            data: { nickname: cleanNickname }
+        });
+        if (metadataError) {
+            console.error('Ошибка обновления никнейма:', metadataError);
+            alert('Не вдалося змінити нікнейм.');
+            return;
+        }
+        // Обновляем никнейм в profiles
+        const { error: profileError } = await supabase
+            .from('profiles')
+            .update({ nickname: cleanNickname })
+            .eq('user_id', user.id);
+        if (profileError) {
+            console.error('Ошибка обновления профиля:', profileError);
+            alert('Не вдалося оновити профіль.');
+            return;
+        }
+        window.location.reload();
+        alert('Нікнейм успішно змінено!');
+    } catch (error) {
+        console.error('Ошибка смены никнейма:', error);
+        alert('Сталася помилка під час зміни нікнейму.');
+    }
+});
+
+
+
 //Выход из акаунта
 const logoutButton = document.querySelector<HTMLLIElement>('#logout-account');
 

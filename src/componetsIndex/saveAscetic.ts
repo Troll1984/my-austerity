@@ -129,11 +129,18 @@ console.log('Ошибка шифрования:', encryptionError);
             ? error.message
             : String((error as { message?: string })?.message ?? '');
 
-    if (errorMessage.includes('Гостевой аккаунт может создать только одну аскезу.')) {
-        openGuestRegistrationModal();
-        return;
-    }
+  // Гостьовий акаунт досяг ліміту
+if (errorMessage.includes('Гостьовий акаунт може створити лише одну аскезу.')) {
+    openGuestRegistrationModal();
+    return;
+}
 
-    alert('Не вдалося зберегти аскезу. Спробуй ще раз.');
+// Безкоштовний акаунт досяг ліміту
+if (errorMessage.includes('Безкоштовний акаунт може мати максимум 5 аскез. Щоб створювати більше, перейдіть на Premium.')) {
+    alert('Ви досягли ліміту безкоштовної версії — 5 аскез. Щоб створювати більше, перейдіть на Premium.');
+    return;
+}
+
+    alert('Не вдалося зберегти аскезу. Спробуйте ще раз.');
 }
 });

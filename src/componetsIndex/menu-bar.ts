@@ -1,6 +1,5 @@
 const menuBar = document.querySelector<HTMLElement>('#menu-bar');
 const menuBarOpen = document.querySelector<HTMLElement>('.menu-barOpen');
-const btnBarClose = document.querySelector<HTMLButtonElement>('.btn-barClose');
 const blockMenu = document.querySelector<HTMLElement>('.block-menu');
 
 
@@ -45,6 +44,9 @@ menuBar?.addEventListener('click', () => {
   closeMenuBar();
 });
 
-btnBarClose?.addEventListener('click', () => {
+document.addEventListener('click', (event) => {
+  if (!(event.target instanceof Node) || !menuBarOpen?.classList.contains('is-open')) return;
+  if (menuBarOpen.contains(event.target) || menuBar?.contains(event.target)) return;
+
   closeMenuBar();
-});
+}, true);

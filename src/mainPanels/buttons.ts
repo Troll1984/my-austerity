@@ -18,6 +18,12 @@ const contact = document.querySelector<HTMLElement>('.contact');
 const btnContact = document.querySelector<HTMLButtonElement>('.btn-contact');
 const btnSub = document.querySelector<HTMLButtonElement>('.btn-sub');
 const subscrip = document.querySelector<HTMLElement>('.subscrip');
+const blockSubscribAcount = document.querySelector<HTMLElement>('.block-subscrib-acount');
+//Фугкция закрытие према
+export function returnToSubMenu(): void {
+    if (subscrip) openContentPanel(subscrip);
+}
+
 
  export function returnToOurMenu(): void {
     hideContentPanels();
@@ -28,7 +34,7 @@ const subscrip = document.querySelector<HTMLElement>('.subscrip');
    
 }
 
-const contentPanels = [infoBlock, comments, contact, donatBlock, privacyView, subscrip]
+const contentPanels = [infoBlock, comments, contact, donatBlock, privacyView, subscrip, blockSubscribAcount]
     .filter((panel): panel is HTMLElement => panel !== null);
 
     function saveActivePanel(panel: HTMLElement): void {
@@ -54,6 +60,10 @@ function openContentPanel(panel: HTMLElement, display: 'flex' | 'block' = 'flex'
     closeMenuBar();
 }
 
+export function openSubscriptionOffer(): void {
+    if (blockSubscribAcount) openContentPanel(blockSubscribAcount);
+}
+
  export function returnToBurgerMenu(): void {
     hideContentPanels();
     sessionStorage.removeItem('activePanel');
@@ -73,7 +83,10 @@ function returnToHomePage(): void {
     closeMenuBar();
 }
 
-btnBarClose?.addEventListener('click', returnToHomePage);
+btnBarClose?.addEventListener('click', (event) => {
+    event.preventDefault();
+    returnToHomePage();
+});
 
 
 

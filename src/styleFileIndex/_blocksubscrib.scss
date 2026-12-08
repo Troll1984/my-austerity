@@ -13,7 +13,19 @@
     border-radius: 10px;
     margin: 30px auto;
     border: vars.$border-color; 
-    box-shadow: vars.$box-shodow-border;  
+    box-shadow: vars.$box-shodow-border;     
+    @media(max-width: 1400px) {
+        width: 75%;
+    }
+    @media(max-width: 800px) {
+        width: 90%;
+    }
+    @media(max-width: 600px) {
+        width: 95%;
+        h1 {
+            margin-top:30px ;
+        } 
+    }
     .close-subAcount {
         display: flex;
         justify-content: center; 
@@ -32,6 +44,7 @@
         color: #fff;
     }
     .block-premium {
+        box-sizing: border-box;
         display: flex;
         flex-direction: column;
         align-items: center;        
@@ -44,10 +57,22 @@
         box-shadow: vars.$box-shodow-border;
         margin: auto auto;
         padding: 15px;
-        h2 {
-           
+        box-shadow: 0px 0px 12px 3px rgba(0,0,0,0.75);
+        @media(max-width: 1400px) {
+            height: 450px;
+            
+        }
+        @media(max-width: 600px) {
+            width: 95%;
+             height: 450px;
+        }
+        h2 {           
             font-size: 2rem;
             margin-top: 30px;
+            @media(max-width: 600px) {
+                font-size: 1.7rem;
+                
+            }
         }
         p {
             display: flex;
@@ -55,15 +80,18 @@
             align-items: center;
             font-size: 1.2rem;
             width: 200px;
-            height: 40px;
-            
+            height: 40px;            
             border: vars.$border-color; 
             box-shadow: vars.$box-shodow-border;
             border-radius: 30px;
             background: hsla(36, 41%, 31%, 0.521);
             margin-bottom: 50px;
+            @media(max-width: 600px) {
+                font-size: 1.1rem;
+            }
         }
         span {
+            
             display: flex;
             align-items: center;
             width:75%;
@@ -72,8 +100,15 @@
             border-radius: 30px;
             margin-bottom: 10px;
             box-shadow: 0px 0px 12px 3px rgba(0,0,0,0.75);
+             @media(max-width: 600px) {
+                width:100%;
+                }
             img {
-                width: 14%;
+                width: 14%;                
+                @media(max-width: 600px) {
+                     width: 25%;
+                     padding: 5px;
+                }
             }
             
         }

@@ -64,14 +64,33 @@ formAscetic.addEventListener('submit', async (event) => {
     }
     // Создаём аскезу только после успешных проверок
  try {
-    const { data: userData, error: userError } = await supabase.auth.getUser();
+   // Проверяем существующую сессию
+const { data: sessionData, error: sessionError } =
+    await supabase.auth.getSession();
 
-    if (userError || !userData.user) {
-        alert('Спочатку увійдіть у свій акаунт!');
-        return;
+if (sessionError) throw sessionError;
+
+let session = sessionData.session;
+
+// Если сессии нет — создаём гостевой аккаунт
+if (!session) {
+
+    const { data: anonymousData, error: anonymousError } =
+        await supabase.auth.signInAnonymously();
+
+    if (anonymousError) throw anonymousError;
+
+    if (!anonymousData.session) {
+        throw new Error('Не вдалося створити гостьову сесію.');
     }
 
-    const user = userData.user;
+    session = anonymousData.session;
+
+    console.log('Создан новый гостевой аккаунт:', session.user.id);
+}
+
+// Получаем пользователя
+const user = session.user;
 
     if (user.is_anonymous) {
 
@@ -112,7 +131,7 @@ console.log('Ошибка шифрования:', encryptionError);
     const { error: insertError } = await supabase
         .from('ascetics')
         .insert({
-            user_id: userData.user.id,
+            user_id: user.id,
             encrypted_data: encryptionData.encrypted_data,
             encryption_version: 1
         });

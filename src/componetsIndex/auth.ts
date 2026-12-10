@@ -443,22 +443,7 @@ async function initializeAuth() {
         return;
     }
 
-    let session = data.session;
-
-    // Если пользователь ещё не авторизован, создаём гостевую сессию
-    if (!session) {
-
-        const { data: anonymousData, error: anonymousError } =
-            await supabase.auth.signInAnonymously();
-
-        if (anonymousError) {
-            console.error('Помилка гостьової авторизації:', anonymousError);
-            authMessage.textContent = 'Не вдалося створити гостьову сесію.';
-            return;
-        }
-
-        session = anonymousData.session;
-    }
+    const session = data.session;
 
     // Проверяем никнейм только у зарегистрированных пользователей
     if (session && !session.user.is_anonymous && session.user.email_confirmed_at) {
@@ -503,23 +488,14 @@ export async function signOut() {
         return;
     }
 
-    // Создаём новую гостевую сессию
-    const { data, error: guestError } =
-        await supabase.auth.signInAnonymously();
-
-    if (guestError || !data.session) {
-        console.error('Ошибка создания новой гостевой сессии:', guestError);
-
-        alert('Не вдалося створити нову гостьову сесію. Перезавантажте додаток.');
-        return;
-    }
-
     // Обновляем кнопку регистрации
-    await updateRegButton(data.session);
+    await updateRegButton(null);
 
-    console.log('Новая гостевая сессия создана:', data.session.user.id);
+    // Возвращаем пользователя в обычный режим
+    authContainer.style.display = 'none';
+
+    console.log('Выход выполнен. Гостевая сессия не создавалась.');
 }
-
 const reg = document.querySelector<HTMLButtonElement>('#reg'); 
 const mainLanguageButton = document.querySelector<HTMLButtonElement>('#language-button');
 

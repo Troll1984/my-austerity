@@ -433,6 +433,23 @@ supabase.auth.onAuthStateChange((event, session) => {
 }
   }
 });
+
+async function updateGuestActivity() {
+    const { data, error } = await supabase.auth.getSession();
+
+    if (error || !data.session?.user.is_anonymous) {
+        return;
+    }
+
+    const { error: activityError } = await supabase.rpc(
+        'touch_guest_activity'
+    );
+
+    if (activityError) {
+        console.error('Ошибка обновления активности гостя:', activityError);
+    }
+}
+
 // Проверяем текущую сессию при загрузке приложения.
 async function initializeAuth() {
 
@@ -444,6 +461,10 @@ async function initializeAuth() {
     }
 
     const session = data.session;
+
+    if (session?.user.is_anonymous) {
+    await updateGuestActivity();
+}
 
     // Проверяем никнейм только у зарегистрированных пользователей
     if (session && !session.user.is_anonymous && session.user.email_confirmed_at) {
@@ -464,6 +485,12 @@ async function initializeAuth() {
 }
 
 void initializeAuth();
+
+document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') {
+        void updateGuestActivity();
+    }
+});
 
 export function openAuth() {
     authContainer.style.display = 'flex';

@@ -92,6 +92,20 @@ if (!session) {
 // Получаем пользователя
 const user = session.user;
 
+// Обновляем активность гостя
+if (user.is_anonymous) {
+    const { error: activityError } = await supabase.rpc(
+        'touch_guest_activity'
+    );
+
+    if (activityError) {
+        console.error(
+            'Ошибка обновления активности гостя:',
+            activityError
+        );
+    }
+}
+
     if (user.is_anonymous) {
 
         const { count, error: countError } = await supabase

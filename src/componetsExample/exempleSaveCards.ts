@@ -256,38 +256,66 @@ if (durationButton) {
     const originalText = button.textContent;
     button.textContent = currentLanguage === 'uk' ? 'Створюємо…' : currentLanguage === 'nl' ? 'Aanmaken…' : 'Creating…';
 
+    
+
     try {
-    const { data: userData, error: userError } =
-    await supabase.auth.getUser();
+         const resultInput = button.closest<HTMLElement>('.template-card')?.querySelector<HTMLTextAreaElement>('.template-result');
+      const result = resultInput?.value.trim() ?? '';
+      if (!result) {
+        alert(currentLanguage === 'uk' ? 'Вкажіть мету аскези.' : currentLanguage === 'nl' ? 'Vul het doel van de askesis in.' : 'Enter an askesis goal.');
+        return;
+      }
+  // Проверяем существующую сессию
+let { data: sessionData, error: sessionError } =
+    await supabase.auth.getSession();
 
-console.log('USER CHECK BEFORE ASCETIC CREATE:', {
-    user: userData.user,
-    userId: userData.user?.id,
-    isAnonymous: userData.user?.is_anonymous,
-    error: userError
-});
+if (sessionError) throw sessionError;
 
-if (userError || !userData.user) {
-    alert(currentLanguage === 'uk'
-        ? 'Увійдіть в акаунт, щоб створити аскезу.'
-        : currentLanguage === 'nl'
-            ? 'Log in om een askesis aan te maken.'
-            : 'Sign in to create an austerity.');
-    return;
+// Если сессии нет — создаём гостя
+if (!sessionData.session) {
+    const { data: anonymousData, error: anonymousError } =
+        await supabase.auth.signInAnonymously();
+
+    if (anonymousError) throw anonymousError;
+
+    sessionData = {
+        session: anonymousData.session
+    };
 }
 
-if (userData.user.is_anonymous) {
-  const { count, error: countError } = await supabase
-    .from('ascetics')
-    .select('*', { count: 'exact', head: true })
-    .eq('user_id', userData.user.id);
+const user = sessionData.session?.user;
 
-  if (countError) throw countError;
+if (!user) {
+    throw new Error('Не удалось получить пользователя');
+}
 
-  if (count !== 0) {
-    openGuestRegistrationModal();
-    return;
-  }
+// Обновляем активность гостя
+if (user.is_anonymous) {
+    const { error: activityError } = await supabase.rpc(
+        'touch_guest_activity'
+    );
+
+    if (activityError) {
+        console.error(
+            'Ошибка обновления активности гостя:',
+            activityError
+        );
+    }
+}
+
+// Проверяем лимит гостя
+if (user.is_anonymous) {
+    const { count, error: countError } = await supabase
+        .from('ascetics')
+        .select('*', { count: 'exact', head: true })
+        .eq('user_id', user.id);
+
+    if (countError) throw countError;
+
+    if ((count ?? 0) >= 1) {
+        openGuestRegistrationModal();
+        return;
+    }
 }
 
       const startDate = new Date();
@@ -303,12 +331,7 @@ if (userData.user.is_anonymous) {
         : currentLanguage === 'nl' ? selectedTemplate.descriptionNl
           : selectedTemplate.descriptionEn;
       const name = `${translations[currentLanguage].templateIntent} ${templateDescription}`;
-      const resultInput = button.closest<HTMLElement>('.template-card')?.querySelector<HTMLTextAreaElement>('.template-result');
-      const result = resultInput?.value.trim() ?? '';
-      if (!result) {
-        alert(currentLanguage === 'uk' ? 'Вкажіть мету аскези.' : currentLanguage === 'nl' ? 'Vul het doel van de askesis in.' : 'Enter an askesis goal.');
-        return;
-      }
+   
 
      // Шифруем данные выбранного шаблона
 const { data: encryptionData, error: encryptionError } =
@@ -331,7 +354,7 @@ if (encryptionError) throw encryptionError;
 const { error: insertError } = await supabase
   .from('ascetics')
   .insert({
-    user_id: userData.user.id,
+    user_id: user.id,
     encrypted_data: encryptionData.encrypted_data,
     encryption_version: 1
   });

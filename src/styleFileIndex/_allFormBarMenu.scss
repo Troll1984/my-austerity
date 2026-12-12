@@ -237,7 +237,7 @@
         margin: 30px auto;
     }
     @media(max-width: 600px) {       
-        width: 90%;
+        width: 95%;
         height: 570px;
         margin: 30px auto;
     }
@@ -257,7 +257,7 @@
         }
     }
     .contact-info {
-        width: 500px;
+        width: 550px;
         height: 250px;
         display: flex;
         flex-direction: column;
@@ -269,22 +269,23 @@
         border: vars.$border-color; 
         box-shadow: vars.$box-shodow-border;
         box-shadow: -1px 1px 15px 5px rgba(0,0,0,0.75);
-        background:  linear-gradient(90deg,rgba(66, 50, 29, 0.9) 50%, rgba(26, 17, 5, 0.8) 100%);
+        background:  linear-gradient(90deg,rgba(46, 31, 21, 0.9) 50%, rgba(26, 17, 5, 0.8) 100%);
         @media(max-width: 600px) {
-             width: 250px;      
+             width: 250px;   
+              padding: 15px;   
         }
-        .email,
-        .phone {
+        .email {         
             display: flex;
             gap: 10px;
+             margin-bottom: 10px;
             i {
                 font-size: 1.2rem;
             }
+            a {
+                font-size: 0.9rem;
+            }
            
-        }
-        .email  {
-            margin-bottom: 10px;
-        }
+        }       
         .social {
             display: flex;            
             gap: 50px;
@@ -305,8 +306,8 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    width: 230px;
-    height: 230px;
+    width: 250px;
+    height: 250px;
     background:none;
     border: vars.$border-color; 
     box-shadow: vars.$box-shodow-border;

@@ -1,6 +1,7 @@
 
 export const translations = {
-  uk: {  
+  uk: { 
+   btnBacker: '↩️ Назад', 
    btnVideo: 'Навчальне відео ',
    Support: '💖 Підтримати проєкт',
    savetempletes: '🗂️ Мої аскези',
@@ -80,6 +81,7 @@ export const translations = {
    templateDays: 'днів', templateGoal: 'Очікуваний результат:', templateChoose: 'Обрати', templateIntent: 'Я беру аскезу на:',
   },
   en: { 
+    btnBacker: '↩️ Back', 
     btnVideo: 'Educational video ',
     Support: '💖 Support the Project',
     savetempletes: '🗂️ My Challenges', 
@@ -159,7 +161,7 @@ export const translations = {
     templateDays: 'days', templateGoal: 'Expected result:', templateChoose: 'Choose', templateIntent: 'I commit to:',
   },
   nl: {
-    Support: '💖 Steun het project',  btnVideo: 'Educatieve video ',
+  btnBacker: '↩️ Terug',   Support: '💖 Steun het project',  btnVideo: 'Educatieve video ',
   savetempletes: '🗂️ Mijn uitdagingen', Develop: '👨‍💻 Ontwikkelaar van Askeza', return: '↩️ Terug', contacts: '📬 Contact',  
   templetes: '📚 Askeza-sjablonen',  Subscrip: '💎 Abonnementen & extra functies',
   accountPanelTitle: '👤 Abonnementen en accountbeheer',

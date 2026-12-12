@@ -339,8 +339,8 @@ if(donatBlock) {
     Every contribution is motivation to keep working, introduce new features, and make the app even better.
     Thank you for being part of Askeza! ❤️</p>
         <div class="donat">
-          <a href="https://send.monobank.ua/jar/ABHtdrHpUN" target="_blank" rel="noopener noreferrer" class="support-btn"><i class="fa-solid fa-mug-saucer"></i>☕ Support via Monobank ❤️</a>
-          <a href="https://donatello.to/Developer-Apps" target="_blank" rel="noopener noreferrer" class="support-btn"><i class="fa-solid fa-mug-hot"></i>☕ Support via Donatello ❤️</a>  
+          <a href="https://send.monobank.ua/jar/ABHtdrHpUN" target="_blank" rel="noopener noreferrer" class="support-btn"><i class="fa-solid fa-mug-saucer"></i> Support via Monobank ❤️</a>
+          <a href="https://donatello.to/Developer-Apps" target="_blank" rel="noopener noreferrer" class="support-btn"><i class="fa-solid fa-mug-hot"></i> Support via Donatello ❤️</a>  
         </div>          
   </div>`;
 
@@ -351,8 +351,8 @@ if(donatBlock) {
     Elke bijdrage is een motivatie om door te gaan, nieuwe functies toe te voegen en de app nog beter te maken.
     Bedankt dat je deel uitmaakt van Askeza! ❤️</p>
         <div class="donat">
-            <a href="https://send.monobank.ua/jar/ABHtdrHpUN" target="_blank" rel="noopener noreferrer" class="support-btn"><i class="fa-solid fa-mug-saucer"></i>☕ Steun via Monobank ❤️</a>
-            <a href="https://donatello.to/Developer-Apps" target="_blank" rel="noopener noreferrer" class="support-btn"><i class="fa-solid fa-mug-hot"></i>☕ Steun via Donatello ❤️</a>  
+            <a href="https://send.monobank.ua/jar/ABHtdrHpUN" target="_blank" rel="noopener noreferrer" class="support-btn"><i class="fa-solid fa-mug-saucer"></i> Steun via Monobank ❤️</a>
+            <a href="https://donatello.to/Developer-Apps" target="_blank" rel="noopener noreferrer" class="support-btn"><i class="fa-solid fa-mug-hot"></i> Steun via Donatello ❤️</a>  
         </div>        
    
   </div>`;

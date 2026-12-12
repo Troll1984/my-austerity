@@ -275,6 +275,9 @@ hr {
             align-items: center;
             background: none;           
             font-size: 1.0rem;
+             &:hover {
+             background: none;
+            }  
 
         }             
     }     

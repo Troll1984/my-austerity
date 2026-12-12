@@ -62,7 +62,7 @@
             position: absolute;
             top: 10px;
             right: 10px;
-            background: vars.$bg-template1; 
+            background: vars.$bg-template2; 
             cursor: pointer;             
             border-radius: 8px;
             z-index: 5;          
@@ -108,8 +108,7 @@
             }
         }
         #form-comments {
-            width: 75%;
-            margin: 0 auto;
+            width: 100%;          
             @media(max-width: 600px) {
                 width: 100%;                
             }
@@ -133,18 +132,21 @@
         }          
 }    
 #form-comments textarea {
-    width: 100%;
+    width:50%;
+    align-self: flex-start;
+    margin-left: 12.5%;
     min-height: 44px;
     box-sizing: border-box;
     border-radius: 8px;    
     padding: 10px;
-    background: #fff;  
-    margin: 0 auto; 
+    background: #fff;      
     font-size: 1.2rem;  
     border: none;
     color: #000;
     @media(max-width: 600px) {
-               width: 90%;
+        width: 90%;
+        margin-left: 0;
+       
         }     
 }
 #form-comments textarea {
@@ -171,15 +173,18 @@
         } 
 }
 .show-comments {
-    width: 75%;
+    width: 50%;
+    margin-left: 12.5%;
+    align-self: flex-start;
     height: auto;
     min-height: 300px;
     border-radius: 10px;   
     color: black;
     box-sizing: border-box;
-    margin: 20px auto;
+    margin-top: 20px;
     @media(max-width: 600px) {
                width: 90%;
+               margin-left: 0;
         } 
 }
 #form-comments h3 {

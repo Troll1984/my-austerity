@@ -18,7 +18,7 @@
     cursor: pointer;     
     transition: background 500ms ease;  
     border-radius:8px;        
-    background: vars.$bg-template;
+    background: vars.$bg-template1;
     &:hover { 
         background: vars.$bg-color-button-hover;
     }              
@@ -128,7 +128,7 @@ form {
             width: 220px;
             height: 45px;
             border-radius: vars.$radius-button;
-            background: vars.$bg-template;
+            background: vars.$bg-template1;
             color: vars.$color-text;           
             font-size: 1.0rem;
             font-weight: bold;   

@@ -150,7 +150,7 @@
     padding: 10px;
     border-radius: 8px;
     border: 1px solid hsla(23, 21%, 12%, 0.148);
-    background: vars.$bg-template;
+    background: vars.$bg-template2;
     margin-top: 10px;   
     overflow:none;
     scroll-snap-type: x mandatory;
@@ -172,6 +172,7 @@
         border: vars.$border-color; 
         box-shadow: vars.$box-shodow-border; 
         scrollbar-color: #1e831e #333;   
+         background: vars.$bg-template1;
           
             
     } 
@@ -181,6 +182,7 @@
         flex-direction: column;
         gap: 5px;
         min-height: 0;
+        background: vars.$bg-template1;
          
     }
     @media(max-width: 1400px) {

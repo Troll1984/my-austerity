@@ -1,8 +1,21 @@
 import { supabase } from '../supabase';
 import { signOut } from './auth';
-import { openSubscriptionOffer, returnToOurMenu, returnToSubMenu } from '../mainPanels/buttons';
+import { openSubscriptionOffer, returnToOurMenu, returnToSubMenu, openProfile } from '../mainPanels/buttons';
 import { currentLanguage, translations } from '../componetsOur/lang';
 const subscrip = document.querySelector<HTMLElement>('.subscrip');
+
+
+
+
+//Профиль
+const profile =  document.querySelector<HTMLElement>('#profile')
+const  closeProfile =  document.querySelector<HTMLButtonElement>('.close-profile');
+profile?.addEventListener('click', () => {
+    openProfile();
+})
+closeProfile ?.addEventListener('click', () => {
+     returnToSubMenu();
+ })
 
 // Смена подпискм
 const getSubscrib =  document.querySelector<HTMLElement>('#get-subscrib');

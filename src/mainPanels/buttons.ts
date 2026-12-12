@@ -19,6 +19,7 @@ const btnContact = document.querySelector<HTMLButtonElement>('.btn-contact');
 const btnSub = document.querySelector<HTMLButtonElement>('.btn-sub');
 const subscrip = document.querySelector<HTMLElement>('.subscrip');
 const blockSubscribAcount = document.querySelector<HTMLElement>('.block-subscrib-acount');
+const blockProfile =  document.querySelector<HTMLElement>('.block-profile')
 //Фугкция закрытие према
 export function returnToSubMenu(): void {
     if (subscrip) openContentPanel(subscrip);
@@ -34,7 +35,7 @@ export function returnToSubMenu(): void {
    
 }
 
-const contentPanels = [infoBlock, comments, contact, donatBlock, privacyView, subscrip, blockSubscribAcount]
+const contentPanels = [infoBlock, comments, contact, donatBlock, privacyView, subscrip, blockSubscribAcount, blockProfile]
     .filter((panel): panel is HTMLElement => panel !== null);
 
     function saveActivePanel(panel: HTMLElement): void {
@@ -62,6 +63,9 @@ function openContentPanel(panel: HTMLElement, display: 'flex' | 'block' = 'flex'
 
 export function openSubscriptionOffer(): void {
     if (blockSubscribAcount) openContentPanel(blockSubscribAcount);
+}
+export function openProfile(): void {
+    if (blockProfile) openContentPanel(blockProfile);
 }
 
  export function returnToBurgerMenu(): void {

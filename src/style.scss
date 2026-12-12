@@ -9,6 +9,8 @@
 @use './styleFileIndex/allFormBarMenu.scss';
 @use './styleFileIndex/politic.scss';
 @use './styleFileIndex/blocksubscrib';
+@use './styleFileIndex/menuBurger';
+@use './styleFileIndex/blockProfile';
 
 
 
@@ -18,48 +20,4 @@
 
 
 
-/* menuBlock */
-.block-menu {
-    display: flex;
-    flex-direction: column;
-    align-items:center;
-    justify-content: center;
-    margin-top: 100px;
-    gap: 10px;
-    width: 100%;
-    height: auto;   
-    font-size: variables.$font-size-style;
-    @media(max-width: 1400px) {
-        margin-top: 70px;
-    }
-    @media(max-width: 800px) {
-       
-    }
-    @media(max-width: 600px) {
-       margin-top: 50px;
-    } 
-    
-        button {
-            width: 300px;
-            height: 60px;
-            border-radius: 10px;
-            display: flex;
-           align-items: center;
-           justify-content: center;
-            background: none;
-            color: variables.$color-text;
-            border: none;
-           
-            font-size: variables.$font-size-style-btn;
-            font-weight: bold;  
-            &:hover {
-                background: variables.$bg-template1;
-            }
-            @media(max-width: 1200px) {
-            height: 80px;
-            }           
-            @media(max-width: 600px) {
-                height: 60px;
-            }                     
-        }
-    }
+

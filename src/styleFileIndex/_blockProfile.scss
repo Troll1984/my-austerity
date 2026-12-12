@@ -32,9 +32,12 @@
         margin: 0 auto;  
         .imgblock {
             width: 15%;
+            height: auto;
             border: vars.$border-color; 
             box-shadow: vars.$box-shodow-border;
             border-radius: 50%; 
+            cursor: pointer;
+            overflow: hidden;
             @media(max-width: 1200px) {
                  width: 30%;
             }

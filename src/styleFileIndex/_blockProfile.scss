@@ -32,12 +32,15 @@
         margin: 0 auto;  
         .imgblock {
             width: 15%;
-            height: auto;
+            aspect-ratio: 1 / 1;
+            align-self: center;
+            box-sizing: border-box;
             border: vars.$border-color; 
             box-shadow: vars.$box-shodow-border;
             border-radius: 50%; 
             cursor: pointer;
             overflow: hidden;
+            flex: 0 0 auto;
             @media(max-width: 1200px) {
                  width: 30%;
             }
@@ -49,7 +52,10 @@
                  width: 40%;
             }
             img {
-                width: 100%;               
+                display: block;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
             }
         }
         .nick {

@@ -312,7 +312,16 @@ async function loadAscetics() {
         let deleteButton = document.createElement('button');    
         deleteButton.type = 'button';
         deleteButton.classList.add('delete-button');
-        deleteButton.textContent = translations[language].deleteButton;        
+        deleteButton.textContent = translations[language].deleteButton;    
+        
+        // Кнопка завершения аскезы
+        let completeButton = document.createElement('button');
+        completeButton.type = 'button';
+        completeButton.classList.add('complete-button');
+        completeButton.textContent = translations[currentLanguage].completeButton;
+
+// Показываем кнопку только для активных аскез
+completeButton.hidden = element.status !== 'active';
 
         deleteButton.addEventListener('click', async () => {
     const confirmed = confirm('Ви справді хочете видалити  аскезу?');
@@ -333,7 +342,40 @@ async function loadAscetics() {
 });        
 const cardButtons = document.createElement('div');
 cardButtons.classList.add('card-buttons');
-cardButtons.append(deleteButton);
+
+// Обработчик завершения аскезы
+completeButton.addEventListener('click', async () => {
+    const confirmed = confirm('Ви справді хочете завершити цю аскезу?');
+
+    if (!confirmed) return;
+
+    completeButton.disabled = true;
+
+    try {
+        const { data, error } = await supabase.functions.invoke('smooth-worker', {
+            body: {
+                action: 'complete',
+                id: element.id
+            }
+        });
+
+        if (error) throw error;
+
+        if (!data?.success) {
+            throw new Error('Не вдалося завершити аскезу');
+        }
+
+        element.status = 'completed';
+        renderAscetics();
+
+    } catch (error) {
+        console.error('Помилка завершення аскези:', error);
+        alert('Не вдалося завершити аскезу. Спробуйте ще раз.');
+        completeButton.disabled = false;
+    }
+});
+
+cardButtons.append(completeButton, deleteButton);
 const asceticInfo = document.createElement('div');
 asceticInfo.classList.add('ascetic-info');
 asceticInfo.append(

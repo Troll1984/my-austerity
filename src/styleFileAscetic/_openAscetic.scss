@@ -226,6 +226,8 @@
     .card-buttons {
     display: flex;
     justify-content: center;
+    align-items: center;
+    gap: 12px;
     width: 100%;
     margin-top: auto;
     flex-shrink: 0;
@@ -410,9 +412,10 @@
     border-radius: 8px;
     cursor: pointer;
 }
-.ascetic-card .card-buttons .delete-button {
+.ascetic-card .card-buttons .delete-button  {
     width: 40%;
     max-width: 300px;
+    box-sizing: border-box;
     background:  vars.$bg-template;
     box-shadow: 7px 3px 14px 1px rgba(0,0,0,0.75); 
     border: vars.$border-color; 
@@ -430,6 +433,33 @@
             transform: none;
             box-shadow: vars.$box-shodow-border;                 
         }        
+    }
+}
+
+.ascetic-card .card-buttons .complete-button {
+    width: 40%;
+    max-width: 300px;
+    box-sizing: border-box;
+    background: #14532d;
+    border: vars.$border-color;
+    box-shadow: vars.$box-shodow-border;
+    color: vars.$color-text;
+
+    &:hover {
+        background: #0f4224;
+    }
+
+    @media(max-width: 1400px) {
+        margin-top: 10px;
+
+        &:hover {
+            background: #14532d;
+        }
+
+        &:active {
+            transform: none;
+            box-shadow: vars.$box-shodow-border;
+        }
     }
 }
 

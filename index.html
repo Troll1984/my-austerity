@@ -147,12 +147,12 @@
                               <!--Блок профиля-->  
                             <div class="block-profile">
                               <div class="avatar">
-                                      <label class="imgblock" for="avatar-file">                                      
-                                          <img id="profile-avatar"src="./src/assets/img/icon0profile.png" alt="Profile photo">
+                                      <label class="imgblock" for="avatar-file">  
+                                          <img id="profile-avatar"src="./src/assets/img/icon0profile.png" alt="Profile photo">                                   
                                       </label>
                                       <input type="file" id="avatar-file" accept="image/png, image/jpeg, image/webp" hidden>
                                       <div class="nick">
-                                           <h3>Nick</h3>
+                                           <h3 id="profile-nickname">Nick</h3>
                                            <p><img src="./src/assets/img/free-plan-leaf-green.png" alt=""><span>Free plan</span></p>
                                       </div>
                               </div>
@@ -160,33 +160,41 @@
                                   <div class="card">
                                       <span>⚡</span>
                                       <div class="means">
-                                          <span>0</span>
+                                          <span id="active-ascetics-count">0</span>
                                           <span>Active</span>
                                       </div>
                                   </div>
                                   <div class="card">
-                                      <span class="calendar"><i class="fa-regular fa-calendar"></i></span>
+                                      <span id="days-icon" class="calendar"><i class="fa-regular fa-calendar"></i></span>
                                       <div class="means">
-                                          <span>0</span>
+                                          <span id="total-days-count">0</span>
                                           <span>Days</span>
                                       </div>
                                   </div>
                                   <div class="card">
                                       <span class="complete"><i class="fa-regular fa-circle-check"></i></span>
                                       <div class="means">
-                                          <span>0</span>
+                                          <span id="completed-ascetics-count">0</span>
                                           <span>Completed</span>
                                       </div>
                                   </div>
                                
                               </div>
                               <div class="profile-progress">
+                                <div class="progress-icon">
+                                    <svg viewBox="0 0 32 32" fill="none">
+                                      <rect x="5" y="18" width="5" height="9" rx="2" fill="currentColor"/>
+                                      <rect x="13.5" y="11" width="5" height="16" rx="2" fill="currentColor"/>
+                                      <rect x="22" y="4" width="5" height="23" rx="2" fill="currentColor"/>
+                                  </svg>
+                                </div>
+                                 
                                   <div class="profile-progress-heading">
                                       <span>Your progress</span>
-                                      <span>40%</span>
+                                      <span  id="total-progress-percent">0%</span>
                                   </div>
                                   <div class="profile-progress-track">
-                                      <div class="profile-progress-fill"></div>
+                                      <div id="total-progress-fill" class="profile-progress-fill"></div>
                                   </div>
                               </div>
                                      

@@ -2,18 +2,31 @@ import { supabase } from '../supabase';
 import { signOut } from './auth';
 import { openSubscriptionOffer, returnToOurMenu, returnToSubMenu, openProfile } from '../mainPanels/buttons';
 import { currentLanguage, translations } from '../componetsOur/lang';
+import { uploadAvatar, loadActiveAscetics, loadCompletedAscetics, loadTotalProgress, loadTotalDays, loadProfileNickname } from './functionSubscrip';
 const subscrip = document.querySelector<HTMLElement>('.subscrip');
 
 
 //Профиль
 const profile =  document.querySelector<HTMLElement>('#profile')
 const  closeProfile =  document.querySelector<HTMLButtonElement>('.close-profile');
+const profilePanel = document.querySelector<HTMLElement>('.block-profile');
 const profileAvatar = document.querySelector<HTMLImageElement>('#profile-avatar');
 const avatarFileInput = document.querySelector<HTMLInputElement>('#avatar-file')
 //Открытие 
 profile?.addEventListener('click', async () => {
     openProfile();
-    await loadAvatar();
+    await loadAvatar();   
+    //Загрузка счетчика аскез 
+    await loadActiveAscetics();
+    //Загрузка счетчика завершеных аскез
+    await loadCompletedAscetics();
+     //Загрузка общий прогресс аскез
+    await loadTotalProgress();
+     //Загрузка отмеченых дней
+    await loadTotalDays();
+    //Загрузка Nickname
+    await loadProfileNickname();
+   
 })
 //Закрытие
 closeProfile ?.addEventListener('click', () => {
@@ -21,17 +34,13 @@ closeProfile ?.addEventListener('click', () => {
 })
 // Выбор фотографии профиля
 avatarFileInput?.addEventListener('change', async () => {
-
     const file = avatarFileInput.files?.[0];
-
     if (!file) return;
-
     // Проверяем формат
     if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
         alert('Виберіть фотографію у форматі JPG, PNG або WebP');
         return;
     }
-
     // Проверяем размер (максимум 5 МБ)
     if (file.size > 5 * 1024 * 1024) {
         alert('Розмір фотографії не повинен перевищувати 5 МБ');
@@ -39,73 +48,29 @@ avatarFileInput?.addEventListener('change', async () => {
     }
     try {
     const publicUrl = await uploadAvatar(file);
-
     if (profileAvatar) {
         profileAvatar.src = publicUrl + '?t=' + Date.now();
     }
     alert('Фотографію профілю успішно оновлено!');
-
 } catch (error) {
     console.error(error);
     alert('Не вдалося завантажити фотографію. Спробуйте ще раз.');
 }
-    
-
 });
-async function uploadAvatar(file: File) {
-    try {
-        // Получаем текущего пользователя
-        const { data: { user }, error: userError } = await supabase.auth.getUser();
-        if (userError || !user) {
-            throw new Error('Користувача не знайдено');
-        }
-        // Формируем путь к фотографии
-        const filePath = `${user.id}/avatar.jpg`;
-        // Загружаем фотографию в Storage
-        const { error: uploadError } = await supabase.storage
-            .from('avatars')
-            .upload(filePath, file, {
-                upsert: true,
-                contentType: file.type
-            });
-        if (uploadError) throw uploadError;
-        // Сохраняем путь в таблице profiles
-        const { error: updateError } = await supabase
-            .from('profiles')
-            .upsert(
-                { user_id: user.id, avatar_path: filePath },
-                { onConflict: 'user_id' }
-            );
-        if (updateError) throw updateError;
-        // Получаем публичную ссылку
-        const { data } = supabase.storage
-            .from('avatars')
-            .getPublicUrl(filePath);
-        return data.publicUrl;
-    } catch (error) {
-        console.error('Avatar upload error:', error);
-        throw error;
-    }
-}
 // Автоматизируем загрузку фото из supabase
-const loadAvatar = async () => {
-    console.log('loadAvatar запущена');
+const loadAvatar = async () => {   
     try {
     // Получаем текущего пользователя
-        const { data: { user }, error: userError } = await supabase.auth.getUser();
-       
-        
+        const { data: { user }, error: userError } = await supabase.auth.getUser();    
         if (userError || !user) {
               throw new Error('Користувача не знайдено');               
-        }
-        console.log('Текущий UUID:', user.id);
+        }      
         const { data, error } = await supabase
         .from('profiles')
         .select('avatar_path')
         .eq('user_id', user.id)
         .maybeSingle();
-        if (error) throw error;
-    
+        if (error) throw error;    
     // Проверяем, есть ли фотография
         if (!data?.avatar_path) return;
     // Получаем публичную ссылку
@@ -116,15 +81,30 @@ const loadAvatar = async () => {
         if (profileAvatar) {
             profileAvatar.src = imageData.publicUrl + '?t=' + Date.now();
         }
-    
-
     }catch (error) {
              console.error('Помилка завантаження аватара:', error);
     }
 }
-
 // Подтягиваем фото и при восстановлении страницы после перезагрузки.
 void loadAvatar();
+
+const loadRestoredProfileStats = () => {
+    if (!profilePanel || getComputedStyle(profilePanel).display === 'none') return;
+    void loadProfileNickname();
+    void loadActiveAscetics();
+    void loadCompletedAscetics();
+    void loadTotalProgress();
+    void loadTotalDays();
+};
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', loadRestoredProfileStats, { once: true });
+} else {
+    loadRestoredProfileStats();
+}
+
+
+
 
 // Смена подпискм
 const getSubscrib =  document.querySelector<HTMLElement>('#get-subscrib');

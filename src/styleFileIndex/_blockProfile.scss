@@ -13,6 +13,7 @@
     margin: 30px auto;
     border: vars.$border-color; 
     box-shadow: vars.$box-shodow-border;  
+     
     @media(max-width: 1400px) {
         height: 600px;
         width: 85%;
@@ -29,18 +30,19 @@
         width: 100%;
         display: flex; 
         gap: 10px;    
-        margin: 0 auto;  
+        margin: 0 auto;           
         .imgblock {
             width: 15%;
             aspect-ratio: 1 / 1;
             align-self: center;
             box-sizing: border-box;
-            border: vars.$border-color; 
+            border: vars.$border-color;            
             box-shadow: vars.$box-shodow-border;
             border-radius: 50%; 
             cursor: pointer;
             overflow: hidden;
             flex: 0 0 auto;
+           
             @media(max-width: 1200px) {
                  width: 30%;
             }
@@ -186,10 +188,10 @@
         width: 100%;
         margin-top: 20px;
         padding: 16px 20px;
-        border: vars.$border-color;
-        border-radius: 10px;
+        border: vars.$border-color;        
         box-shadow: vars.$box-shodow-border;
         background: vars.$bg-template2;
+        border-radius: 10px;
 
         .profile-progress-heading {
             display: flex;
@@ -217,6 +219,18 @@
             box-shadow: 0 0 10px rgba(76, 210, 94, 0.6);
         }
     }
+    .progress-icon {
+        width: 55px;
+        height: 55px;
+        padding: 10px;
+        border-radius: 50%;
+        border: vars.$border-color;        
+        box-shadow: vars.$box-shodow-border;
+        svg {
+            width: 100%;
+        }
+    }
+    
     
     .close-profile {
          display: flex;

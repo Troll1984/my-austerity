@@ -518,6 +518,27 @@ export async function signOut() {
     // Обновляем кнопку регистрации
     await updateRegButton(null);
 
+    // Сбрасываем данные предыдущего аккаунта в интерфейсе профиля.
+    sessionStorage.removeItem('activePanel');
+    const profileAvatar = document.querySelector<HTMLImageElement>('#profile-avatar');
+    if (profileAvatar) profileAvatar.src = './src/assets/img/icon0profile.png';
+
+    const profileNickname = document.querySelector<HTMLElement>('#profile-nickname');
+    if (profileNickname) profileNickname.textContent = translations[currentLanguage].nicknameAuth;
+
+    for (const selector of [
+        '#active-ascetics-count',
+        '#completed-ascetics-count',
+        '#total-days-count',
+        '#total-progress-percent'
+    ]) {
+        const element = document.querySelector<HTMLElement>(selector);
+        if (element) element.textContent = selector === '#total-progress-percent' ? '0%' : '0';
+    }
+
+    const progressFill = document.querySelector<HTMLElement>('#total-progress-fill');
+    if (progressFill) progressFill.style.width = '0%';
+
     // Возвращаем пользователя в обычный режим
     authContainer.style.display = 'none';
 

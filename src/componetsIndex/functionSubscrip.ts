@@ -254,3 +254,86 @@ export const loadProfileNickname = async () => {
         console.error('Помилка завантаження нікнейму:', error);
     }
 };
+
+// Загружает список один раз и расшифровывает каждую аскезу только один раз.
+export const loadProfileStatistics = async () => {
+    try {
+        const { data: { user }, error: userError } = await supabase.auth.getUser();
+        if (userError || !user) throw new Error('Користувача не знайдено');
+
+        const { data: rows, error } = await supabase
+            .from('ascetics')
+            .select('*')
+            .eq('user_id', user.id);
+        if (error) throw error;
+
+        const ascetics = await Promise.all((rows ?? []).map(async (row) => {
+            if (!row.encrypted_data) {
+                return {
+                    status: row.status,
+                    duration: row.duration,
+                    completedDays: Array.isArray(row.completed_days) ? row.completed_days : []
+                };
+            }
+
+            const { data, error: decryptError } = await supabase.functions.invoke('smooth-worker', {
+                body: { action: 'decrypt', id: row.id }
+            });
+            if (decryptError) throw decryptError;
+
+            return {
+                status: data?.data?.status,
+                duration: data?.data?.duration,
+                completedDays: Array.isArray(data?.data?.completed_days) ? data.data.completed_days : []
+            };
+        }));
+
+        const activeCount = ascetics.filter((item) => item.status === 'active').length;
+        const completedCount = ascetics.filter((item) => item.status === 'completed').length;
+        const uniqueCompletedDates = new Set<string>();
+        let totalScheduledDays = 0;
+        let totalCompletedDays = 0;
+
+        for (const ascetic of ascetics) {
+            for (const date of ascetic.completedDays) {
+                if (typeof date === 'string') uniqueCompletedDates.add(date);
+            }
+            totalCompletedDays += ascetic.completedDays.length;
+
+            if (!ascetic.duration) continue;
+            const [startText, endText] = ascetic.duration.split(' to ');
+            const startDate = parseDate(startText);
+            const endDate = endText ? parseDate(endText) : (startDate && new Date(startDate));
+            if (!startDate || !endDate || Number.isNaN(startDate.getTime()) || Number.isNaN(endDate.getTime()) || endDate < startDate) continue;
+
+            startDate.setHours(0, 0, 0, 0);
+            endDate.setHours(0, 0, 0, 0);
+            totalScheduledDays += Math.round((endDate.getTime() - startDate.getTime()) / 86400000) + 1;
+        }
+
+        const progress = totalScheduledDays > 0
+            ? Math.min(100, Math.round(totalCompletedDays / totalScheduledDays * 100))
+            : 0;
+        const setText = (selector: string, value: string | number) => {
+            const element = document.querySelector<HTMLElement>(selector);
+            if (element) element.textContent = String(value);
+        };
+
+        setText('#active-ascetics-count', activeCount);
+        setText('#completed-ascetics-count', completedCount);
+        setText('#total-days-count', uniqueCompletedDates.size);
+        setText('#total-progress-percent', `${progress}%`);
+
+        const fillElement = document.querySelector<HTMLElement>('#total-progress-fill');
+        if (fillElement) fillElement.style.width = `${progress}%`;
+
+        const iconElement = document.querySelector<HTMLElement>('#days-icon');
+        if (iconElement) {
+            if (uniqueCompletedDates.size > 30) iconElement.textContent = '🔥';
+            else if (uniqueCompletedDates.size > 7) iconElement.textContent = '💪';
+            else iconElement.innerHTML = '<i class="fa-regular fa-calendar"></i>';
+        }
+    } catch (error) {
+        console.error('Помилка завантаження статистики профілю:', error);
+    }
+};

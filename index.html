@@ -121,6 +121,7 @@
                                     <li id="nickname-change"><span data-translate="changeNickname">✏️ Змінити нікнейм</span> <i class="fa-solid fa-angle-right"></i></li>
                                     <li id="logout-account"><span data-translate="logoutAccount">🚪 Вийти з облікового запису</span> <i class="fa-solid fa-angle-right"></i></li>
                                     <li id="delete-account"><span data-translate="deleteAccount">🗑️ Видалити обліковий запис</span> <i class="fa-solid fa-angle-right"></i></li>
+                                    <li id="push-message"><span data-translate="push-message">🔔 Push-повідомлення</span> <i class="fa-solid fa-angle-right"></i></li>
                                     <li class="btn-sub"><span data-translate="btnBacker">Назад</span><i class="fa-solid fa-angle-right"></i></li>
                                 </ul>
                             </div>                 
@@ -153,7 +154,7 @@
                                       <input type="file" id="avatar-file" accept="image/png, image/jpeg, image/webp" hidden>
                                       <div class="nick">
                                            <h3 id="profile-nickname">Nick</h3>
-                                           <p><img src="./src/assets/img/free-plan-leaf-green.png" alt=""><span>Free plan</span></p>
+                                           <p><img src="./src/assets/img/free-plan-leaf-green.png" alt=""><span data-translate="profileFreePlan">Free plan</span></p>
                                       </div>
                               </div>
                               <div class="infoBlock">
@@ -161,21 +162,21 @@
                                       <span>⚡</span>
                                       <div class="means">
                                           <span id="active-ascetics-count">0</span>
-                                          <span>Active</span>
+                                          <span data-translate="profileActive">Active</span>
                                       </div>
                                   </div>
                                   <div class="card">
                                       <span id="days-icon" class="calendar"><i class="fa-regular fa-calendar"></i></span>
                                       <div class="means">
                                           <span id="total-days-count">0</span>
-                                          <span>Days</span>
+                                          <span data-translate="profileDays">Days</span>
                                       </div>
                                   </div>
                                   <div class="card">
                                       <span class="complete"><i class="fa-regular fa-circle-check"></i></span>
                                       <div class="means">
                                           <span id="completed-ascetics-count">0</span>
-                                          <span>Completed</span>
+                                          <span data-translate="profileCompleted">Completed</span>
                                       </div>
                                   </div>
                                
@@ -190,7 +191,7 @@
                                 </div>
                                  
                                   <div class="profile-progress-heading">
-                                      <span>Your progress</span>
+                                      <span data-translate="profileProgress">Your progress</span>
                                       <span  id="total-progress-percent">0%</span>
                                   </div>
                                   <div class="profile-progress-track">
@@ -202,6 +203,16 @@
                                  
                                     <button class="close-profile"><i class="fa-solid fa-xmark"></i></button>    
                             </div>    
+                             <!--Блок push-уедомлений-->  
+                             <div class="push-message">
+                                <div class="push-message-panel" >
+                                    <h3>🔔 Push-повідомлення</h3>
+                                    <p>Отримуйте нагадування про виконання своїх аскез.</p>
+                                    <button id="enable-push">Увімкнути сповіщення</button>
+                                    <p id="push-status"></p>                                 
+                                </div>
+                               <button class="close-push"><i class="fa-solid fa-xmark"></i></button>
+                             </div>
                 <!--Коментарии-->
                     <div class="comments">   
                       <div class="back"><i class="fa-solid fa-xmark"></i></div>               

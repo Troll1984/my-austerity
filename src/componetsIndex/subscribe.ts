@@ -1,8 +1,8 @@
 import { supabase } from '../supabase';
 import { signOut } from './auth';
-import { openSubscriptionOffer, returnToOurMenu, returnToSubMenu, openProfile } from '../mainPanels/buttons';
+import { openSubscriptionOffer, returnToOurMenu, returnToSubMenu, openProfile, openPushMessage } from '../mainPanels/buttons';
 import { currentLanguage, translations } from '../componetsOur/lang';
-import { uploadAvatar, loadActiveAscetics, loadCompletedAscetics, loadTotalProgress, loadTotalDays, loadProfileNickname } from './functionSubscrip';
+import { uploadAvatar, loadProfileStatistics, loadProfileNickname } from './functionSubscrip';
 const subscrip = document.querySelector<HTMLElement>('.subscrip');
 
 
@@ -15,17 +15,11 @@ const avatarFileInput = document.querySelector<HTMLInputElement>('#avatar-file')
 //Открытие 
 profile?.addEventListener('click', async () => {
     openProfile();
-    await loadAvatar();   
-    //Загрузка счетчика аскез 
-    await loadActiveAscetics();
-    //Загрузка счетчика завершеных аскез
-    await loadCompletedAscetics();
-     //Загрузка общий прогресс аскез
-    await loadTotalProgress();
-     //Загрузка отмеченых дней
-    await loadTotalDays();
-    //Загрузка Nickname
-    await loadProfileNickname();
+    await Promise.all([
+        loadAvatar(),
+        loadProfileNickname(),
+        loadProfileStatistics()
+    ]);
    
 })
 //Закрытие
@@ -88,23 +82,29 @@ const loadAvatar = async () => {
 // Подтягиваем фото и при восстановлении страницы после перезагрузки.
 void loadAvatar();
 
-const loadRestoredProfileStats = () => {
+const loadRestoredProfileData = () => {
     if (!profilePanel || getComputedStyle(profilePanel).display === 'none') return;
     void loadProfileNickname();
-    void loadActiveAscetics();
-    void loadCompletedAscetics();
-    void loadTotalProgress();
-    void loadTotalDays();
+    void loadProfileStatistics();
 };
 
 if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', loadRestoredProfileStats, { once: true });
+    document.addEventListener('DOMContentLoaded', loadRestoredProfileData, { once: true });
 } else {
-    loadRestoredProfileStats();
+    loadRestoredProfileData();
 }
 
+//Push-уведомления
 
 
+const pushMessageElement = document.querySelector<HTMLElement>('#push-message')
+const closePush = document.querySelector<HTMLButtonElement>('.close-push')
+pushMessageElement?.addEventListener('click',  () => {
+   openPushMessage();
+})
+closePush?.addEventListener('click', () => {
+    returnToSubMenu();
+})
 
 // Смена подпискм
 const getSubscrib =  document.querySelector<HTMLElement>('#get-subscrib');

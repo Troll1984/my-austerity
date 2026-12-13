@@ -1,6 +1,7 @@
 
 
 import { closeMenuBar, openMenuBar } from '../componetsIndex/menu-bar';
+import { enablePushNotifications } from '../pushNotifications';
 
 const btnApp = document.querySelector<HTMLButtonElement>('.btn-app');
 const btnComments = document.querySelector<HTMLButtonElement>('.btn-comments');
@@ -20,6 +21,7 @@ const btnSub = document.querySelector<HTMLButtonElement>('.btn-sub');
 const subscrip = document.querySelector<HTMLElement>('.subscrip');
 const blockSubscribAcount = document.querySelector<HTMLElement>('.block-subscrib-acount');
 const blockProfile =  document.querySelector<HTMLElement>('.block-profile')
+const pushMessageBlock = document.querySelector<HTMLElement>('.push-message');
 //Фугкция закрытие према
 export function returnToSubMenu(): void {
     if (subscrip) openContentPanel(subscrip);
@@ -35,7 +37,7 @@ export function returnToSubMenu(): void {
    
 }
 
-const contentPanels = [infoBlock, comments, contact, donatBlock, privacyView, subscrip, blockSubscribAcount, blockProfile]
+const contentPanels = [infoBlock, comments, contact, donatBlock, privacyView, subscrip, blockSubscribAcount, blockProfile, pushMessageBlock]
     .filter((panel): panel is HTMLElement => panel !== null);
 
     function saveActivePanel(panel: HTMLElement): void {
@@ -66,6 +68,9 @@ export function openSubscriptionOffer(): void {
 }
 export function openProfile(): void {
     if (blockProfile) openContentPanel(blockProfile);
+}
+export function openPushMessage(): void {
+    if (pushMessageBlock) openContentPanel(pushMessageBlock);
 }
 
  export function returnToBurgerMenu(): void {
@@ -160,4 +165,30 @@ if (document.readyState === 'loading') {
     restoreActivePanel();
 }
 
+// Push-уведомления
+
+const enablePush = document.querySelector<HTMLButtonElement>('#enable-push');
+const pushStatus = document.querySelector<HTMLElement>('#push-status');
+
+enablePush?.addEventListener('click', async () => {
+
+    if (pushStatus) {
+        pushStatus.textContent = 'Підключення сповіщень...';
+    }
+
+    enablePush.disabled = true;
+
+    try {
+        const token = await enablePushNotifications();
+
+        if (pushStatus) {
+            pushStatus.textContent = token
+                ? 'Сповіщення успішно підключено! 🔔'
+                : 'Не вдалося підключити сповіщення.';
+        }
+
+    } finally {
+        enablePush.disabled = false;
+    }
+});
 

@@ -171,13 +171,12 @@ authForm.addEventListener('submit', async (event) => {
   try {
     if (isSignUp) {
 
-    const { data: userData, error: userError } =
-        await supabase.auth.getUser();
+   const { data: sessionData, error: sessionError } =
+    await supabase.auth.getSession();
 
-    if (userError) throw userError;
+if (sessionError) throw sessionError;
 
-    const currentUser = userData.user;
-
+const currentUser = sessionData.session?.user ?? null;
   if (currentUser?.is_anonymous) {
 
     // Проверяем возможность регистрации

@@ -58,21 +58,24 @@ export async function enablePushNotifications() {
             throw new Error('Не удалось получить FCM-токен');
         }
 
-        // 7. Сохраняем токен в Supabase
-        const { error } = await supabase
-            .from('user_push_tokens')
-            .upsert({
-                user_id: user.id,
-                token: token,
-                platform: 'web',
-                updated_at: new Date().toISOString()
-            }, {
-                onConflict: 'token'
-            });
+        // 7. Сохраняем токен через Edge Function
+            const { data, error } = await supabase.functions.invoke(
+                'register-push-token',
+                {
+                    body: {
+                        token,
+                        platform: 'web'
+                    }
+                }
+            );
 
-        if (error) {
-            throw error;
-        }
+            if (error) {
+                throw error;
+            }
+
+            if (!data?.success) {
+                throw new Error(data?.error || 'Не удалось сохранить FCM-токен');
+            }
 
         console.log('Push-уведомления успешно подключены!');
 

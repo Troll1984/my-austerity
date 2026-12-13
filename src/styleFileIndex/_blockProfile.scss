@@ -123,7 +123,7 @@
             background: vars.$bg-template2;
             @media(max-width: 600px) {
                flex-direction: column;
-                height: 340px;
+                height: 300px;
             }
             .card {
                 display: flex;               
@@ -143,6 +143,7 @@
                 @media(max-width: 600px) {
                    box-sizing: border-box;
                    width: 90%;
+                   height: 70px;
                    justify-content: flex-start;
                    gap: 16px;
                 }
@@ -190,7 +191,7 @@
         padding: 16px 20px;
         border: vars.$border-color;        
         box-shadow: vars.$box-shodow-border;
-        background: vars.$bg-template2;
+        background: vars.$bg-template1;
         border-radius: 10px;
 
         .profile-progress-heading {
@@ -209,6 +210,9 @@
             border: 1px solid rgba(255, 255, 255, 0.35);
             border-radius: 999px;
             background: rgba(0, 0, 0, 0.35);
+            @media(max-width: 600px) {
+                 height: 10px;
+            }
         }
 
         .profile-progress-fill {
@@ -226,6 +230,12 @@
         border-radius: 50%;
         border: vars.$border-color;        
         box-shadow: vars.$box-shodow-border;
+        box-shadow: 0px 2px 11px 5px rgba(0,0,0,0.75);
+        @media(max-width: 600px) {
+            width: 50px;
+            height: 50px;
+            margin-bottom: 10px;
+        }
         svg {
             width: 100%;
         }

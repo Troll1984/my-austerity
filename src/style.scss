@@ -5,10 +5,10 @@
 @use './styleFileIndex/reset';
 @use './styleFileOur/variables';
 @use "flatpickr/dist/flatpickr.css";
-@use './styleFileIndex/subscrip.scss';
+@use './styleFileIndex/account-management.scss';
 @use './styleFileIndex/allFormBarMenu.scss';
 @use './styleFileIndex/politic.scss';
-@use './styleFileIndex/blocksubscrib';
+@use './styleFileIndex/blocksubscription';
 @use './styleFileIndex/menuBurger';
 @use './styleFileIndex/blockProfile';
 @use './styleFileIndex/push-message';

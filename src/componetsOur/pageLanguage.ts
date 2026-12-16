@@ -304,7 +304,21 @@ if(infoBlock) {
     <p>Askeza is an independent project created by one person with the desire to make something useful for others.
     This app is the result of personal effort, learning, ideas, and a strong desire to develop a product that helps people 
     improve themselves, build healthy habits, and achieve their goals.
-    The project is constantly evolving, with many new features and improvements still to come.</p>        
+    The project is constantly evolving, with many new features and improvements still to come.</p>   
+     <h2 data-translate="Develop" >👨‍💻 Askeza Developer</h2>                      
+                            <div class="contact-info">
+                                <div class="email">   
+                                  <i class="fa-solid fa-envelope"></i>                     
+                                  <a href="mailto:supportmyaskesa@gmail.com">supportmyaskesa@gmail.com</a>
+                                </div>                               
+                                <div class="social">
+                                  <a href="https://www.facebook.com/profile.php?id=61577106395255&locale=ua" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-f" style="color: rgb(12, 53, 205);"></i></a>
+                                  <a href="https://www.linkedin.com/in/alexey-ortman-2ab80a433/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-square-linkedin fa-lg" ></i> </a>
+                                                        
+                                  <a href="viber://chat?number=%2B380955829426"><i class="fa-brands fa-viber fa-lg" style="color: rgb(12, 53, 205);"></i></a>                          
+                                  <a href="https://wa.me/380955829426?text=Hello!" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" style="color: rgb(5, 153, 49);"></i></a>
+                                </div>                
+                            </div>     
   </div>`;
 
   const dutchHtml = `<div>
@@ -314,6 +328,20 @@ if(infoBlock) {
     Deze app is het resultaat van eigen inspanningen, leerervaringen, ideeën en een grote motivatie om een product te ontwikkelen dat 
     mensen helpt zichzelf te verbeteren, goede gewoontes aan te leren en hun doelen te bereiken.
     Het project blijft zich ontwikkelen en er staan nog veel nieuwe functies en verbeteringen op de planning.</p>
+     <h2 data-translate="Develop" >👨‍💻 Ontwikkelaar Askeza</h2>                      
+                            <div class="contact-info">
+                                <div class="email">   
+                                  <i class="fa-solid fa-envelope"></i>                     
+                                  <a href="mailto:supportmyaskesa@gmail.com">supportmyaskesa@gmail.com</a>
+                                </div>                               
+                                <div class="social">
+                                  <a href="https://www.facebook.com/profile.php?id=61577106395255&locale=ua" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-f" style="color: rgb(12, 53, 205);"></i></a>
+                                  <a href="https://www.linkedin.com/in/alexey-ortman-2ab80a433/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-square-linkedin fa-lg" ></i> </a>
+                                                        
+                                  <a href="viber://chat?number=%2B380955829426"><i class="fa-brands fa-viber fa-lg" style="color: rgb(12, 53, 205);"></i></a>                          
+                                  <a href="https://wa.me/380955829426?text=Hello!" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" style="color: rgb(5, 153, 49);"></i></a>
+                                </div>                
+                            </div>
    
   </div>`;
 

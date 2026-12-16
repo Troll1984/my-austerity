@@ -8,7 +8,6 @@ authContainer.innerHTML = `
   <div class="auth-card">
     <h2 id="auth-title" data-translate='titleAuth'>Askeza</h2>
     <p id="auth-subtitle"  data-translate='messAuth'>Log in to your account</p>
-
   <form id="auth-form">
     <label for="auth-nickname">Nickname</label>
     <input id="auth-nickname" type="text" placeholder="Your nickname" minlength="3" maxlength="20" autocomplete="nickname"/>
@@ -31,15 +30,12 @@ const flags = {
   nl: 'nl' 
 };
 function updateLanguageButton() {
-  languageBtn.innerHTML =
-    `<span class="fi fi-${flags[currentLanguage]}"></span> ${currentLanguage.toUpperCase()}`;
+  languageBtn.innerHTML = `<span class="fi fi-${flags[currentLanguage]}"></span> ${currentLanguage.toUpperCase()}`;
 }
 document.body.prepend(authContainer);
 const nicknameInput = document.querySelector<HTMLInputElement>('#auth-nickname')!;
 const nicknameLabel = nicknameInput.previousElementSibling as HTMLLabelElement;
-
 updateLanguage();
-
 const authForm = document.querySelector<HTMLFormElement>('#auth-form')!;
 const emailInput = document.querySelector<HTMLInputElement>('#auth-email')!;
 const passwordInput = document.querySelector<HTMLInputElement>('#auth-password')!;
@@ -72,11 +68,9 @@ function startResendCooldown(until: number): void {
   resendCooldownUntil = until;
   resendButton.disabled = true;
   resendButton.hidden = true;
-
   if (resendCooldownTimer !== undefined) {
     window.clearInterval(resendCooldownTimer);
   }
-
   const updateMessage = () => {
     const remaining = Math.max(0, Math.ceil((resendCooldownUntil - Date.now()) / 1000));
     if (remaining === 0) {
@@ -87,27 +81,21 @@ function startResendCooldown(until: number): void {
       authMessage.textContent = '';
       return;
     }
-
     const messages = {
-      uk: `Повторно надіслати лист можна через ${remaining} с.`,
-      en: `You can request another email in ${remaining} sec.`,
-      nl: `Je kunt over ${remaining} sec. opnieuw een e-mail aanvragen.`,
+      uk: `Повторно надіслати лист можна через ${remaining} с.`,en: `You can request another email in ${remaining} sec.`,nl: `Je kunt over ${remaining} sec. opnieuw een e-mail aanvragen.`,
     };
     authMessage.textContent = messages[currentLanguage];
   };
-
   updateMessage();
   if (Date.now() < resendCooldownUntil) {
     resendCooldownTimer = window.setInterval(updateMessage, 1000);
   }
 }
-
 function showSentThenResendCountdown(): void {
   const cooldownUntil = Date.now() + RESEND_COOLDOWN_MS;
   resendButton.hidden = true;
   resendButton.disabled = true;
   authMessage.textContent = confirmationSentMessage();
-
   if (resendRevealTimer !== undefined) window.clearTimeout(resendRevealTimer);
   resendRevealTimer = window.setTimeout(() => {
     resendRevealTimer = undefined;
@@ -125,38 +113,27 @@ function updateAuthTexts(): void {
   authToggle.textContent = isSignUp ? t.signInToggle : t.signUpToggle;
   nicknameLabel.textContent = t.nicknameAuth;
   nicknameInput.placeholder = t.nicknamePlaceholder;
- 
-
   // Никнейм нужен только при регистрации
 nicknameInput.style.display = isSignUp ? 'block' : 'none';
 nicknameLabel.style.display = isSignUp ? 'block' : 'none';
-
 nicknameInput.required = isSignUp;
-
-passwordInput.autocomplete = isSignUp
-  ? 'new-password'
-  : 'current-password';
+passwordInput.autocomplete = isSignUp ? 'new-password' : 'current-password';
 }
 updateAuthTexts();
-
-
 updateLanguageButton();
 window.addEventListener('languageChanged', () => {
   updateAuthTexts();
   updateLanguageButton();
 });
-
  languageBtn.addEventListener('click', () => { 
   toggleLanguage();
 });
-
 authToggle.addEventListener('click', () => { 
   isSignUp = !isSignUp;
   updateAuthTexts(); 
   authMessage.textContent = '';
   resendButton.hidden = true;
 });
-
 authForm.addEventListener('submit', async (event) => {
   event.preventDefault();
   const email = emailInput.value.trim();
@@ -170,43 +147,25 @@ authForm.addEventListener('submit', async (event) => {
   authMessage.textContent = 'Wait...';
   try {
     if (isSignUp) {
-
-   const { data: sessionData, error: sessionError } =
-    await supabase.auth.getSession();
-
-if (sessionError) throw sessionError;
-
-const currentUser = sessionData.session?.user ?? null;
-  if (currentUser?.is_anonymous) {
-
+  const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+    if (sessionError) throw sessionError;
+  const currentUser = sessionData.session?.user ?? null;
+    if (currentUser?.is_anonymous) {
     // Проверяем возможность регистрации
-    const { data: registrationCheck, error: checkError } =
-        await supabase.rpc('can_start_guest_registration');
-
+    const { data: registrationCheck, error: checkError } = await supabase.rpc('can_start_guest_registration');
     if (checkError) throw checkError;
-
     if (!registrationCheck?.allowed) {
-
         if (registrationCheck?.reason === 'pending') {
-            const expiresAt = new Date(
-                registrationCheck.expires_at
-            ).toLocaleString();
-
-            authMessage.textContent =
-                `Вы уже начали регистрацию. Подтвердите прежнюю почту или дождитесь окончания 24-часового срока: ${expiresAt}.`;
+            const expiresAt = new Date(registrationCheck.expires_at).toLocaleString();
+            authMessage.textContent =`Вы уже начали регистрацию. Подтвердите прежнюю почту или дождитесь окончания 24-часового срока: ${expiresAt}.`;
         } else {
-            authMessage.textContent =
-                'Регистрация пока недоступна.';
+            authMessage.textContent ='Регистрация пока недоступна.';
         }
-
         return;
     }
-
     let updatedUser;
-
     // Если это повторная регистрация после 24 часов
   if (registrationCheck.reason === 'expired') {
-
     // Повторная регистрация после истечения 24 часов
     const { data, error } = await supabase.auth.updateUser({
         email,
@@ -215,13 +174,9 @@ const currentUser = sessionData.session?.user ?? null;
             nickname: nickname
         }
     });
-
     if (error) throw error;
-
     updatedUser = data.user;
-
 } else {
-
         // Первоначальная регистрация гостя
         const { data, error } = await supabase.auth.updateUser({
             email,
@@ -230,32 +185,21 @@ const currentUser = sessionData.session?.user ?? null;
                 nickname: nickname
             }
         });
-
         if (error) throw error;
-
         updatedUser = data.user;
     }
-
     if (!updatedUser) {
         throw new Error('Не удалось обновить гостевой аккаунт.');
     }
-
     // Записываем новую попытку регистрации
-    const { error: recordError } = await supabase.rpc(
-        'record_guest_registration_attempt'
-    );
-
+    const { error: recordError } = await supabase.rpc('record_guest_registration_attempt');
     if (recordError) {
         console.error('Registration tracking error:', recordError);
-
-        authMessage.textContent =
-            'Не удалось сохранить срок подтверждения. Обратитесь в поддержку.';
+        authMessage.textContent ='Не удалось сохранить срок подтверждения. Обратитесь в поддержку.';
         return;
     }
-
     pendingConfirmationType = 'email_change';
     showSentThenResendCountdown();
-
 } else {
         // Обычная регистрация нового пользователя
         const { data, error } = await supabase.auth.signUp({
@@ -267,60 +211,40 @@ const currentUser = sessionData.session?.user ?? null;
                 }
             }
         });
-
         console.log('Ответ Supabase при регистрации:', { data, error });
-
         if (error) throw error;
-
         if (data.user && data.user.identities?.length === 0) {
-
-            authMessage.textContent =
-                'An account with this email may already exist. Sign in to use it; registration will not change its nickname.';
-
+            authMessage.textContent ='An account with this email may already exist. Sign in to use it; registration will not change its nickname.';
             resendButton.hidden = true;
-
         } else if (data.session) {
-
             await updateRegButton(data.session, nickname);
-
             authMessage.textContent = 'Registration successful!';
-
             resendButton.hidden = true;
-
         } else {
-
             pendingConfirmationType = 'signup';
             showSentThenResendCountdown();
         }
     }
-
 } else {
       const { error } = await supabase.auth.signInWithPassword({
         email,
         password,
       });
-
       if (error) throw error;
-
       authMessage.textContent = 'Вхід виконано!';
     }
   } catch (error) {
-    authMessage.textContent =
-      error instanceof Error
-        ? error.message
-        : 'Операція не вдала. Спробуйте ще раз.';
+    authMessage.textContent = error instanceof Error ? error.message : 'Операція не вдала. Спробуйте ще раз.';
   } finally {
     authSubmit.disabled = false;
   }
 });
-
 resendButton.addEventListener('click', async () => {
   const email = emailInput.value.trim();
   if (!email) {
     authMessage.textContent = 'Enter your email address first.';
     return;
   }
-
   resendButton.disabled = true;
   authMessage.textContent = 'Sending confirmation email...';
   try {
@@ -353,51 +277,36 @@ resendButton.addEventListener('click', async () => {
 let nicknameCheckInProgress = false;
 async function checkUserNickname(userId: string) {
   if (nicknameCheckInProgress) return;
-
   nicknameCheckInProgress = true;
-
-  try {
-  
+  try {  
   const { data: { user }, error: userError } = await supabase.auth.getUser();
   if (userError || !user || user.id !== userId || user.is_anonymous || !user.email_confirmed_at) return;
-
   const { data, error } = await supabase
     .from('profiles')
     .select('nickname')
     .eq('user_id', userId)
     .maybeSingle();
-
   if (error) {
     console.error('Ошибка проверки никнейма:', error);
     return;
   }
-
   // Если никнейм уже есть, ничего не делаем
   if (data?.nickname?.trim()) return;
-
   // Use a nickname already stored in auth metadata before asking existing users.
   const savedNickname = user.user_metadata?.nickname?.trim();
   const nickname = savedNickname || prompt('Придумайте свой никнейм (от 3 до 20 символов):');
-
   if (!nickname) return;
-
   const cleanNickname = nickname.trim();
-
   if (cleanNickname.length < 3 || cleanNickname.length > 20) {
     alert('Никнейм должен содержать от 3 до 20 символов.');
     return;
   }
-
   const { error: metadataError } = await supabase.auth.updateUser({
     data: { nickname: cleanNickname },
   });
   if (metadataError) console.error('Ошибка сохранения никнейма в аккаунте:', metadataError);
-
-  const profileWrite = data
-    ? await supabase.from('profiles').update({ nickname: cleanNickname }).eq('user_id', userId)
-    : await supabase.from('profiles').insert({ user_id: userId, nickname: cleanNickname });
+  const profileWrite = data ? await supabase.from('profiles').update({ nickname: cleanNickname }).eq('user_id', userId) : await supabase.from('profiles').insert({ user_id: userId, nickname: cleanNickname });
   const updateError = profileWrite.error;
-
   if (updateError) {
     console.error('Ошибка сохранения никнейма:', updateError);
     alert('Не удалось сохранить никнейм. Попробуйте ещё раз.');
@@ -408,9 +317,6 @@ async function checkUserNickname(userId: string) {
     nicknameCheckInProgress = false;
   }
 }
-
-
-
 supabase.auth.onAuthStateChange((event, session) => {
   if (
     (event === 'SIGNED_IN' || event === 'USER_UPDATED' || event === 'TOKEN_REFRESHED') &&
@@ -421,110 +327,76 @@ supabase.auth.onAuthStateChange((event, session) => {
     void checkUserNickname(session.user.id);
     authContainer.style.display = 'none';
     authMessage.textContent = '';
-
     const appContainer = document.querySelector<HTMLElement>('.container');
-
-  if (
-    appContainer &&
-    sessionStorage.getItem('activePanel') === null
-) {
+  if (appContainer && sessionStorage.getItem('activePanel') === null) {
     appContainer.style.display = '';
-}
-  }
+      }
+    }
 });
-
 async function updateGuestActivity() {
     const { data, error } = await supabase.auth.getSession();
-
     if (error || !data.session?.user.is_anonymous) {
         return;
     }
-
-    const { error: activityError } = await supabase.rpc(
-        'touch_guest_activity'
-    );
-
+    const { error: activityError } = await supabase.rpc('touch_guest_activity');
     if (activityError) {
         console.error('Ошибка обновления активности гостя:', activityError);
     }
 }
-
 // Проверяем текущую сессию при загрузке приложения.
 async function initializeAuth() {
-
     const { data, error } = await supabase.auth.getSession();
-
     if (error) {
         authMessage.textContent = 'Не вдалося перевірити авторизацію.';
         return;
     }
-
     const session = data.session;
-
     if (session?.user.is_anonymous) {
     await updateGuestActivity();
 }
-
     // Проверяем никнейм только у зарегистрированных пользователей
     if (session && !session.user.is_anonymous && session.user.email_confirmed_at) {
-        await checkUserNickname(session.user.id);
+      await checkUserNickname(session.user.id);
     }
-
     // Скрываем окно авторизации
     authContainer.style.display = 'none';
-
     const appContainer = document.querySelector<HTMLElement>('.container');
-
-    if (
-        appContainer &&
-        sessionStorage.getItem('activePanel') === null
-    ) {
+    if (appContainer && sessionStorage.getItem('activePanel') === null) {
         appContainer.style.display = '';
     }
 }
-
 void initializeAuth();
-
 document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') {
         void updateGuestActivity();
     }
 });
-
 export function openAuth() {
     authContainer.style.display = 'flex';
     authMessage.textContent = '';
     resendButton.hidden = true;
 }
-
 window.addEventListener('openGuestRegistration', () => {
     openAuth();
     isSignUp = true;
     updateAuthTexts();
     resendButton.hidden = true;
 });
-
 export async function signOut() {
-
     // Выходим из зарегистрированного аккаунта
     const { error: signOutError } = await supabase.auth.signOut();
-
     if (signOutError) {
         alert('Не вдалося вийти з акаунта: ' + signOutError.message);
         return;
     }
-
     // Обновляем кнопку регистрации
     await updateRegButton(null);
-
     // Сбрасываем данные предыдущего аккаунта в интерфейсе профиля.
     sessionStorage.removeItem('activePanel');
     const profileAvatar = document.querySelector<HTMLImageElement>('#profile-avatar');
     if (profileAvatar) profileAvatar.src = './src/assets/img/icon0profile.png';
-
     const profileNickname = document.querySelector<HTMLElement>('#profile-nickname');
     if (profileNickname) profileNickname.textContent = translations[currentLanguage].nicknameAuth;
-
     for (const selector of [
         '#active-ascetics-count',
         '#completed-ascetics-count',
@@ -534,29 +406,19 @@ export async function signOut() {
         const element = document.querySelector<HTMLElement>(selector);
         if (element) element.textContent = selector === '#total-progress-percent' ? '0%' : '0';
     }
-
     const progressFill = document.querySelector<HTMLElement>('#total-progress-fill');
     if (progressFill) progressFill.style.width = '0%';
-
     // Возвращаем пользователя в обычный режим
-    authContainer.style.display = 'none';
-
-    console.log('Выход выполнен. Гостевая сессия не создавалась.');
+    authContainer.style.display = 'none';   
 }
 const reg = document.querySelector<HTMLButtonElement>('#reg'); 
 const mainLanguageButton = document.querySelector<HTMLButtonElement>('#language-button');
-
 mainLanguageButton?.addEventListener('click', () => {
   setTimeout(() => {
     void updateRegButton();
   }, 0);
 });
-
-
-async function updateRegButton(
-  knownSession?: Awaited<ReturnType<typeof supabase.auth.getSession>>['data']['session'],
-  submittedNickname?: string,
-) { 
+async function updateRegButton(knownSession?: Awaited<ReturnType<typeof supabase.auth.getSession>>['data']['session'], submittedNickname?: string,) { 
   if (!reg) return; 
   const session = knownSession ?? (await supabase.auth.getSession()).data.session;
   const language = currentLanguage; 
@@ -566,7 +428,6 @@ async function updateRegButton(
     reg.textContent = t.RegOpen;
     return;
   }
-
   const { data: profile } = await supabase
     .from('profiles')
     .select('nickname')
@@ -575,7 +436,6 @@ async function updateRegButton(
   const nickname = submittedNickname?.trim()
     || profile?.nickname?.trim()
     || session.user.user_metadata?.nickname?.trim();
-
   // A signed-in account without a nickname should still look unregistered
   // until the nickname prompt has successfully saved one.
   if (!nickname) {
@@ -583,7 +443,6 @@ async function updateRegButton(
     reg.textContent = t.RegOpen;
     return;
   }
-
   // Remove the translation key so language updates do not overwrite the nickname.
   delete reg.dataset.translate;
   reg.replaceChildren();
@@ -593,24 +452,20 @@ async function updateRegButton(
   label.textContent = nickname;
   reg.append(icon, label);
 }
-
 reg?.addEventListener('click', async () => {  
    const { data, error } = await supabase.auth.getSession();
-    if (error) { alert('Не вдалося перевірити авторизацію.');
+    if (error) { 
+      alert('Не вдалося перевірити авторизацію.');
        return; 
-      } 
-   if (
-      data.session &&
-      !data.session.user.is_anonymous &&
-      data.session.user.email_confirmed_at
-   ) {
+    } 
+   if (data.session && !data.session.user.is_anonymous && data.session.user.email_confirmed_at) {
       const wantToSignOut = confirm( 'Ви вже увійшли в свій акаунт, бажаєте вийти?');
     if (wantToSignOut) {
          await signOut(); 
         } 
         return; 
       }
-         openAuth(); 
+        openAuth(); 
   });
   const menu = document.querySelector<HTMLElement>('#menu'); 
   const main = document.querySelector<HTMLElement>('#main'); 
@@ -628,11 +483,9 @@ reg?.addEventListener('click', async () => {
      } 
      window.location.href = './ascetic.html'; 
     });
-
     supabase.auth.onAuthStateChange(() => {
   void updateRegButton();
 });
-
 void updateRegButton();
 main?.addEventListener('click', () => {
   window.location.href = './index.html';

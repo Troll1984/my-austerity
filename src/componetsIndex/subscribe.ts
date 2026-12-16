@@ -1,10 +1,9 @@
 import { supabase } from '../supabase';
 import { signOut } from './auth';
-import { openSubscriptionOffer, returnToOurMenu, returnToSubMenu, openProfile, openPushMessage } from '../mainPanels/buttons';
+import { openSubscriptionOffer, returnToOurMenu, returnToSubMenu, openProfile, openPushMessage } from './buttons';
 import { currentLanguage, translations } from '../componetsOur/lang';
 import { uploadAvatar, loadProfileStatistics, loadProfileNickname } from './functionSubscrip';
-const subscrip = document.querySelector<HTMLElement>('.subscrip');
-
+const accountManagementPanel = document.querySelector<HTMLElement>('.account-management');
 
 //Профиль
 const profile =  document.querySelector<HTMLElement>('#profile')
@@ -19,8 +18,7 @@ profile?.addEventListener('click', async () => {
         loadAvatar(),
         loadProfileNickname(),
         loadProfileStatistics()
-    ]);
-   
+    ]);   
 })
 //Закрытие
 closeProfile ?.addEventListener('click', () => {
@@ -93,10 +91,7 @@ if (document.readyState === 'loading') {
 } else {
     loadRestoredProfileData();
 }
-
 //Push-уведомления
-
-
 const pushMessageElement = document.querySelector<HTMLElement>('#push-message')
 const closePush = document.querySelector<HTMLButtonElement>('.close-push')
 pushMessageElement?.addEventListener('click',  () => {
@@ -105,19 +100,15 @@ pushMessageElement?.addEventListener('click',  () => {
 closePush?.addEventListener('click', () => {
     returnToSubMenu();
 })
-
 // Смена подпискм
-const getSubscrib =  document.querySelector<HTMLElement>('#get-subscrib');
-const  closeSubAcount =  document.querySelector<HTMLButtonElement>('.close-subAcount');
-
-
- getSubscrib?.addEventListener('click', () => {
+const subscriptionButon =  document.querySelector<HTMLElement>('#subscription-btn');
+const  closeSubscriptionAcount =  document.querySelector<HTMLButtonElement>('.close-subscriptionAcount');
+ subscriptionButon?.addEventListener('click', () => {
     openSubscriptionOffer();
  })
- closeSubAcount?.addEventListener('click', () => {
+ closeSubscriptionAcount?.addEventListener('click', () => {
      returnToSubMenu();
  })
-
 // Смена никнейма
 const nicknameChange = document.querySelector<HTMLElement>('#nickname-change');
 nicknameChange?.addEventListener('click', async () => {
@@ -164,27 +155,20 @@ nicknameChange?.addEventListener('click', async () => {
         alert(t.nicknameChangeError);
     }
 });
-
-
-
 //Выход из акаунта
 const logoutButton = document.querySelector<HTMLLIElement>('#logout-account');
-
 logoutButton?.addEventListener('click', async () => {
     const t = translations[currentLanguage];
-
     const { data: { user }, error: userError } = await supabase.auth.getUser();
     if (userError || !user || user.is_anonymous || !user.email_confirmed_at) {
         alert(t.signInBeforeLogout);
         return;
     }
-
     const confirmed = confirm(t.logoutConfirm);
-    if (!confirmed || !subscrip) return;
+    if (!confirmed || !accountManagementPanel) return;
     logoutButton.style.pointerEvents = 'none';
     logoutButton.style.opacity = '0.5';
-    returnToOurMenu()
-   
+    returnToOurMenu()   
     try {
         await signOut();
         alert(t.logoutSuccess);
@@ -198,7 +182,6 @@ logoutButton?.addEventListener('click', async () => {
 });
 //Удаление акаунта
 const deleteButton = document.querySelector<HTMLLIElement>('#delete-account');
-
 deleteButton?.addEventListener('click', async () => {
     const t = translations[currentLanguage];
     const { data: { user }, error: userError } = await supabase.auth.getUser();
@@ -206,7 +189,6 @@ deleteButton?.addEventListener('click', async () => {
         alert(t.signInBeforeDelete);
         return;
     }
-
     const confirmed = confirm(t.deleteConfirm);
     if (!confirmed) return;
     deleteButton.style.pointerEvents = 'none';

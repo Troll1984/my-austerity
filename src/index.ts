@@ -10,7 +10,7 @@ import './componetsIndex/auth';
 import './componetsIndex/subscribe'; 
 
 import './componetsOur/pageLanguage';
-import './mainPanels/buttons';
+import './componetsIndex/buttons';
 import './mainPanels/comments';
 import './mainPanels/politic';
 

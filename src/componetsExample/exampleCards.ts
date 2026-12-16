@@ -1,4 +1,3 @@
-
 import sound2 from '../assets/sound/sound-2.mp3';
 import LearninglVideo from '../assets/video/video-5.mp4';
 const template = document.querySelector<HTMLElement>('#template');
@@ -14,10 +13,10 @@ const infoPageCount = document.querySelector<HTMLElement>('.info-page-count');
 const infoPagePrev = document.querySelector<HTMLButtonElement>('.info-page-prev');
 const infoPageNext = document.querySelector<HTMLButtonElement>('.info-page-next');
 const imgBackground = document.querySelector<HTMLElement>('.img-background');
- const bottomNavigation = document.querySelector<HTMLElement>('.bottom-navigation');
+const bottomNavigation = document.querySelector<HTMLElement>('.bottom-navigation');
 const pageTurnSound = new Audio(sound2);
 pageTurnSound.volume = 0.5;
-
+//Перелистывание страниц в политике
 const setInfoPage = (page: 1 | 2) => {
   if (!infoPages || !infoPageCount || !infoPagePrev || !infoPageNext || !infoSection) return;
   infoPages.classList.toggle('show-second-page', page === 2);
@@ -26,12 +25,8 @@ const setInfoPage = (page: 1 | 2) => {
   infoPageNext.disabled = page === 2;
   infoSection.scrollTop = 0;
 };
-
-
-
 infoButton?.addEventListener('click', () => {
-  if (!infoSection || !imgBackground || !btnClose1 || !sectionOne || !cardAscetic || !bottomNavigation ) {
-    console.log({ infoSection, imgBackground });
+  if (!infoSection || !imgBackground || !btnClose1 || !sectionOne || !cardAscetic || !bottomNavigation ) {   
     return;
   }
   sectionOne.style.display = 'block';
@@ -42,7 +37,6 @@ infoButton?.addEventListener('click', () => {
   btnClose1.style.display = 'block'; 
   bottomNavigation.style.display = 'none';
 });
-
 const playPageTurnSound = () => {
   pageTurnSound.currentTime = 0;
   void pageTurnSound.play().catch(() => undefined);

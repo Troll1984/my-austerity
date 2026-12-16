@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Askeza: Personal Challenges & Self-Discipline</title>
-    <meta name="description"content="Discover Askeza, a digital space for personal challenges and self-discipline. Explore practices, choose a duration and track your progress." />
+    <meta name="description" content="Discover Askeza, a digital space for personal challenges and self-discipline. Explore practices, choose a duration and track your progress." />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://www.my-askesa.com/" />
     <!-- Favicon -->
@@ -22,7 +22,7 @@
     <meta property="og:title" content="Askeza: Personal Challenges & Self-Discipline" />
     <meta property="og:description"
         content="Discover Askeza, a digital space for personal challenges and self-discipline." />
-    <meta property="og:url" content="https://app.my-askesa.com/" />
+    <meta property="og:url" content="https://www.my-askesa.com/" />
     <!-- Twitter -->
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="Askeza: Personal Challenges & Self-Discipline" />
@@ -32,12 +32,10 @@
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "WebApplication",
+      "@type": "WebSite",
       "name": "Askeza",
-      "url": "https://app.my-askesa.com/",
-      "description": "Discover Askeza, a digital space for personal challenges and self-discipline. Explore practices, choose a duration and track your progress.",
-      "applicationCategory": "LifestyleApplication",
-      "operatingSystem": "Any"
+      "url": "https://www.my-askesa.com/",
+      "description": "Discover Askeza, a digital space for personal challenges and self-discipline. Explore practices, choose a duration and track your progress."
     }
     </script>
 </head>  
@@ -64,11 +62,10 @@
                 <div class="bottom-navigation">
                     <div class="block-menu">
                     <button class="btn-app" data-translate="aboutapp" >Про Додаток</button>
-                    <button class="Subscrip" data-translate="Subscrip">Підписки та додаткові можливости</button>
+                    <button class="account-management-button" data-translate="accountManagement">Керування обліковим записом</button>
                     <button class="temple" data-translate="templetes">Шаблони Аскез</button>
                     <button class="savetemple" data-translate="savetempletes">Сохраненые Аскезы</button>
-                    <button class="btn-comments" data-translate="comment">Коментарі</button>               
-                    <button class="btn-contact" data-translate="contacts">Контакти</button>
+                    <button class="btn-comments" data-translate="comment">Коментарі</button>                
                     <button class="btn-support" data-translate="Support">Підтримати проект</button>                   
                     <button id="politics" data-translate='politics'>Політика та правила</button>
                   </div>                  
@@ -93,7 +90,7 @@
             </div>
              <!--Общий блок бургер меню-->
              <div class="container-blocks">
-                <!--Про Аскезу-->
+                <!--Бургер меню Блок 1 Про Аскезу-->
                     <div class="info-block">     
                         <div class="back"><i class="fa-solid fa-xmark"></i></div>             
                         <h2>ℹ️ Про Askeza</h2>
@@ -103,49 +100,40 @@
                               формувати корисні звички та досягати своїх цілей.
                               Проєкт постійно розвивається, і попереду ще багато нових можливостей та покращень.
                           </p>
-                    </div>
-
-
-                    
-                   
-                      <!--Про подписки-->
-                    <div class="subscrip">                                     
-                                            
-                        <div class="scribe-block">                              
+                            <h2 >👨‍💻 Розробник Askeza</h2>                      
+                            <div class="contact-info">
+                                <div class="email">   
+                                  <i class="fa-solid fa-envelope"></i>                     
+                                  <a href="mailto:supportmyaskesa@gmail.com">supportmyaskesa@gmail.com</a>
+                                </div>                               
+                                <div class="social">
+                                  <a href="https://www.facebook.com/profile.php?id=61577106395255&locale=ua" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-f" style="color: rgb(12, 53, 205);"></i></a>
+                                  <a href="https://www.linkedin.com/in/alexey-ortman-2ab80a433/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-square-linkedin fa-lg" ></i> </a>
+                                                        
+                                  <a href="viber://chat?number=%2B380955829426"><i class="fa-brands fa-viber fa-lg" style="color: rgb(12, 53, 205);"></i></a>                          
+                                  <a href="https://wa.me/380955829426?text=Hello!" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" style="color: rgb(5, 153, 49);"></i></a>
+                                </div>                
+                            </div>
+                    </div>                    
+                      <!-- Бургер меню Блок 2 Упарвление акаунтом-->
+                    <div class="account-management">                                        
+                        <div class="account-management-block">                              
                              <!--Блок кнопок акаунта--> 
-                            <div class="border-1">
-                              <h3 data-translate="accountPanelTitle">👤 Підписки та керування обліковим записом</h3>
+                            <div class="account-management-button">
+                              <h3 data-translate="accountPanelTitle">👤 Керування обліковим записом</h3>
                                 <ul>                                
                                     <li id="profile"><span data-translate="myProfile">👤 Мій профіль</span> <i class="fa-solid fa-angle-right"></i></li>
-                                    <li id="get-subscrib"><span data-translate="buySubscription">🛒 Придбати підписку</span> <i class="fa-solid fa-angle-right"></i></li>
+                                    <li id="subscription-btn"><span data-translate="buySubscription">🛒 Придбати підписку</span> <i class="fa-solid fa-angle-right"></i></li>
                                     <li id="nickname-change"><span data-translate="changeNickname">✏️ Змінити нікнейм</span> <i class="fa-solid fa-angle-right"></i></li>
                                     <li id="logout-account"><span data-translate="logoutAccount">🚪 Вийти з облікового запису</span> <i class="fa-solid fa-angle-right"></i></li>
                                     <li id="delete-account"><span data-translate="deleteAccount">🗑️ Видалити обліковий запис</span> <i class="fa-solid fa-angle-right"></i></li>
-                                    <li id="push-message"><span data-translate="push-message">🔔 Push-повідомлення</span> <i class="fa-solid fa-angle-right"></i></li>
-                                    <li class="btn-sub"><span data-translate="btnBacker">Назад</span><i class="fa-solid fa-angle-right"></i></li>
+                                    <li id="push-message"><span data-translate="pushNotifications">🔔 Push-сповіщення</span> <i class="fa-solid fa-angle-right"></i></li>
+                                    <li class="close-subscription-btns"><span data-translate="btnBacker">Назад</span><i class="fa-solid fa-angle-right"></i></li>
                                 </ul>
                             </div>                 
-                        </div>
-                  
+                        </div>                  
                     </div>
-                       <!--Блок подписок-->  
-                            <div class="block-subscrib-acount">
-                                     <h1>Оберіть свій план </h1>
-                                    <p>Більше можливостей для ваших аскез </p>
-                              <div class="block-premium">
-                                <h2>Безкоштовний</h2>
-                                <p>Поточний план</p>
-                                <span><img src="./src/assets/img/around.png" alt="">Створення до 5 аскез</span>
-                                <span><img src="./src/assets/img/around.png" alt="">Базовий функціонал</span>
-                                <span><img src="./src/assets/img/around.png" alt="">5 розділів шаблонів</span>
-                                
-
-                              </div>
-                              <button class="close-subAcount"><i class="fa-solid fa-xmark"></i></button>    
-                            </div>  
-                            
-                            
-                              <!--Блок профиля-->  
+                         <!--Блок кнопок акаунта 1 Блок профиля-->  
                             <div class="block-profile">
                               <div class="avatar">
                                       <label class="imgblock" for="avatar-file">  
@@ -178,8 +166,7 @@
                                           <span id="completed-ascetics-count">0</span>
                                           <span data-translate="profileCompleted">Completed</span>
                                       </div>
-                                  </div>
-                               
+                                  </div>                               
                               </div>
                               <div class="profile-progress">
                                 <div class="progress-icon">
@@ -188,8 +175,7 @@
                                       <rect x="13.5" y="11" width="5" height="16" rx="2" fill="currentColor"/>
                                       <rect x="22" y="4" width="5" height="23" rx="2" fill="currentColor"/>
                                   </svg>
-                                </div>
-                                 
+                                </div>                                 
                                   <div class="profile-progress-heading">
                                       <span data-translate="profileProgress">Your progress</span>
                                       <span  id="total-progress-percent">0%</span>
@@ -197,18 +183,28 @@
                                   <div class="profile-progress-track">
                                       <div id="total-progress-fill" class="profile-progress-fill"></div>
                                   </div>
-                              </div>
-                                     
-                                                                    
-                                 
+                              </div>                        
                                     <button class="close-profile"><i class="fa-solid fa-xmark"></i></button>    
-                            </div>    
-                             <!--Блок push-уедомлений-->  
+                            </div>
+                       <!--Блок кнопок акаунта 2 Блок подписок-->  
+                            <div class="block-subscription-account">
+                                     <h1>Оберіть свій план </h1>
+                                    <p>Більше можливостей для ваших аскез </p>
+                              <div class="block-premium">
+                                <h2>Безкоштовний</h2>
+                                <p>Поточний план</p>
+                                <span><img src="./src/assets/img/around.png" alt="">Створення до 5 аскез</span>
+                                <span><img src="./src/assets/img/around.png" alt="">Базовий функціонал</span>
+                                <span><img src="./src/assets/img/around.png" alt="">5 розділів шаблонів</span>
+                              </div>
+                              <button class="close-subscriptionAcount"><i class="fa-solid fa-xmark"></i></button>    
+                            </div>                               
+                             <!--Блок кнопок 3 push-уедомлений-->  
                              <div class="push-message">
                                 <div class="push-message-panel" >
-                                    <h3>🔔 Push-повідомлення</h3>
-                                    <p>Отримуйте нагадування про виконання своїх аскез.</p>
-                                    <button id="enable-push">Увімкнути сповіщення</button>
+                                    <h3 data-translate="pushTitle">🔔 Push-сповіщення</h3>
+                                    <p class="text" data-translate="pushDescription">Отримуйте нагадування про виконання своїх аскез.</p>
+                                    <button id="enable-push" data-translate="enableNotifications">Увімкнути сповіщення</button>
                                     <p id="push-status"></p>                                 
                                 </div>
                                <button class="close-push"><i class="fa-solid fa-xmark"></i></button>
@@ -231,27 +227,7 @@
                           <div class="show-comments">           
                           </div> 
                     </div>   
-                    <!--Контакты--> 
-                      <div class="contact">
-                          <div class="back"><i class="fa-solid fa-xmark"></i></div> 
-                          <div class="wrapper">
-                              <div class="icon-site"> <img src="./src/assets/img/imageMy.jpg" alt=""></div> 
-                          </div>                                        
-                              <h2 data-translate="Develop" >👨‍💻 Розробник My Askesa</h2>                      
-                            <div class="contact-info">
-                                <div class="email">   
-                                  <i class="fa-solid fa-envelope"></i>                     
-                                  <a href="mailto:supportmyaskesa@gmail.com">supportmyaskesa@gmail.com</a>
-                                </div>                               
-                                <div class="social">
-                                  <a href="https://www.facebook.com/profile.php?id=61577106395255&locale=ua" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-f" style="color: rgb(12, 53, 205);"></i></a>
-                                  <a href="https://www.linkedin.com/in/alexey-ortman-2ab80a433/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-square-linkedin fa-lg" ></i> </a>
-                                                        
-                                  <a href="viber://chat?number=%2B380955829426"><i class="fa-brands fa-viber fa-lg" style="color: rgb(12, 53, 205);"></i></a>                          
-                                  <a href="https://wa.me/380955829426?text=Hello!" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" style="color: rgb(5, 153, 49);"></i></a>
-                                </div>                
-                            </div>
-                      </div>    
+                 
                       
                         <!--Донат-->
                   <div class="donat-block">

@@ -1,7 +1,8 @@
 
 
-import { closeMenuBar, openMenuBar } from '../componetsIndex/menu-bar';
+import { closeMenuBar, openMenuBar } from './menu-bar';
 import { enablePushNotifications } from '../pushNotifications';
+import { currentLanguage, translations } from '../componetsOur/lang';
 
 const btnApp = document.querySelector<HTMLButtonElement>('.btn-app');
 const btnComments = document.querySelector<HTMLButtonElement>('.btn-comments');
@@ -11,20 +12,20 @@ const infoBlock = document.querySelector<HTMLElement>('.info-block');
 const comments = document.querySelector<HTMLElement>('.comments');
 const privacyView = document.querySelector<HTMLElement>('#privacy-view');
 const blockMenu = document.querySelector<HTMLElement>('.block-menu');
-const Subscrip = document.querySelector<HTMLElement>('.Subscrip');
+const accountManagementButton = document.querySelector<HTMLElement>('.account-management-button');
 const btnSupport = document.querySelector<HTMLButtonElement>('.btn-support');
 const donatBlock = document.querySelector<HTMLElement>('.donat-block');
 const container = document.querySelector<HTMLElement>('.container');
 const contact = document.querySelector<HTMLElement>('.contact');
 const btnContact = document.querySelector<HTMLButtonElement>('.btn-contact');
-const btnSub = document.querySelector<HTMLButtonElement>('.btn-sub');
-const subscrip = document.querySelector<HTMLElement>('.subscrip');
-const blockSubscribAcount = document.querySelector<HTMLElement>('.block-subscrib-acount');
+const closeSubscriptionBtn = document.querySelector<HTMLButtonElement>('.close-subscription-btns');
+const accountManagementPanel = document.querySelector<HTMLElement>('.account-management');
+const blockSubscriptionAccount = document.querySelector<HTMLElement>('.block-subscription-account');
 const blockProfile =  document.querySelector<HTMLElement>('.block-profile')
 const pushMessageBlock = document.querySelector<HTMLElement>('.push-message');
 //Фугкция закрытие према
 export function returnToSubMenu(): void {
-    if (subscrip) openContentPanel(subscrip);
+    if (accountManagementPanel) openContentPanel(accountManagementPanel);
 }
 
 
@@ -37,7 +38,7 @@ export function returnToSubMenu(): void {
    
 }
 
-const contentPanels = [infoBlock, comments, contact, donatBlock, privacyView, subscrip, blockSubscribAcount, blockProfile, pushMessageBlock]
+const contentPanels = [infoBlock, comments, contact, donatBlock, privacyView, accountManagementPanel, blockSubscriptionAccount, blockProfile, pushMessageBlock]
     .filter((panel): panel is HTMLElement => panel !== null);
 
     function saveActivePanel(panel: HTMLElement): void {
@@ -64,7 +65,7 @@ function openContentPanel(panel: HTMLElement, display: 'flex' | 'block' = 'flex'
 }
 
 export function openSubscriptionOffer(): void {
-    if (blockSubscribAcount) openContentPanel(blockSubscribAcount);
+    if (blockSubscriptionAccount) openContentPanel(blockSubscriptionAccount);
 }
 export function openProfile(): void {
     if (blockProfile) openContentPanel(blockProfile);
@@ -105,11 +106,11 @@ btnSupport?.addEventListener('click', () => {
 
 
 
-Subscrip?.addEventListener('click', () => {
-    if (subscrip) openContentPanel(subscrip);
+accountManagementButton?.addEventListener('click', () => {
+    if (accountManagementPanel) openContentPanel(accountManagementPanel);
 })
 
-btnSub?.addEventListener('click', () => {
+closeSubscriptionBtn?.addEventListener('click', () => {
     returnToBurgerMenu();
 })
 
@@ -171,9 +172,10 @@ const enablePush = document.querySelector<HTMLButtonElement>('#enable-push');
 const pushStatus = document.querySelector<HTMLElement>('#push-status');
 
 enablePush?.addEventListener('click', async () => {
+    const t = translations[currentLanguage];
 
     if (pushStatus) {
-        pushStatus.textContent = 'Підключення сповіщень...';
+        pushStatus.textContent = t.pushConnecting;
     }
 
     enablePush.disabled = true;
@@ -183,10 +185,13 @@ enablePush?.addEventListener('click', async () => {
 
         if (pushStatus) {
             pushStatus.textContent = token
-                ? 'Сповіщення успішно підключено! 🔔'
-                : 'Не вдалося підключити сповіщення.';
+                ? t.pushEnabled
+                : t.pushFailed;
         }
 
+    } catch (error) {
+        console.error('Push notification setup failed:', error);
+        if (pushStatus) pushStatus.textContent = t.pushFailed;
     } finally {
         enablePush.disabled = false;
     }

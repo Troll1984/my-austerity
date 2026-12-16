@@ -1,6 +1,6 @@
 @use '../styleFileOur/variables' as vars;
 
-.block-subscrib-acount {
+.block-subscription-account {
     position: relative;
     width: 50%;
     display: none;
@@ -26,7 +26,7 @@
             margin-top:30px ;
         } 
     }
-    .close-subAcount {
+    .close-subscriptionAcount {
         display: flex;
         justify-content: center; 
         align-items: center;  

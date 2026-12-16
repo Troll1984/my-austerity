@@ -1,6 +1,6 @@
 @use '../styleFileOur/variables' as vars;
 
-.subscrip {
+.account-management {
     position: relative;
     width: 50%;
     display: none;
@@ -13,33 +13,28 @@
     border-radius: 10px;
     margin: 30px auto;
     border: vars.$border-color; 
-    box-shadow: vars.$box-shodow-border;  
-    
+    box-shadow: vars.$box-shodow-border;     
     @media(max-width: 1400px)  {
-        height: 600px;
+        height: 630px;
         width: 75%;
         margin: 30px auto;
     }
     @media(max-width: 1200px)  {
         width: 85%;
         margin-top: 50px;
-    }
-    @media(max-width: 850px) {
-         height: 900px;
-    }
+         height: 700px;
+    }   
     @media(max-width: 600px) {
         max-height: calc(100vh - 20px);
-        height: 600px;
+        height: 620px;
         overflow-y: auto;
         margin-top: 30px;
         width: 95%;
         box-sizing: border-box;
         padding: 5px;
-    }   
-  
-        
+    }     
 }
-.scribe-block {
+.account-management-block {
     width: 75%;
     display: flex;
     justify-content: space-between;  
@@ -50,7 +45,7 @@
     box-shadow: vars.$box-shodow-border; 
     box-shadow: 0px 0px 13px 0px rgba(0,0,0,0.75);
     background: vars.$bg-template1;
-     box-sizing: border-box;
+    box-sizing: border-box;
     @media(max-width: 1400px) {
         width: 85%;
     }     
@@ -62,17 +57,16 @@
     } 
     @media(max-width: 600px) {
         gap: 10px;
-        width: 95%;
-        padding: 10px;
-        
-        
+        width: 100%;
+        padding: 5px;
+        height: 550px;
     }
-    .border-1 {              
+    .account-management-button {              
         display: flex;
         flex-direction: column; 
         align-items:center;        
         width: 95%;
-        height:500px;
+        height:550px;
         background:none;        
         border-radius: 10px;
         list-style: none;
@@ -84,7 +78,8 @@
             justify-content: center;
             width: 90%;
             height: 45px;
-            border-radius: 15px;
+            padding: 10px;
+            border-radius: 10px;
             font-size: 1.2rem;
             box-shadow: -1px -1px 10px 0px rgba(0,0,0,0.75); 
             border: vars.$border-color; 
@@ -93,15 +88,15 @@
             margin-bottom: 30px;
             background: vars.$bg-template1;
             @media(max-width: 800px) {
-                width: 400px;
+                width: 90%;
                 height: 60px;
             } 
             @media(max-width: 600px) {
-                width: 270px;
+                width: 95%;
                 height: 70px;
-                padding: 10px;
-            
-                
+                padding: 10px; 
+                margin-top: 10px;  
+                margin-bottom: 15px;            
             } 
         }
         @media(max-width: 1200px) {
@@ -112,8 +107,10 @@
         }        
         @media(max-width: 600px) {
            width: 100%;
-           padding: 0px;    
-           justify-content: center;       
+           padding: 5px;    
+           justify-content: center; 
+           
+                
         }
         ul {             
             display: flex;
@@ -121,23 +118,19 @@
             align-items: center;
             background: vars.$bg-template2;          
             gap: 10px;
-            width:90%;
-            list-style: none;
-            padding: 25px;
-                       
-            background: none;
-            border: 1px solid rgba(222, 190, 145, 0.4);
-            box-shadow: 0 0 12px rgba(190, 145, 90, 0.25), inset 0 0 12px rgba(220, 185, 140, 0.15);            
+            width:100%;
+            list-style: none;                                  
+            background: none;                     
             border-radius: 15px;
             @media(max-width: 600px) {
-                width: 95%;
+                width: 100%;
                 padding: 10px;
-                height: 380px; 
-                justify-content: center;              
+                height: 450px; 
+                justify-content: center;                               
             }
-              li,
-              .btn-sub {
+              li {
                 width: 90%;
+                height: 50px;
                 text-align: left;
                 padding: 10px; 
                 background: vars.$bg-template1; 
@@ -147,10 +140,19 @@
                 justify-content: space-between;
                 border-radius: 10px;        
                 cursor: pointer;
+                &:hover {
+                   background: #2c3d2b; 
+                    }
+                    @media(max-width: 1400px) {
+                            &:hover {
+                            background: none; 
+                        }
+                    }
                 @media(max-width: 600px) {
-                    width: 90%;
+                    width: 100%;
                 }
             }
         }             
     }    
 }
+

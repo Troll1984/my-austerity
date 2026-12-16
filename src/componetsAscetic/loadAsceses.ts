@@ -1,18 +1,13 @@
-
 import { getElement } from '../componetsOur/dom';
 import { supabase } from '../supabase';
 import { getToday, parseDate, formatDate, checkAscetic, } from './verificationAsceses';
 import { translations, currentLanguage, updateLanguage } from '../componetsOur/lang';
 import './slider';
-
 // Кнопка назад
 const back = getElement('.btn');
-
-
 back.addEventListener('click', () => {
     window.location.href = './index.html';
 });
-
 //Обозначения типа для Ts
 const saveAscetic = getElement('.save-ascetic');
 export interface Ascetic {
@@ -27,42 +22,30 @@ let ascetics: Ascetic[] = [];
 // Загрузка данных пользователей из сервера Supabase  (Таблица данніх ascetics)
 // Загрузка аскез из Supabase
 async function loadAscetics() {
-
     const { data, error } = await supabase
         .from('ascetics')
         .select('*')
         .order('created_at', { ascending: false });
-
     if (error) {
         console.error('Помилка завантаження аскез:', error);
         alert('Не вдалося завантажити аскези. Спробуй оновити сторінку.');
         return;
     }
-
     try {
-
         // Расшифровываем все аскезы параллельно
         const loadedAscetics: Ascetic[] = await Promise.all(
             (data ?? []).map(async (row): Promise<Ascetic> => {
-
                 let asceticData;
-
                 if (row.encrypted_data) {
-
-                    const { data: decryptedData, error: decryptError } =
-                        await supabase.functions.invoke('smooth-worker', {
-                            body: {
-                                action: 'decrypt',
-                                id: row.id
+                const { data: decryptedData, error: decryptError } = await supabase.functions.invoke('smooth-worker', {
+                        body: {
+                            action: 'decrypt',
+                            id: row.id
                             }
                         });
-
                     if (decryptError) throw decryptError;
-
                     asceticData = decryptedData.data;
-
-                } else {
-
+                    } else {
                     // Поддержка старых незашифрованных записей
                     asceticData = {
                         name: row.name,
@@ -72,7 +55,6 @@ async function loadAscetics() {
                         status: row.status
                     };
                 }
-
                 return {
                     id: row.id,
                     nameAscetic: asceticData.name,
@@ -81,12 +63,9 @@ async function loadAscetics() {
                     completedDays: asceticData.completed_days ?? [],
                     status: asceticData.status
                 };
-
             })
         );
-
         ascetics = loadedAscetics;
-
         // Отрисовываем карточки после расшифровки
         renderAscetics();
 
@@ -100,10 +79,8 @@ async function loadAscetics() {
     // Создаём карточки
     function renderAscetics() {   
         saveAscetic.innerHTML = '';
-
     const total = ascetics.length;
     const heading = document.querySelector<HTMLElement>('#title');
-
     if (heading) {
     heading.textContent = `${translations[currentLanguage].saveAusterity} - ${total}`;
     } 
@@ -118,27 +95,20 @@ async function loadAscetics() {
         if (!Array.isArray(element.completedDays)) {
                 element.completedDays = [];
             }
-
         const number = total - index;
-
         const card = document.createElement('div');
         card.classList.add('ascetic-card');
         card.dataset.id = String(number);
         card.dataset.asceticId = element.id;
-
         const titleCard = document.createElement('h5');
         titleCard.textContent =
         currentLanguage === 'uk' ? `Аскеза №${number}` : currentLanguage === 'nl' ? `Askesis nr. ${number}` : `Austerity №${number}`;
-
         const gotName = document.createElement('h2');
         gotName.setAttribute('data-translate', 'gotName');
-
         const gotRes = document.createElement('h2');
         gotRes.setAttribute('data-translate', 'gotRes');
-
         const duren = document.createElement('h2');
         duren.setAttribute('data-translate', 'duren');
-
         const name = document.createElement('h1');
         const time = document.createElement('h1');
         const result = document.createElement('h1');
@@ -188,14 +158,12 @@ async function loadAscetics() {
         }
         // Прогресс        
         let totalDays = Math.round((endDate.getTime() - startDate.getTime()) / 86400000) + 1;
-
          const language = currentLanguage;
         let progressTitle = document.createElement('h3');
         progressTitle.textContent = translations[language].progressTitle;
         let progressText = document.createElement('p');
         let progressBar = document.createElement('progress');
         progressBar.max = totalDays;
-
         function updateProgress() {
             let completed = element.completedDays.length;
             progressBar.value = completed;
@@ -270,28 +238,22 @@ async function loadAscetics() {
                 }
             }
         });
-
     if (encryptionError) throw encryptionError;
-
     const { error } = await supabase
         .from('ascetics')
         .update({
             encrypted_data: encryptionData.encrypted_data
         })
         .eq('id', element.id);
-
     if (error) throw error;
-
 } catch (error) {
     console.error('Помилка збереження позначки:', error);
     alert('Не вдалося зберегти позначку. Спробуй ще раз.');
-
     if (dayIndex === -1) {
         element.completedDays.pop();
     } else {
         element.completedDays.splice(dayIndex, 0, dateString);
     }
-
     return;
 }
   renderAscetics();
@@ -301,28 +263,24 @@ async function loadAscetics() {
   const updatedCalendar = updatedCard?.querySelector<HTMLElement>('.ascetic-calendar');
   if (updatedCalendar) {
       updatedCalendar.scrollTop = calendarScrollTop;
-  }
-
-            });
-          calendarFragment.append(dayButton);
-        }
+    }
+});
+    calendarFragment.append(dayButton);
+}
 
         calendar.append(calendarFragment);
         // Удаление карточки
         let deleteButton = document.createElement('button');    
         deleteButton.type = 'button';
         deleteButton.classList.add('delete-button');
-        deleteButton.textContent = translations[language].deleteButton;    
-        
+        deleteButton.textContent = translations[language].deleteButton;            
         // Кнопка завершения аскезы
         let completeButton = document.createElement('button');
         completeButton.type = 'button';
         completeButton.classList.add('complete-button');
         completeButton.textContent = translations[currentLanguage].completeButton;
-
 // Показываем кнопку только для активных аскез
 completeButton.hidden = element.status !== 'active';
-
         deleteButton.addEventListener('click', async () => {
     const confirmed = confirm('Ви справді хочете видалити  аскезу?');
     if (!confirmed) {
@@ -342,15 +300,11 @@ completeButton.hidden = element.status !== 'active';
 });        
 const cardButtons = document.createElement('div');
 cardButtons.classList.add('card-buttons');
-
 // Обработчик завершения аскезы
 completeButton.addEventListener('click', async () => {
     const confirmed = confirm('Ви справді хочете завершити цю аскезу?');
-
     if (!confirmed) return;
-
     completeButton.disabled = true;
-
     try {
         const { data, error } = await supabase.functions.invoke('smooth-worker', {
             body: {
@@ -358,69 +312,43 @@ completeButton.addEventListener('click', async () => {
                 id: element.id
             }
         });
-
         if (error) throw error;
-
         if (!data?.success) {
             throw new Error('Не вдалося завершити аскезу');
         }
-
         element.status = 'completed';
         renderAscetics();
-
     } catch (error) {
         console.error('Помилка завершення аскези:', error);
         alert('Не вдалося завершити аскезу. Спробуйте ще раз.');
         completeButton.disabled = false;
     }
 });
-
 cardButtons.append(completeButton, deleteButton);
 const asceticInfo = document.createElement('div');
 asceticInfo.classList.add('ascetic-info');
-asceticInfo.append(
-titleCard,
-gotName,
-name,
-duren,
-time,
-gotRes,
-result,
-status,
-);
+asceticInfo.append(titleCard,gotName,name,duren,time,gotRes,result,status);
 const asceticProgress = document.createElement('div');
 asceticProgress.classList.add('ascetic-progress');
-asceticProgress.append(
-progressTitle,
-progressText,
-progressBar,
-calendarTitle,
-calendar,
-cardButtons,
-);
+asceticProgress.append(progressTitle,progressText,progressBar,calendarTitle,calendar,cardButtons);
        updateStatus();
-card.append(asceticInfo, asceticProgress);
-   
+card.append(asceticInfo, asceticProgress);   
       saveAscetic.append(card);
         updateProgress();
     });
 }
 // Перерисовываем карточки и проверяем пропущенные дни
 let renderTimer: ReturnType<typeof setTimeout> | undefined;
-
 function checkAllAscetics() {
     if (renderTimer) {
         clearTimeout(renderTimer);
     }
-
     renderTimer = setTimeout(() => {
         renderAscetics();
         renderTimer = undefined;
     }, 150);
 }
-
 void loadAscetics();
-
 // Планируем следующую проверку на местную полночь
 function scheduleMidnightCheck() {
     let now = new Date();
@@ -445,6 +373,5 @@ document.addEventListener('visibilitychange', () => {
         checkAllAscetics();
     }
 });
-
 // Проверяем время, когда пользователь возвращается в окно
 window.addEventListener('focus', checkAllAscetics);

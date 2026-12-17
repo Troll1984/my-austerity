@@ -37,7 +37,6 @@
         }
     }
 }
-
 body {
     scrollbar-width:none;
 }
@@ -60,8 +59,7 @@ body {
             box-shadow: vars.$box-shodow-border;
             @media(max-width: 1400px){
                 top: 5px;
-                right: 5px;
-           
+                right: 5px;           
             }         
         }
      

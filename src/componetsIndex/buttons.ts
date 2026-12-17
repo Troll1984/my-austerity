@@ -3,14 +3,25 @@
 import { closeMenuBar, openMenuBar } from './menu-bar';
 import { enablePushNotifications } from '../pushNotifications';
 import { currentLanguage, translations } from '../componetsOur/lang';
+import sound2 from '../assets/sound/sound-2.mp3';
+
+const pageTurnSound = new Audio(sound2);
+pageTurnSound.volume = 0.5;
 
 const btnApp = document.querySelector<HTMLButtonElement>('.btn-app');
 const btnComments = document.querySelector<HTMLButtonElement>('.btn-comments');
 const btnBarClose = document.querySelector<HTMLButtonElement>('.btn-barClose');
 const temple = document.querySelector<HTMLButtonElement>('.temple');
 const infoBlock = document.querySelector<HTMLElement>('.info-block');
+const asceticGuide = document.querySelector<HTMLElement>('.ascetic-guide');
+const btnAsceticGuide = document.querySelector<HTMLButtonElement>('.btn-ascetic-guide');
+const guidePages = document.querySelector<HTMLElement>('.ascetic-guide .info-pages');
+const guidePageCount = document.querySelector<HTMLElement>('.ascetic-guide .info-page-count');
+const guidePagePrev = document.querySelector<HTMLButtonElement>('.ascetic-guide .info-page-prev');
+const guidePageNext = document.querySelector<HTMLButtonElement>('.ascetic-guide .info-page-next');
 const comments = document.querySelector<HTMLElement>('.comments');
 const privacyView = document.querySelector<HTMLElement>('#privacy-view');
+const politicsButton = document.querySelector<HTMLButtonElement>('#politics');
 const blockMenu = document.querySelector<HTMLElement>('.block-menu');
 const accountManagementButton = document.querySelector<HTMLElement>('.account-management-button');
 const btnSupport = document.querySelector<HTMLButtonElement>('.btn-support');
@@ -38,7 +49,7 @@ export function returnToSubMenu(): void {
    
 }
 
-const contentPanels = [infoBlock, comments, contact, donatBlock, privacyView, accountManagementPanel, blockSubscriptionAccount, blockProfile, pushMessageBlock]
+const contentPanels = [infoBlock, comments, contact, donatBlock, privacyView, accountManagementPanel, blockSubscriptionAccount, blockProfile, pushMessageBlock, asceticGuide]
     .filter((panel): panel is HTMLElement => panel !== null);
 
     function saveActivePanel(panel: HTMLElement): void {
@@ -54,6 +65,17 @@ function hideContentPanels(): void {
 
 function openContentPanel(panel: HTMLElement, display: 'flex' | 'block' = 'flex'): void {
     hideContentPanels();
+    if (panel === privacyView) {
+        const politic = panel.querySelector<HTMLElement>('.politic');
+        const conditions = panel.querySelector<HTMLElement>('.condit');
+        politic?.classList.remove('slide');
+        conditions?.classList.remove('slide');
+        if (politic) politic.scrollTop = 0;
+        if (conditions) conditions.scrollTop = 0;
+        panel.querySelectorAll<HTMLElement>('.page-indicator').forEach((indicator) => {
+            indicator.textContent = '1 / 2';
+        });
+    }
     panel.style.display = display;
 
       saveActivePanel(panel); 
@@ -118,6 +140,38 @@ closeSubscriptionBtn?.addEventListener('click', () => {
 btnApp?.addEventListener('click', () => {
     if (infoBlock) openContentPanel(infoBlock);
 })
+politicsButton?.addEventListener('click', () => {
+    if (privacyView) openContentPanel(privacyView);
+})
+btnAsceticGuide?.addEventListener('click', () => {
+    if (asceticGuide) {
+        setGuidePage(1);
+        openContentPanel(asceticGuide);
+    }
+})
+
+function setGuidePage(page: 1 | 2): void {
+    if (!guidePages || !guidePageCount || !guidePagePrev || !guidePageNext) return;
+    guidePages.classList.toggle('show-second-page', page === 2);
+    guidePageCount.textContent = `${page} / 2`;
+    guidePagePrev.disabled = page === 1;
+    guidePageNext.disabled = page === 2;
+    if (asceticGuide) asceticGuide.scrollTop = 0;
+}
+
+const playGuidePageTurnSound = (): void => {
+    pageTurnSound.currentTime = 0;
+    void pageTurnSound.play().catch(() => undefined);
+};
+
+guidePagePrev?.addEventListener('click', () => {
+    playGuidePageTurnSound();
+    setGuidePage(1);
+});
+guidePageNext?.addEventListener('click', () => {
+    playGuidePageTurnSound();
+    setGuidePage(2);
+});
 //Назад
 document.addEventListener('click', (event) => {
     if (!(event.target instanceof Element)) return;

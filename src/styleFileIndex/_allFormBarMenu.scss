@@ -52,6 +52,79 @@
                 margin: 30px auto;                 
         }                
     }
+
+.ascetic-guide {
+    display: none;
+    flex-direction: column;
+    position: relative;
+    box-sizing: border-box;
+    width: 75%;
+    height: 75vh;
+    min-height: 400px;
+    margin: 50px auto;
+    padding: 20px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: vars.$bg-input;
+    border: vars.$border-color;
+    border-radius: vars.$radius-button;
+    box-shadow: vars.$box-shodow-border;
+    scrollbar-width: thin;
+
+    .info-pages {
+        display: flex;
+        width: 200%;
+        align-items: flex-start;
+        transition: transform 0.5s ease;
+        transform: translateX(0);
+    }
+
+    .info-pages.show-second-page { transform: translateX(-50%); }
+
+    .info-page {
+        flex: 0 0 50%;
+        box-sizing: border-box;
+        padding: 36px 28px 10px;
+        line-height: 1.7;
+    }
+
+    .info-navigation {
+        position: absolute;
+        top: 14px;
+        left: 20px;
+        z-index: 3;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        button {
+            width: 42px;
+            height: 34px;
+            border: vars.$border-color;
+            border-radius: 8px;
+            color: #fff;
+            background: vars.$bg-template2;
+            box-shadow: vars.$box-shodow-border;
+            cursor: pointer;
+            &:disabled { opacity: 0.4; cursor: default; }
+        }
+    }
+
+    h2 { text-align: center; margin: 20px 0 10px; }
+    h4 { margin: 12px 0 4px; }
+    p { margin: 6px 0 12px; }
+    ul { padding-left: 28px; }
+    @media (max-width: 600px) {
+        width: 95%;
+        height: calc(100vh - 150px);
+        min-height: 300px;
+        margin: 25px auto;
+        padding: 14px;
+
+        .info-page { padding: 38px 4px 10px; }
+        .info-navigation { left: 14px; }
+    }
+}
     //Контакты
    .info-block {
         .contact-info {
@@ -102,6 +175,7 @@
 }
 //Кнопки одним стилем
     .info-block,
+    .ascetic-guide,
     .comments,
     .contact,
     .donat-block  {
@@ -260,9 +334,6 @@
 .comment-info h3 { margin: 0 0 8px; }
 .comment-info p { margin: 0; white-space: pre-wrap; }
 .comment > button { flex: 0 0 auto; }
-    
-
-
 //Донат 
 .donat-block {
         display: none;

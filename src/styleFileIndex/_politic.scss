@@ -112,7 +112,16 @@
     .button {
         display: flex;
         justify-content: flex-end;
+        align-items: center;
+        gap: 10px;
         margin-bottom: 8px;
+
+        .page-indicator {
+            min-width: 42px;
+            color: #fff;
+            font-size: 0.9rem;
+            text-align: center;
+        }
         
         button {
             display: grid;

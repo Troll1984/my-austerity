@@ -11,8 +11,8 @@ import './componetsIndex/subscribe';
 
 import './componetsOur/pageLanguage';
 import './componetsIndex/buttons';
-import './mainPanels/comments';
-import './mainPanels/politic';
+import './componetsIndex/comments';
+import './componetsIndex/politic';
 
 
 
